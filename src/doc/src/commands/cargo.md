@@ -128,18 +128,18 @@ available at <https://rust-lang.org>.
 
 <dl>
 
-<dt class="option-term" id="option-cargo--V"><a class="option-anchor" href="#option-cargo--V"></a><code>-V</code></dt>
-<dt class="option-term" id="option-cargo---version"><a class="option-anchor" href="#option-cargo---version"></a><code>--version</code></dt>
+<dt class="option-term" id="option-cargo--V"><a class="option-trezoaanchor" href="#option-cargo--V"></a><code>-V</code></dt>
+<dt class="option-term" id="option-cargo---version"><a class="option-trezoaanchor" href="#option-cargo---version"></a><code>--version</code></dt>
 <dd class="option-desc">Print version info and exit. If used with <code>--verbose</code>, prints extra
 information.</dd>
 
 
-<dt class="option-term" id="option-cargo---list"><a class="option-anchor" href="#option-cargo---list"></a><code>--list</code></dt>
+<dt class="option-term" id="option-cargo---list"><a class="option-trezoaanchor" href="#option-cargo---list"></a><code>--list</code></dt>
 <dd class="option-desc">List all installed Cargo subcommands. If used with <code>--verbose</code>, prints extra
 information.</dd>
 
 
-<dt class="option-term" id="option-cargo---explain"><a class="option-anchor" href="#option-cargo---explain"></a><code>--explain</code> <em>code</em></dt>
+<dt class="option-term" id="option-cargo---explain"><a class="option-trezoaanchor" href="#option-cargo---explain"></a><code>--explain</code> <em>code</em></dt>
 <dd class="option-desc">Run <code>rustc --explain CODE</code> which will print out a detailed explanation of an
 error message (for example, <code>E0004</code>).</dd>
 
@@ -150,22 +150,22 @@ error message (for example, <code>E0004</code>).</dd>
 
 <dl>
 
-<dt class="option-term" id="option-cargo--v"><a class="option-anchor" href="#option-cargo--v"></a><code>-v</code></dt>
-<dt class="option-term" id="option-cargo---verbose"><a class="option-anchor" href="#option-cargo---verbose"></a><code>--verbose</code></dt>
+<dt class="option-term" id="option-cargo--v"><a class="option-trezoaanchor" href="#option-cargo--v"></a><code>-v</code></dt>
+<dt class="option-term" id="option-cargo---verbose"><a class="option-trezoaanchor" href="#option-cargo---verbose"></a><code>--verbose</code></dt>
 <dd class="option-desc">Use verbose output. May be specified twice for &quot;very verbose&quot; output which
 includes extra output such as dependency warnings and build script output.
 May also be specified with the <code>term.verbose</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo--q"><a class="option-anchor" href="#option-cargo--q"></a><code>-q</code></dt>
-<dt class="option-term" id="option-cargo---quiet"><a class="option-anchor" href="#option-cargo---quiet"></a><code>--quiet</code></dt>
+<dt class="option-term" id="option-cargo--q"><a class="option-trezoaanchor" href="#option-cargo--q"></a><code>-q</code></dt>
+<dt class="option-term" id="option-cargo---quiet"><a class="option-trezoaanchor" href="#option-cargo---quiet"></a><code>--quiet</code></dt>
 <dd class="option-desc">Do not print cargo log messages.
 May also be specified with the <code>term.quiet</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo---color"><a class="option-anchor" href="#option-cargo---color"></a><code>--color</code> <em>when</em></dt>
+<dt class="option-term" id="option-cargo---color"><a class="option-trezoaanchor" href="#option-cargo---color"></a><code>--color</code> <em>when</em></dt>
 <dd class="option-desc">Control when colored output is used. Valid values:</p>
 <ul>
 <li><code>auto</code> (default): Automatically detect if color support is available on the
@@ -183,8 +183,8 @@ terminal.</li>
 ### Manifest Options
 
 <dl>
-<dt class="option-term" id="option-cargo---frozen"><a class="option-anchor" href="#option-cargo---frozen"></a><code>--frozen</code></dt>
-<dt class="option-term" id="option-cargo---locked"><a class="option-anchor" href="#option-cargo---locked"></a><code>--locked</code></dt>
+<dt class="option-term" id="option-cargo---frozen"><a class="option-trezoaanchor" href="#option-cargo---frozen"></a><code>--frozen</code></dt>
+<dt class="option-term" id="option-cargo---locked"><a class="option-trezoaanchor" href="#option-cargo---locked"></a><code>--locked</code></dt>
 <dd class="option-desc">Either of these flags requires that the <code>Cargo.lock</code> file is
 up-to-date. If the lock file is missing, or it needs to be updated, Cargo will
 exit with an error. The <code>--frozen</code> flag also prevents Cargo from
@@ -194,7 +194,7 @@ attempting to access the network to determine if it is out-of-date.</p>
 access.</dd>
 
 
-<dt class="option-term" id="option-cargo---offline"><a class="option-anchor" href="#option-cargo---offline"></a><code>--offline</code></dt>
+<dt class="option-term" id="option-cargo---offline"><a class="option-trezoaanchor" href="#option-cargo---offline"></a><code>--offline</code></dt>
 <dd class="option-desc">Prevents Cargo from accessing the network for any reason. Without this
 flag, Cargo will stop with an error if it needs to access the network and
 the network is not available. With this flag, Cargo will attempt to
@@ -213,7 +213,7 @@ offline.</p>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-+toolchain"><a class="option-anchor" href="#option-cargo-+toolchain"></a><code>+</code><em>toolchain</em></dt>
+<dt class="option-term" id="option-cargo-+toolchain"><a class="option-trezoaanchor" href="#option-cargo-+toolchain"></a><code>+</code><em>toolchain</em></dt>
 <dd class="option-desc">If Cargo has been installed with rustup, and the first argument to <code>cargo</code>
 begins with <code>+</code>, it will be interpreted as a rustup toolchain name (such
 as <code>+stable</code> or <code>+nightly</code>).
@@ -221,12 +221,12 @@ See the <a href="https://rust-lang.github.io/rustup/overrides.html">rustup docum
 for more information about how toolchain overrides work.</dd>
 
 
-<dt class="option-term" id="option-cargo--h"><a class="option-anchor" href="#option-cargo--h"></a><code>-h</code></dt>
-<dt class="option-term" id="option-cargo---help"><a class="option-anchor" href="#option-cargo---help"></a><code>--help</code></dt>
+<dt class="option-term" id="option-cargo--h"><a class="option-trezoaanchor" href="#option-cargo--h"></a><code>-h</code></dt>
+<dt class="option-term" id="option-cargo---help"><a class="option-trezoaanchor" href="#option-cargo---help"></a><code>--help</code></dt>
 <dd class="option-desc">Prints help information.</dd>
 
 
-<dt class="option-term" id="option-cargo--Z"><a class="option-anchor" href="#option-cargo--Z"></a><code>-Z</code> <em>flag</em></dt>
+<dt class="option-term" id="option-cargo--Z"><a class="option-trezoaanchor" href="#option-cargo--Z"></a><code>-Z</code> <em>flag</em></dt>
 <dd class="option-desc">Unstable (nightly-only) flags to Cargo. Run <code>cargo -Z help</code> for details.</dd>
 
 

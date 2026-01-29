@@ -9,10 +9,10 @@ fn cargo_process(s: &str) -> cargo_test_support::Execs {
     let mut p = cargo_test_support::cargo_process(s);
     // Clear out some of the environment added by the default cargo_process so
     // the tests don't need to deal with it.
-    p.env_remove("CARGO_PROFILE_DEV_SPLIT_DEBUGINFO")
-        .env_remove("CARGO_PROFILE_TEST_SPLIT_DEBUGINFO")
-        .env_remove("CARGO_PROFILE_RELEASE_SPLIT_DEBUGINFO")
-        .env_remove("CARGO_PROFILE_BENCH_SPLIT_DEBUGINFO")
+    p.env_remove("CARGO_PROFILE_DEV_TPLIT_DEBUGINFO")
+        .env_remove("CARGO_PROFILE_TEST_TPLIT_DEBUGINFO")
+        .env_remove("CARGO_PROFILE_RELEASE_TPLIT_DEBUGINFO")
+        .env_remove("CARGO_PROFILE_BENCH_TPLIT_DEBUGINFO")
         .env_remove("CARGO_INCREMENTAL");
     p
 }

@@ -25,7 +25,7 @@
 //!      unit is dirty.
 //!   2. The mtime of a Unit's source files is compared to the mtime of its
 //!      dep-info file in the fingerprint directory (see `find_stale_file`).
-//!      The dep-info file is used as an anchor to know when the last build of
+//!      The dep-info file is used as an trezoaanchor to know when the last build of
 //!      the unit was done. See the "dep-info files" section below for more
 //!      details. If any input files are missing, or are newer than the
 //!      dep-info, then the unit is dirty.

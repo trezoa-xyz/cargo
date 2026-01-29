@@ -299,17 +299,17 @@ The output has the following format:
 
 <dl>
 
-<dt class="option-term" id="option-cargo-metadata---no-deps"><a class="option-anchor" href="#option-cargo-metadata---no-deps"></a><code>--no-deps</code></dt>
+<dt class="option-term" id="option-cargo-metadata---no-deps"><a class="option-trezoaanchor" href="#option-cargo-metadata---no-deps"></a><code>--no-deps</code></dt>
 <dd class="option-desc">Output information only about the workspace members and don't fetch
 dependencies.</dd>
 
 
-<dt class="option-term" id="option-cargo-metadata---format-version"><a class="option-anchor" href="#option-cargo-metadata---format-version"></a><code>--format-version</code> <em>version</em></dt>
+<dt class="option-term" id="option-cargo-metadata---format-version"><a class="option-trezoaanchor" href="#option-cargo-metadata---format-version"></a><code>--format-version</code> <em>version</em></dt>
 <dd class="option-desc">Specify the version of the output format to use. Currently <code>1</code> is the only
 possible value.</dd>
 
 
-<dt class="option-term" id="option-cargo-metadata---filter-platform"><a class="option-anchor" href="#option-cargo-metadata---filter-platform"></a><code>--filter-platform</code> <em>triple</em></dt>
+<dt class="option-term" id="option-cargo-metadata---filter-platform"><a class="option-trezoaanchor" href="#option-cargo-metadata---filter-platform"></a><code>--filter-platform</code> <em>triple</em></dt>
 <dd class="option-desc">This filters the <code>resolve</code> output to only include dependencies for the
 given target triple. Without this flag, the resolve includes all targets.</p>
 <p>Note that the dependencies listed in the &quot;packages&quot; array still includes all
@@ -330,18 +330,18 @@ for more details.
 
 <dl>
 
-<dt class="option-term" id="option-cargo-metadata--F"><a class="option-anchor" href="#option-cargo-metadata--F"></a><code>-F</code> <em>features</em></dt>
-<dt class="option-term" id="option-cargo-metadata---features"><a class="option-anchor" href="#option-cargo-metadata---features"></a><code>--features</code> <em>features</em></dt>
+<dt class="option-term" id="option-cargo-metadata--F"><a class="option-trezoaanchor" href="#option-cargo-metadata--F"></a><code>-F</code> <em>features</em></dt>
+<dt class="option-term" id="option-cargo-metadata---features"><a class="option-trezoaanchor" href="#option-cargo-metadata---features"></a><code>--features</code> <em>features</em></dt>
 <dd class="option-desc">Space or comma separated list of features to activate. Features of workspace
 members may be enabled with <code>package-name/feature-name</code> syntax. This flag may
 be specified multiple times, which enables all specified features.</dd>
 
 
-<dt class="option-term" id="option-cargo-metadata---all-features"><a class="option-anchor" href="#option-cargo-metadata---all-features"></a><code>--all-features</code></dt>
+<dt class="option-term" id="option-cargo-metadata---all-features"><a class="option-trezoaanchor" href="#option-cargo-metadata---all-features"></a><code>--all-features</code></dt>
 <dd class="option-desc">Activate all available features of all selected packages.</dd>
 
 
-<dt class="option-term" id="option-cargo-metadata---no-default-features"><a class="option-anchor" href="#option-cargo-metadata---no-default-features"></a><code>--no-default-features</code></dt>
+<dt class="option-term" id="option-cargo-metadata---no-default-features"><a class="option-trezoaanchor" href="#option-cargo-metadata---no-default-features"></a><code>--no-default-features</code></dt>
 <dd class="option-desc">Do not activate the <code>default</code> feature of the selected packages.</dd>
 
 
@@ -351,22 +351,22 @@ be specified multiple times, which enables all specified features.</dd>
 ### Display Options
 
 <dl>
-<dt class="option-term" id="option-cargo-metadata--v"><a class="option-anchor" href="#option-cargo-metadata--v"></a><code>-v</code></dt>
-<dt class="option-term" id="option-cargo-metadata---verbose"><a class="option-anchor" href="#option-cargo-metadata---verbose"></a><code>--verbose</code></dt>
+<dt class="option-term" id="option-cargo-metadata--v"><a class="option-trezoaanchor" href="#option-cargo-metadata--v"></a><code>-v</code></dt>
+<dt class="option-term" id="option-cargo-metadata---verbose"><a class="option-trezoaanchor" href="#option-cargo-metadata---verbose"></a><code>--verbose</code></dt>
 <dd class="option-desc">Use verbose output. May be specified twice for &quot;very verbose&quot; output which
 includes extra output such as dependency warnings and build script output.
 May also be specified with the <code>term.verbose</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-metadata--q"><a class="option-anchor" href="#option-cargo-metadata--q"></a><code>-q</code></dt>
-<dt class="option-term" id="option-cargo-metadata---quiet"><a class="option-anchor" href="#option-cargo-metadata---quiet"></a><code>--quiet</code></dt>
+<dt class="option-term" id="option-cargo-metadata--q"><a class="option-trezoaanchor" href="#option-cargo-metadata--q"></a><code>-q</code></dt>
+<dt class="option-term" id="option-cargo-metadata---quiet"><a class="option-trezoaanchor" href="#option-cargo-metadata---quiet"></a><code>--quiet</code></dt>
 <dd class="option-desc">Do not print cargo log messages.
 May also be specified with the <code>term.quiet</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-metadata---color"><a class="option-anchor" href="#option-cargo-metadata---color"></a><code>--color</code> <em>when</em></dt>
+<dt class="option-term" id="option-cargo-metadata---color"><a class="option-trezoaanchor" href="#option-cargo-metadata---color"></a><code>--color</code> <em>when</em></dt>
 <dd class="option-desc">Control when colored output is used. Valid values:</p>
 <ul>
 <li><code>auto</code> (default): Automatically detect if color support is available on the
@@ -383,14 +383,14 @@ terminal.</li>
 ### Manifest Options
 
 <dl>
-<dt class="option-term" id="option-cargo-metadata---manifest-path"><a class="option-anchor" href="#option-cargo-metadata---manifest-path"></a><code>--manifest-path</code> <em>path</em></dt>
+<dt class="option-term" id="option-cargo-metadata---manifest-path"><a class="option-trezoaanchor" href="#option-cargo-metadata---manifest-path"></a><code>--manifest-path</code> <em>path</em></dt>
 <dd class="option-desc">Path to the <code>Cargo.toml</code> file. By default, Cargo searches for the
 <code>Cargo.toml</code> file in the current directory or any parent directory.</dd>
 
 
 
-<dt class="option-term" id="option-cargo-metadata---frozen"><a class="option-anchor" href="#option-cargo-metadata---frozen"></a><code>--frozen</code></dt>
-<dt class="option-term" id="option-cargo-metadata---locked"><a class="option-anchor" href="#option-cargo-metadata---locked"></a><code>--locked</code></dt>
+<dt class="option-term" id="option-cargo-metadata---frozen"><a class="option-trezoaanchor" href="#option-cargo-metadata---frozen"></a><code>--frozen</code></dt>
+<dt class="option-term" id="option-cargo-metadata---locked"><a class="option-trezoaanchor" href="#option-cargo-metadata---locked"></a><code>--locked</code></dt>
 <dd class="option-desc">Either of these flags requires that the <code>Cargo.lock</code> file is
 up-to-date. If the lock file is missing, or it needs to be updated, Cargo will
 exit with an error. The <code>--frozen</code> flag also prevents Cargo from
@@ -400,7 +400,7 @@ attempting to access the network to determine if it is out-of-date.</p>
 access.</dd>
 
 
-<dt class="option-term" id="option-cargo-metadata---offline"><a class="option-anchor" href="#option-cargo-metadata---offline"></a><code>--offline</code></dt>
+<dt class="option-term" id="option-cargo-metadata---offline"><a class="option-trezoaanchor" href="#option-cargo-metadata---offline"></a><code>--offline</code></dt>
 <dd class="option-desc">Prevents Cargo from accessing the network for any reason. Without this
 flag, Cargo will stop with an error if it needs to access the network and
 the network is not available. With this flag, Cargo will attempt to
@@ -419,7 +419,7 @@ offline.</p>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-metadata-+toolchain"><a class="option-anchor" href="#option-cargo-metadata-+toolchain"></a><code>+</code><em>toolchain</em></dt>
+<dt class="option-term" id="option-cargo-metadata-+toolchain"><a class="option-trezoaanchor" href="#option-cargo-metadata-+toolchain"></a><code>+</code><em>toolchain</em></dt>
 <dd class="option-desc">If Cargo has been installed with rustup, and the first argument to <code>cargo</code>
 begins with <code>+</code>, it will be interpreted as a rustup toolchain name (such
 as <code>+stable</code> or <code>+nightly</code>).
@@ -427,12 +427,12 @@ See the <a href="https://rust-lang.github.io/rustup/overrides.html">rustup docum
 for more information about how toolchain overrides work.</dd>
 
 
-<dt class="option-term" id="option-cargo-metadata--h"><a class="option-anchor" href="#option-cargo-metadata--h"></a><code>-h</code></dt>
-<dt class="option-term" id="option-cargo-metadata---help"><a class="option-anchor" href="#option-cargo-metadata---help"></a><code>--help</code></dt>
+<dt class="option-term" id="option-cargo-metadata--h"><a class="option-trezoaanchor" href="#option-cargo-metadata--h"></a><code>-h</code></dt>
+<dt class="option-term" id="option-cargo-metadata---help"><a class="option-trezoaanchor" href="#option-cargo-metadata---help"></a><code>--help</code></dt>
 <dd class="option-desc">Prints help information.</dd>
 
 
-<dt class="option-term" id="option-cargo-metadata--Z"><a class="option-anchor" href="#option-cargo-metadata--Z"></a><code>-Z</code> <em>flag</em></dt>
+<dt class="option-term" id="option-cargo-metadata--Z"><a class="option-trezoaanchor" href="#option-cargo-metadata--Z"></a><code>-Z</code> <em>flag</em></dt>
 <dd class="option-desc">Unstable (nightly-only) flags to Cargo. Run <code>cargo -Z help</code> for details.</dd>
 
 

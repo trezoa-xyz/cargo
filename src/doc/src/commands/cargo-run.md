@@ -26,8 +26,8 @@ flag can be used to choose a different package in a workspace.
 
 <dl>
 
-<dt class="option-term" id="option-cargo-run--p"><a class="option-anchor" href="#option-cargo-run--p"></a><code>-p</code> <em>spec</em></dt>
-<dt class="option-term" id="option-cargo-run---package"><a class="option-anchor" href="#option-cargo-run---package"></a><code>--package</code> <em>spec</em></dt>
+<dt class="option-term" id="option-cargo-run--p"><a class="option-trezoaanchor" href="#option-cargo-run--p"></a><code>-p</code> <em>spec</em></dt>
+<dt class="option-term" id="option-cargo-run---package"><a class="option-trezoaanchor" href="#option-cargo-run---package"></a><code>--package</code> <em>spec</em></dt>
 <dd class="option-desc">The package to run. See <a href="cargo-pkgid.html">cargo-pkgid(1)</a> for the SPEC
 format.</dd>
 
@@ -44,11 +44,11 @@ section of `Cargo.toml` to choose the name of the binary to run by default.
 
 <dl>
 
-<dt class="option-term" id="option-cargo-run---bin"><a class="option-anchor" href="#option-cargo-run---bin"></a><code>--bin</code> <em>name</em></dt>
+<dt class="option-term" id="option-cargo-run---bin"><a class="option-trezoaanchor" href="#option-cargo-run---bin"></a><code>--bin</code> <em>name</em></dt>
 <dd class="option-desc">Run the specified binary.</dd>
 
 
-<dt class="option-term" id="option-cargo-run---example"><a class="option-anchor" href="#option-cargo-run---example"></a><code>--example</code> <em>name</em></dt>
+<dt class="option-term" id="option-cargo-run---example"><a class="option-trezoaanchor" href="#option-cargo-run---example"></a><code>--example</code> <em>name</em></dt>
 <dd class="option-desc">Run the specified example.</dd>
 
 
@@ -65,18 +65,18 @@ for more details.
 
 <dl>
 
-<dt class="option-term" id="option-cargo-run--F"><a class="option-anchor" href="#option-cargo-run--F"></a><code>-F</code> <em>features</em></dt>
-<dt class="option-term" id="option-cargo-run---features"><a class="option-anchor" href="#option-cargo-run---features"></a><code>--features</code> <em>features</em></dt>
+<dt class="option-term" id="option-cargo-run--F"><a class="option-trezoaanchor" href="#option-cargo-run--F"></a><code>-F</code> <em>features</em></dt>
+<dt class="option-term" id="option-cargo-run---features"><a class="option-trezoaanchor" href="#option-cargo-run---features"></a><code>--features</code> <em>features</em></dt>
 <dd class="option-desc">Space or comma separated list of features to activate. Features of workspace
 members may be enabled with <code>package-name/feature-name</code> syntax. This flag may
 be specified multiple times, which enables all specified features.</dd>
 
 
-<dt class="option-term" id="option-cargo-run---all-features"><a class="option-anchor" href="#option-cargo-run---all-features"></a><code>--all-features</code></dt>
+<dt class="option-term" id="option-cargo-run---all-features"><a class="option-trezoaanchor" href="#option-cargo-run---all-features"></a><code>--all-features</code></dt>
 <dd class="option-desc">Activate all available features of all selected packages.</dd>
 
 
-<dt class="option-term" id="option-cargo-run---no-default-features"><a class="option-anchor" href="#option-cargo-run---no-default-features"></a><code>--no-default-features</code></dt>
+<dt class="option-term" id="option-cargo-run---no-default-features"><a class="option-trezoaanchor" href="#option-cargo-run---no-default-features"></a><code>--no-default-features</code></dt>
 <dd class="option-desc">Do not activate the <code>default</code> feature of the selected packages.</dd>
 
 
@@ -87,7 +87,7 @@ be specified multiple times, which enables all specified features.</dd>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-run---target"><a class="option-anchor" href="#option-cargo-run---target"></a><code>--target</code> <em>triple</em></dt>
+<dt class="option-term" id="option-cargo-run---target"><a class="option-trezoaanchor" href="#option-cargo-run---target"></a><code>--target</code> <em>triple</em></dt>
 <dd class="option-desc">Run for the given architecture. The default is the host architecture. The general format of the triple is
 <code>&lt;arch&gt;&lt;sub&gt;-&lt;vendor&gt;-&lt;sys&gt;-&lt;abi&gt;</code>. Run <code>rustc --print target-list</code> for a
 list of supported targets.</p>
@@ -99,26 +99,26 @@ target artifacts are placed in a separate directory. See the
 
 
 
-<dt class="option-term" id="option-cargo-run--r"><a class="option-anchor" href="#option-cargo-run--r"></a><code>-r</code></dt>
-<dt class="option-term" id="option-cargo-run---release"><a class="option-anchor" href="#option-cargo-run---release"></a><code>--release</code></dt>
+<dt class="option-term" id="option-cargo-run--r"><a class="option-trezoaanchor" href="#option-cargo-run--r"></a><code>-r</code></dt>
+<dt class="option-term" id="option-cargo-run---release"><a class="option-trezoaanchor" href="#option-cargo-run---release"></a><code>--release</code></dt>
 <dd class="option-desc">Run optimized artifacts with the <code>release</code> profile.
 See also the <code>--profile</code> option for choosing a specific profile by name.</dd>
 
 
 
-<dt class="option-term" id="option-cargo-run---profile"><a class="option-anchor" href="#option-cargo-run---profile"></a><code>--profile</code> <em>name</em></dt>
+<dt class="option-term" id="option-cargo-run---profile"><a class="option-trezoaanchor" href="#option-cargo-run---profile"></a><code>--profile</code> <em>name</em></dt>
 <dd class="option-desc">Run with the given profile.
 See the <a href="../reference/profiles.html">the reference</a> for more details on profiles.</dd>
 
 
 
-<dt class="option-term" id="option-cargo-run---ignore-rust-version"><a class="option-anchor" href="#option-cargo-run---ignore-rust-version"></a><code>--ignore-rust-version</code></dt>
+<dt class="option-term" id="option-cargo-run---ignore-rust-version"><a class="option-trezoaanchor" href="#option-cargo-run---ignore-rust-version"></a><code>--ignore-rust-version</code></dt>
 <dd class="option-desc">Run the target even if the selected Rust compiler is older than the
 required Rust version as configured in the project's <code>rust-version</code> field.</dd>
 
 
 
-<dt class="option-term" id="option-cargo-run---timings=fmts"><a class="option-anchor" href="#option-cargo-run---timings=fmts"></a><code>--timings=</code><em>fmts</em></dt>
+<dt class="option-term" id="option-cargo-run---timings=fmts"><a class="option-trezoaanchor" href="#option-cargo-run---timings=fmts"></a><code>--timings=</code><em>fmts</em></dt>
 <dd class="option-desc">Output information how long each compilation takes, and track concurrency
 information over time. Accepts an optional comma-separated list of output
 formats; <code>--timings</code> without an argument will default to <code>--timings=html</code>.
@@ -142,7 +142,7 @@ information about timing information.</li>
 ### Output Options
 
 <dl>
-<dt class="option-term" id="option-cargo-run---target-dir"><a class="option-anchor" href="#option-cargo-run---target-dir"></a><code>--target-dir</code> <em>directory</em></dt>
+<dt class="option-term" id="option-cargo-run---target-dir"><a class="option-trezoaanchor" href="#option-cargo-run---target-dir"></a><code>--target-dir</code> <em>directory</em></dt>
 <dd class="option-desc">Directory for all generated artifacts and intermediate files. May also be
 specified with the <code>CARGO_TARGET_DIR</code> environment variable, or the
 <code>build.target-dir</code> <a href="../reference/config.html">config value</a>.
@@ -155,22 +155,22 @@ Defaults to <code>target</code> in the root of the workspace.</dd>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-run--v"><a class="option-anchor" href="#option-cargo-run--v"></a><code>-v</code></dt>
-<dt class="option-term" id="option-cargo-run---verbose"><a class="option-anchor" href="#option-cargo-run---verbose"></a><code>--verbose</code></dt>
+<dt class="option-term" id="option-cargo-run--v"><a class="option-trezoaanchor" href="#option-cargo-run--v"></a><code>-v</code></dt>
+<dt class="option-term" id="option-cargo-run---verbose"><a class="option-trezoaanchor" href="#option-cargo-run---verbose"></a><code>--verbose</code></dt>
 <dd class="option-desc">Use verbose output. May be specified twice for &quot;very verbose&quot; output which
 includes extra output such as dependency warnings and build script output.
 May also be specified with the <code>term.verbose</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-run--q"><a class="option-anchor" href="#option-cargo-run--q"></a><code>-q</code></dt>
-<dt class="option-term" id="option-cargo-run---quiet"><a class="option-anchor" href="#option-cargo-run---quiet"></a><code>--quiet</code></dt>
+<dt class="option-term" id="option-cargo-run--q"><a class="option-trezoaanchor" href="#option-cargo-run--q"></a><code>-q</code></dt>
+<dt class="option-term" id="option-cargo-run---quiet"><a class="option-trezoaanchor" href="#option-cargo-run---quiet"></a><code>--quiet</code></dt>
 <dd class="option-desc">Do not print cargo log messages.
 May also be specified with the <code>term.quiet</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-run---color"><a class="option-anchor" href="#option-cargo-run---color"></a><code>--color</code> <em>when</em></dt>
+<dt class="option-term" id="option-cargo-run---color"><a class="option-trezoaanchor" href="#option-cargo-run---color"></a><code>--color</code> <em>when</em></dt>
 <dd class="option-desc">Control when colored output is used. Valid values:</p>
 <ul>
 <li><code>auto</code> (default): Automatically detect if color support is available on the
@@ -183,7 +183,7 @@ terminal.</li>
 
 
 
-<dt class="option-term" id="option-cargo-run---message-format"><a class="option-anchor" href="#option-cargo-run---message-format"></a><code>--message-format</code> <em>fmt</em></dt>
+<dt class="option-term" id="option-cargo-run---message-format"><a class="option-trezoaanchor" href="#option-cargo-run---message-format"></a><code>--message-format</code> <em>fmt</em></dt>
 <dd class="option-desc">The output format for diagnostic messages. Can be specified multiple times
 and consists of comma-separated values. Valid values:</p>
 <ul>
@@ -213,14 +213,14 @@ coming from rustc are still emitted. Cannot be used with <code>human</code> or <
 
 <dl>
 
-<dt class="option-term" id="option-cargo-run---manifest-path"><a class="option-anchor" href="#option-cargo-run---manifest-path"></a><code>--manifest-path</code> <em>path</em></dt>
+<dt class="option-term" id="option-cargo-run---manifest-path"><a class="option-trezoaanchor" href="#option-cargo-run---manifest-path"></a><code>--manifest-path</code> <em>path</em></dt>
 <dd class="option-desc">Path to the <code>Cargo.toml</code> file. By default, Cargo searches for the
 <code>Cargo.toml</code> file in the current directory or any parent directory.</dd>
 
 
 
-<dt class="option-term" id="option-cargo-run---frozen"><a class="option-anchor" href="#option-cargo-run---frozen"></a><code>--frozen</code></dt>
-<dt class="option-term" id="option-cargo-run---locked"><a class="option-anchor" href="#option-cargo-run---locked"></a><code>--locked</code></dt>
+<dt class="option-term" id="option-cargo-run---frozen"><a class="option-trezoaanchor" href="#option-cargo-run---frozen"></a><code>--frozen</code></dt>
+<dt class="option-term" id="option-cargo-run---locked"><a class="option-trezoaanchor" href="#option-cargo-run---locked"></a><code>--locked</code></dt>
 <dd class="option-desc">Either of these flags requires that the <code>Cargo.lock</code> file is
 up-to-date. If the lock file is missing, or it needs to be updated, Cargo will
 exit with an error. The <code>--frozen</code> flag also prevents Cargo from
@@ -230,7 +230,7 @@ attempting to access the network to determine if it is out-of-date.</p>
 access.</dd>
 
 
-<dt class="option-term" id="option-cargo-run---offline"><a class="option-anchor" href="#option-cargo-run---offline"></a><code>--offline</code></dt>
+<dt class="option-term" id="option-cargo-run---offline"><a class="option-trezoaanchor" href="#option-cargo-run---offline"></a><code>--offline</code></dt>
 <dd class="option-desc">Prevents Cargo from accessing the network for any reason. Without this
 flag, Cargo will stop with an error if it needs to access the network and
 the network is not available. With this flag, Cargo will attempt to
@@ -250,7 +250,7 @@ offline.</p>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-run-+toolchain"><a class="option-anchor" href="#option-cargo-run-+toolchain"></a><code>+</code><em>toolchain</em></dt>
+<dt class="option-term" id="option-cargo-run-+toolchain"><a class="option-trezoaanchor" href="#option-cargo-run-+toolchain"></a><code>+</code><em>toolchain</em></dt>
 <dd class="option-desc">If Cargo has been installed with rustup, and the first argument to <code>cargo</code>
 begins with <code>+</code>, it will be interpreted as a rustup toolchain name (such
 as <code>+stable</code> or <code>+nightly</code>).
@@ -258,12 +258,12 @@ See the <a href="https://rust-lang.github.io/rustup/overrides.html">rustup docum
 for more information about how toolchain overrides work.</dd>
 
 
-<dt class="option-term" id="option-cargo-run--h"><a class="option-anchor" href="#option-cargo-run--h"></a><code>-h</code></dt>
-<dt class="option-term" id="option-cargo-run---help"><a class="option-anchor" href="#option-cargo-run---help"></a><code>--help</code></dt>
+<dt class="option-term" id="option-cargo-run--h"><a class="option-trezoaanchor" href="#option-cargo-run--h"></a><code>-h</code></dt>
+<dt class="option-term" id="option-cargo-run---help"><a class="option-trezoaanchor" href="#option-cargo-run---help"></a><code>--help</code></dt>
 <dd class="option-desc">Prints help information.</dd>
 
 
-<dt class="option-term" id="option-cargo-run--Z"><a class="option-anchor" href="#option-cargo-run--Z"></a><code>-Z</code> <em>flag</em></dt>
+<dt class="option-term" id="option-cargo-run--Z"><a class="option-trezoaanchor" href="#option-cargo-run--Z"></a><code>-Z</code> <em>flag</em></dt>
 <dd class="option-desc">Unstable (nightly-only) flags to Cargo. Run <code>cargo -Z help</code> for details.</dd>
 
 
@@ -273,14 +273,14 @@ for more information about how toolchain overrides work.</dd>
 ### Miscellaneous Options
 
 <dl>
-<dt class="option-term" id="option-cargo-run--j"><a class="option-anchor" href="#option-cargo-run--j"></a><code>-j</code> <em>N</em></dt>
-<dt class="option-term" id="option-cargo-run---jobs"><a class="option-anchor" href="#option-cargo-run---jobs"></a><code>--jobs</code> <em>N</em></dt>
+<dt class="option-term" id="option-cargo-run--j"><a class="option-trezoaanchor" href="#option-cargo-run--j"></a><code>-j</code> <em>N</em></dt>
+<dt class="option-term" id="option-cargo-run---jobs"><a class="option-trezoaanchor" href="#option-cargo-run---jobs"></a><code>--jobs</code> <em>N</em></dt>
 <dd class="option-desc">Number of parallel jobs to run. May also be specified with the
 <code>build.jobs</code> <a href="../reference/config.html">config value</a>. Defaults to
 the number of CPUs.</dd>
 
 
-<dt class="option-term" id="option-cargo-run---keep-going"><a class="option-anchor" href="#option-cargo-run---keep-going"></a><code>--keep-going</code></dt>
+<dt class="option-term" id="option-cargo-run---keep-going"><a class="option-trezoaanchor" href="#option-cargo-run---keep-going"></a><code>--keep-going</code></dt>
 <dd class="option-desc">Build as many crates in the dependency graph as possible, rather than aborting
 the build on the first one that fails to build. Unstable, requires
 <code>-Zunstable-options</code>.</dd>

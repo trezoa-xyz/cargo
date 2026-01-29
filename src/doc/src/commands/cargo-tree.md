@@ -59,8 +59,8 @@ See the examples below for more detail.
 
 <dl>
 
-<dt class="option-term" id="option-cargo-tree--i"><a class="option-anchor" href="#option-cargo-tree--i"></a><code>-i</code> <em>spec</em></dt>
-<dt class="option-term" id="option-cargo-tree---invert"><a class="option-anchor" href="#option-cargo-tree---invert"></a><code>--invert</code> <em>spec</em></dt>
+<dt class="option-term" id="option-cargo-tree--i"><a class="option-trezoaanchor" href="#option-cargo-tree--i"></a><code>-i</code> <em>spec</em></dt>
+<dt class="option-term" id="option-cargo-tree---invert"><a class="option-trezoaanchor" href="#option-cargo-tree---invert"></a><code>--invert</code> <em>spec</em></dt>
 <dd class="option-desc">Show the reverse dependencies for the given package. This flag will invert
 the tree and display the packages that depend on the given package.</p>
 <p>Note that in a workspace, by default it will only display the package's
@@ -71,24 +71,24 @@ flag can be used to display the package's reverse dependencies only with the
 subtree of the package given to <code>-p</code>.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree---prune"><a class="option-anchor" href="#option-cargo-tree---prune"></a><code>--prune</code> <em>spec</em></dt>
+<dt class="option-term" id="option-cargo-tree---prune"><a class="option-trezoaanchor" href="#option-cargo-tree---prune"></a><code>--prune</code> <em>spec</em></dt>
 <dd class="option-desc">Prune the given package from the display of the dependency tree.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree---depth"><a class="option-anchor" href="#option-cargo-tree---depth"></a><code>--depth</code> <em>depth</em></dt>
+<dt class="option-term" id="option-cargo-tree---depth"><a class="option-trezoaanchor" href="#option-cargo-tree---depth"></a><code>--depth</code> <em>depth</em></dt>
 <dd class="option-desc">Maximum display depth of the dependency tree. A depth of 1 displays the direct
 dependencies, for example.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree---no-dedupe"><a class="option-anchor" href="#option-cargo-tree---no-dedupe"></a><code>--no-dedupe</code></dt>
+<dt class="option-term" id="option-cargo-tree---no-dedupe"><a class="option-trezoaanchor" href="#option-cargo-tree---no-dedupe"></a><code>--no-dedupe</code></dt>
 <dd class="option-desc">Do not de-duplicate repeated dependencies. Usually, when a package has already
 displayed its dependencies, further occurrences will not re-display its
 dependencies, and will include a <code>(*)</code> to indicate it has already been shown.
 This flag will cause those duplicates to be repeated.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree--d"><a class="option-anchor" href="#option-cargo-tree--d"></a><code>-d</code></dt>
-<dt class="option-term" id="option-cargo-tree---duplicates"><a class="option-anchor" href="#option-cargo-tree---duplicates"></a><code>--duplicates</code></dt>
+<dt class="option-term" id="option-cargo-tree--d"><a class="option-trezoaanchor" href="#option-cargo-tree--d"></a><code>-d</code></dt>
+<dt class="option-term" id="option-cargo-tree---duplicates"><a class="option-trezoaanchor" href="#option-cargo-tree---duplicates"></a><code>--duplicates</code></dt>
 <dd class="option-desc">Show only dependencies which come in multiple versions (implies <code>--invert</code>).
 When used with the <code>-p</code> flag, only shows duplicates within the subtree of the
 given package.</p>
@@ -99,8 +99,8 @@ duplicate with the older version can be updated to the newer version so that
 only one instance is built.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree--e"><a class="option-anchor" href="#option-cargo-tree--e"></a><code>-e</code> <em>kinds</em></dt>
-<dt class="option-term" id="option-cargo-tree---edges"><a class="option-anchor" href="#option-cargo-tree---edges"></a><code>--edges</code> <em>kinds</em></dt>
+<dt class="option-term" id="option-cargo-tree--e"><a class="option-trezoaanchor" href="#option-cargo-tree--e"></a><code>-e</code> <em>kinds</em></dt>
+<dt class="option-term" id="option-cargo-tree---edges"><a class="option-trezoaanchor" href="#option-cargo-tree---edges"></a><code>--edges</code> <em>kinds</em></dt>
 <dd class="option-desc">The dependency kinds to display. Takes a comma separated list of values:</p>
 <ul>
 <li><code>all</code> — Show all edge kinds.</li>
@@ -119,7 +119,7 @@ kind given, then it will automatically include the other dependency kinds.</li>
 <p>The default is <code>normal,build,dev</code>.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree---target"><a class="option-anchor" href="#option-cargo-tree---target"></a><code>--target</code> <em>triple</em></dt>
+<dt class="option-term" id="option-cargo-tree---target"><a class="option-trezoaanchor" href="#option-cargo-tree---target"></a><code>--target</code> <em>triple</em></dt>
 <dd class="option-desc">Filter dependencies matching the given target-triple. The default is the host
 platform. Use the value <code>all</code> to include <em>all</em> targets.</dd>
 
@@ -130,13 +130,13 @@ platform. Use the value <code>all</code> to include <em>all</em> targets.</dd>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-tree---charset"><a class="option-anchor" href="#option-cargo-tree---charset"></a><code>--charset</code> <em>charset</em></dt>
+<dt class="option-term" id="option-cargo-tree---charset"><a class="option-trezoaanchor" href="#option-cargo-tree---charset"></a><code>--charset</code> <em>charset</em></dt>
 <dd class="option-desc">Chooses the character set to use for the tree. Valid values are &quot;utf8&quot; or
 &quot;ascii&quot;. Default is &quot;utf8&quot;.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree--f"><a class="option-anchor" href="#option-cargo-tree--f"></a><code>-f</code> <em>format</em></dt>
-<dt class="option-term" id="option-cargo-tree---format"><a class="option-anchor" href="#option-cargo-tree---format"></a><code>--format</code> <em>format</em></dt>
+<dt class="option-term" id="option-cargo-tree--f"><a class="option-trezoaanchor" href="#option-cargo-tree--f"></a><code>-f</code> <em>format</em></dt>
+<dt class="option-term" id="option-cargo-tree---format"><a class="option-trezoaanchor" href="#option-cargo-tree---format"></a><code>--format</code> <em>format</em></dt>
 <dd class="option-desc">Set the format string for each package. The default is &quot;{p}&quot;.</p>
 <p>This is an arbitrary string which will be used to display each package. The following
 strings will be replaced with the corresponding value:</p>
@@ -149,7 +149,7 @@ strings will be replaced with the corresponding value:</p>
 </ul></dd>
 
 
-<dt class="option-term" id="option-cargo-tree---prefix"><a class="option-anchor" href="#option-cargo-tree---prefix"></a><code>--prefix</code> <em>prefix</em></dt>
+<dt class="option-term" id="option-cargo-tree---prefix"><a class="option-trezoaanchor" href="#option-cargo-tree---prefix"></a><code>--prefix</code> <em>prefix</em></dt>
 <dd class="option-desc">Sets how each line is displayed. The <em>prefix</em> value can be one of:</p>
 <ul>
 <li><code>indent</code> (default) — Shows each line indented as a tree.</li>
@@ -175,8 +175,8 @@ virtual workspace will include all workspace members (equivalent to passing
 
 <dl>
 
-<dt class="option-term" id="option-cargo-tree--p"><a class="option-anchor" href="#option-cargo-tree--p"></a><code>-p</code> <em>spec</em>...</dt>
-<dt class="option-term" id="option-cargo-tree---package"><a class="option-anchor" href="#option-cargo-tree---package"></a><code>--package</code> <em>spec</em>...</dt>
+<dt class="option-term" id="option-cargo-tree--p"><a class="option-trezoaanchor" href="#option-cargo-tree--p"></a><code>-p</code> <em>spec</em>...</dt>
+<dt class="option-term" id="option-cargo-tree---package"><a class="option-trezoaanchor" href="#option-cargo-tree---package"></a><code>--package</code> <em>spec</em>...</dt>
 <dd class="option-desc">Display only the specified packages. See <a href="cargo-pkgid.html">cargo-pkgid(1)</a> for the
 SPEC format. This flag may be specified multiple times and supports common Unix
 glob patterns like <code>*</code>, <code>?</code> and <code>[]</code>. However, to avoid your shell accidentally 
@@ -184,13 +184,13 @@ expanding glob patterns before Cargo handles them, you must use single quotes or
 double quotes around each pattern.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree---workspace"><a class="option-anchor" href="#option-cargo-tree---workspace"></a><code>--workspace</code></dt>
+<dt class="option-term" id="option-cargo-tree---workspace"><a class="option-trezoaanchor" href="#option-cargo-tree---workspace"></a><code>--workspace</code></dt>
 <dd class="option-desc">Display all members in the workspace.</dd>
 
 
 
 
-<dt class="option-term" id="option-cargo-tree---exclude"><a class="option-anchor" href="#option-cargo-tree---exclude"></a><code>--exclude</code> <em>SPEC</em>...</dt>
+<dt class="option-term" id="option-cargo-tree---exclude"><a class="option-trezoaanchor" href="#option-cargo-tree---exclude"></a><code>--exclude</code> <em>SPEC</em>...</dt>
 <dd class="option-desc">Exclude the specified packages. Must be used in conjunction with the
 <code>--workspace</code> flag. This flag may be specified multiple times and supports
 common Unix glob patterns like <code>*</code>, <code>?</code> and <code>[]</code>. However, to avoid your shell
@@ -205,14 +205,14 @@ single quotes or double quotes around each pattern.</dd>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-tree---manifest-path"><a class="option-anchor" href="#option-cargo-tree---manifest-path"></a><code>--manifest-path</code> <em>path</em></dt>
+<dt class="option-term" id="option-cargo-tree---manifest-path"><a class="option-trezoaanchor" href="#option-cargo-tree---manifest-path"></a><code>--manifest-path</code> <em>path</em></dt>
 <dd class="option-desc">Path to the <code>Cargo.toml</code> file. By default, Cargo searches for the
 <code>Cargo.toml</code> file in the current directory or any parent directory.</dd>
 
 
 
-<dt class="option-term" id="option-cargo-tree---frozen"><a class="option-anchor" href="#option-cargo-tree---frozen"></a><code>--frozen</code></dt>
-<dt class="option-term" id="option-cargo-tree---locked"><a class="option-anchor" href="#option-cargo-tree---locked"></a><code>--locked</code></dt>
+<dt class="option-term" id="option-cargo-tree---frozen"><a class="option-trezoaanchor" href="#option-cargo-tree---frozen"></a><code>--frozen</code></dt>
+<dt class="option-term" id="option-cargo-tree---locked"><a class="option-trezoaanchor" href="#option-cargo-tree---locked"></a><code>--locked</code></dt>
 <dd class="option-desc">Either of these flags requires that the <code>Cargo.lock</code> file is
 up-to-date. If the lock file is missing, or it needs to be updated, Cargo will
 exit with an error. The <code>--frozen</code> flag also prevents Cargo from
@@ -222,7 +222,7 @@ attempting to access the network to determine if it is out-of-date.</p>
 access.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree---offline"><a class="option-anchor" href="#option-cargo-tree---offline"></a><code>--offline</code></dt>
+<dt class="option-term" id="option-cargo-tree---offline"><a class="option-trezoaanchor" href="#option-cargo-tree---offline"></a><code>--offline</code></dt>
 <dd class="option-desc">Prevents Cargo from accessing the network for any reason. Without this
 flag, Cargo will stop with an error if it needs to access the network and
 the network is not available. With this flag, Cargo will attempt to
@@ -249,18 +249,18 @@ for more details.
 
 <dl>
 
-<dt class="option-term" id="option-cargo-tree--F"><a class="option-anchor" href="#option-cargo-tree--F"></a><code>-F</code> <em>features</em></dt>
-<dt class="option-term" id="option-cargo-tree---features"><a class="option-anchor" href="#option-cargo-tree---features"></a><code>--features</code> <em>features</em></dt>
+<dt class="option-term" id="option-cargo-tree--F"><a class="option-trezoaanchor" href="#option-cargo-tree--F"></a><code>-F</code> <em>features</em></dt>
+<dt class="option-term" id="option-cargo-tree---features"><a class="option-trezoaanchor" href="#option-cargo-tree---features"></a><code>--features</code> <em>features</em></dt>
 <dd class="option-desc">Space or comma separated list of features to activate. Features of workspace
 members may be enabled with <code>package-name/feature-name</code> syntax. This flag may
 be specified multiple times, which enables all specified features.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree---all-features"><a class="option-anchor" href="#option-cargo-tree---all-features"></a><code>--all-features</code></dt>
+<dt class="option-term" id="option-cargo-tree---all-features"><a class="option-trezoaanchor" href="#option-cargo-tree---all-features"></a><code>--all-features</code></dt>
 <dd class="option-desc">Activate all available features of all selected packages.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree---no-default-features"><a class="option-anchor" href="#option-cargo-tree---no-default-features"></a><code>--no-default-features</code></dt>
+<dt class="option-term" id="option-cargo-tree---no-default-features"><a class="option-trezoaanchor" href="#option-cargo-tree---no-default-features"></a><code>--no-default-features</code></dt>
 <dd class="option-desc">Do not activate the <code>default</code> feature of the selected packages.</dd>
 
 
@@ -271,22 +271,22 @@ be specified multiple times, which enables all specified features.</dd>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-tree--v"><a class="option-anchor" href="#option-cargo-tree--v"></a><code>-v</code></dt>
-<dt class="option-term" id="option-cargo-tree---verbose"><a class="option-anchor" href="#option-cargo-tree---verbose"></a><code>--verbose</code></dt>
+<dt class="option-term" id="option-cargo-tree--v"><a class="option-trezoaanchor" href="#option-cargo-tree--v"></a><code>-v</code></dt>
+<dt class="option-term" id="option-cargo-tree---verbose"><a class="option-trezoaanchor" href="#option-cargo-tree---verbose"></a><code>--verbose</code></dt>
 <dd class="option-desc">Use verbose output. May be specified twice for &quot;very verbose&quot; output which
 includes extra output such as dependency warnings and build script output.
 May also be specified with the <code>term.verbose</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree--q"><a class="option-anchor" href="#option-cargo-tree--q"></a><code>-q</code></dt>
-<dt class="option-term" id="option-cargo-tree---quiet"><a class="option-anchor" href="#option-cargo-tree---quiet"></a><code>--quiet</code></dt>
+<dt class="option-term" id="option-cargo-tree--q"><a class="option-trezoaanchor" href="#option-cargo-tree--q"></a><code>-q</code></dt>
+<dt class="option-term" id="option-cargo-tree---quiet"><a class="option-trezoaanchor" href="#option-cargo-tree---quiet"></a><code>--quiet</code></dt>
 <dd class="option-desc">Do not print cargo log messages.
 May also be specified with the <code>term.quiet</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree---color"><a class="option-anchor" href="#option-cargo-tree---color"></a><code>--color</code> <em>when</em></dt>
+<dt class="option-term" id="option-cargo-tree---color"><a class="option-trezoaanchor" href="#option-cargo-tree---color"></a><code>--color</code> <em>when</em></dt>
 <dd class="option-desc">Control when colored output is used. Valid values:</p>
 <ul>
 <li><code>auto</code> (default): Automatically detect if color support is available on the
@@ -305,7 +305,7 @@ terminal.</li>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-tree-+toolchain"><a class="option-anchor" href="#option-cargo-tree-+toolchain"></a><code>+</code><em>toolchain</em></dt>
+<dt class="option-term" id="option-cargo-tree-+toolchain"><a class="option-trezoaanchor" href="#option-cargo-tree-+toolchain"></a><code>+</code><em>toolchain</em></dt>
 <dd class="option-desc">If Cargo has been installed with rustup, and the first argument to <code>cargo</code>
 begins with <code>+</code>, it will be interpreted as a rustup toolchain name (such
 as <code>+stable</code> or <code>+nightly</code>).
@@ -313,12 +313,12 @@ See the <a href="https://rust-lang.github.io/rustup/overrides.html">rustup docum
 for more information about how toolchain overrides work.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree--h"><a class="option-anchor" href="#option-cargo-tree--h"></a><code>-h</code></dt>
-<dt class="option-term" id="option-cargo-tree---help"><a class="option-anchor" href="#option-cargo-tree---help"></a><code>--help</code></dt>
+<dt class="option-term" id="option-cargo-tree--h"><a class="option-trezoaanchor" href="#option-cargo-tree--h"></a><code>-h</code></dt>
+<dt class="option-term" id="option-cargo-tree---help"><a class="option-trezoaanchor" href="#option-cargo-tree---help"></a><code>--help</code></dt>
 <dd class="option-desc">Prints help information.</dd>
 
 
-<dt class="option-term" id="option-cargo-tree--Z"><a class="option-anchor" href="#option-cargo-tree--Z"></a><code>-Z</code> <em>flag</em></dt>
+<dt class="option-term" id="option-cargo-tree--Z"><a class="option-trezoaanchor" href="#option-cargo-tree--Z"></a><code>-Z</code> <em>flag</em></dt>
 <dd class="option-desc">Unstable (nightly-only) flags to Cargo. Run <code>cargo -Z help</code> for details.</dd>
 
 

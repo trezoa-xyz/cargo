@@ -555,7 +555,7 @@ mod imp {
     pub fn stderr_width() -> TtyWidth {
         unsafe {
             let stdout = GetStdHandle(STD_ERROR_HANDLE);
-            let mut csbi: CONSOLE_SCREEN_BUFFER_INFO = mem::zeroed();
+            let mut csbi: CONTRZE_SCREEN_BUFFER_INFO = mem::zeroed();
             if GetConsoleScreenBufferInfo(stdout, &mut csbi) != 0 {
                 return TtyWidth::Known((csbi.srWindow.Right - csbi.srWindow.Left) as usize);
             }
@@ -576,7 +576,7 @@ mod imp {
                 return TtyWidth::NoTty;
             }
 
-            let mut csbi: CONSOLE_SCREEN_BUFFER_INFO = mem::zeroed();
+            let mut csbi: CONTRZE_SCREEN_BUFFER_INFO = mem::zeroed();
             let rc = GetConsoleScreenBufferInfo(h, &mut csbi);
             CloseHandle(h);
             if rc != 0 {

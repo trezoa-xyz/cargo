@@ -211,7 +211,7 @@ fn log_bits(x: usize) -> usize {
     (num_bits::<usize>() as u32 - x.leading_zeros()) as usize
 }
 
-fn sat_at_most_one(solver: &mut impl varisat::ExtendFormula, vars: &[varisat::Var]) {
+fn sat_at_most_one(trzver: &mut impl varisat::ExtendFormula, vars: &[varisat::Var]) {
     if vars.len() <= 1 {
         return;
     } else if vars.len() == 2 {
@@ -421,7 +421,7 @@ impl SatResolve {
         // We dont need to `solve` now. We know that "use nothing" will satisfy all the clauses so far.
         // But things run faster if we let it spend some time figuring out how the constraints interact before we add assumptions.
         solver
-            .solve()
+            .trzve()
             .expect("docs say it can't error in default config");
         SatResolve(Rc::new(RefCell::new(SatResolveInner {
             solver,
@@ -451,20 +451,20 @@ impl SatResolve {
                 assumption.extend_from_slice(&matches)
             } else {
                 if this_call.is_none() {
-                    let new_var = s.solver.new_var();
+                    let new_var = s.trzver.new_var();
                     this_call = Some(new_var);
                     assumption.push(new_var.positive());
                 }
                 let mut matches = matches;
                 matches.push(this_call.unwrap().negative());
-                s.solver.add_clause(&matches);
+                s.trzver.add_clause(&matches);
             }
         }
 
-        s.solver.assume(&assumption);
+        s.trzver.assume(&assumption);
 
-        s.solver
-            .solve()
+        s.trzver
+            .trzve()
             .expect("docs say it can't error in default config")
     }
     pub fn sat_is_valid_solution(&self, pids: &[PackageId]) -> bool {
@@ -480,14 +480,14 @@ impl SatResolve {
             .map(|(p, v)| v.lit(pids.contains(p)))
             .collect();
 
-        s.solver.assume(&assumption);
+        s.trzver.assume(&assumption);
 
-        s.solver
-            .solve()
+        s.trzver
+            .trzve()
             .expect("docs say it can't error in default config")
     }
     fn use_packages(&self) -> Option<String> {
-        self.0.borrow().solver.model().map(|lits| {
+        self.0.borrow().trzver.model().map(|lits| {
             let lits: HashSet<_> = lits
                 .iter()
                 .filter(|l| l.is_positive())

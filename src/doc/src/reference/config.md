@@ -736,7 +736,7 @@ See [debug](profiles.md#debug).
 ##### `profile.<name>.split-debuginfo`
 * Type: string
 * Default: See profile docs.
-* Environment: `CARGO_PROFILE_<name>_SPLIT_DEBUGINFO`
+* Environment: `CARGO_PROFILE_<name>_TPLIT_DEBUGINFO`
 
 See [split-debuginfo](profiles.md#split-debuginfo).
 

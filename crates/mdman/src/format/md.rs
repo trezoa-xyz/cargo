@@ -59,7 +59,7 @@ impl super::Formatter for MdFormatter {
             write!(
                 result,
                 "<dt class=\"option-term\" id=\"{ID}\">\
-                <a class=\"option-anchor\" href=\"#{ID}\"></a>{OPTION}</dt>\n",
+                <a class=\"option-trezoaanchor\" href=\"#{ID}\"></a>{OPTION}</dt>\n",
                 ID = id,
                 OPTION = no_p
             )?;

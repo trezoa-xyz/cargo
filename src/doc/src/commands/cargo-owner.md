@@ -31,22 +31,22 @@ information about owners and publishing.
 
 <dl>
 
-<dt class="option-term" id="option-cargo-owner--a"><a class="option-anchor" href="#option-cargo-owner--a"></a><code>-a</code></dt>
-<dt class="option-term" id="option-cargo-owner---add"><a class="option-anchor" href="#option-cargo-owner---add"></a><code>--add</code> <em>login</em>...</dt>
+<dt class="option-term" id="option-cargo-owner--a"><a class="option-trezoaanchor" href="#option-cargo-owner--a"></a><code>-a</code></dt>
+<dt class="option-term" id="option-cargo-owner---add"><a class="option-trezoaanchor" href="#option-cargo-owner---add"></a><code>--add</code> <em>login</em>...</dt>
 <dd class="option-desc">Invite the given user or team as an owner.</dd>
 
 
-<dt class="option-term" id="option-cargo-owner--r"><a class="option-anchor" href="#option-cargo-owner--r"></a><code>-r</code></dt>
-<dt class="option-term" id="option-cargo-owner---remove"><a class="option-anchor" href="#option-cargo-owner---remove"></a><code>--remove</code> <em>login</em>...</dt>
+<dt class="option-term" id="option-cargo-owner--r"><a class="option-trezoaanchor" href="#option-cargo-owner--r"></a><code>-r</code></dt>
+<dt class="option-term" id="option-cargo-owner---remove"><a class="option-trezoaanchor" href="#option-cargo-owner---remove"></a><code>--remove</code> <em>login</em>...</dt>
 <dd class="option-desc">Remove the given user or team as an owner.</dd>
 
 
-<dt class="option-term" id="option-cargo-owner--l"><a class="option-anchor" href="#option-cargo-owner--l"></a><code>-l</code></dt>
-<dt class="option-term" id="option-cargo-owner---list"><a class="option-anchor" href="#option-cargo-owner---list"></a><code>--list</code></dt>
+<dt class="option-term" id="option-cargo-owner--l"><a class="option-trezoaanchor" href="#option-cargo-owner--l"></a><code>-l</code></dt>
+<dt class="option-term" id="option-cargo-owner---list"><a class="option-trezoaanchor" href="#option-cargo-owner---list"></a><code>--list</code></dt>
 <dd class="option-desc">List owners of a crate.</dd>
 
 
-<dt class="option-term" id="option-cargo-owner---token"><a class="option-anchor" href="#option-cargo-owner---token"></a><code>--token</code> <em>token</em></dt>
+<dt class="option-term" id="option-cargo-owner---token"><a class="option-trezoaanchor" href="#option-cargo-owner---token"></a><code>--token</code> <em>token</em></dt>
 <dd class="option-desc">API token to use when authenticating. This overrides the token stored in
 the credentials file (which is created by <a href="cargo-login.html">cargo-login(1)</a>).</p>
 <p><a href="../reference/config.html">Cargo config</a> environment variables can be
@@ -58,12 +58,12 @@ of the registry in all capital letters.</dd>
 
 
 
-<dt class="option-term" id="option-cargo-owner---index"><a class="option-anchor" href="#option-cargo-owner---index"></a><code>--index</code> <em>index</em></dt>
+<dt class="option-term" id="option-cargo-owner---index"><a class="option-trezoaanchor" href="#option-cargo-owner---index"></a><code>--index</code> <em>index</em></dt>
 <dd class="option-desc">The URL of the registry index to use.</dd>
 
 
 
-<dt class="option-term" id="option-cargo-owner---registry"><a class="option-anchor" href="#option-cargo-owner---registry"></a><code>--registry</code> <em>registry</em></dt>
+<dt class="option-term" id="option-cargo-owner---registry"><a class="option-trezoaanchor" href="#option-cargo-owner---registry"></a><code>--registry</code> <em>registry</em></dt>
 <dd class="option-desc">Name of the registry to use. Registry names are defined in <a href="../reference/config.html">Cargo config
 files</a>. If not specified, the default registry is used,
 which is defined by the <code>registry.default</code> config key which defaults to
@@ -76,22 +76,22 @@ which is defined by the <code>registry.default</code> config key which defaults 
 ### Display Options
 
 <dl>
-<dt class="option-term" id="option-cargo-owner--v"><a class="option-anchor" href="#option-cargo-owner--v"></a><code>-v</code></dt>
-<dt class="option-term" id="option-cargo-owner---verbose"><a class="option-anchor" href="#option-cargo-owner---verbose"></a><code>--verbose</code></dt>
+<dt class="option-term" id="option-cargo-owner--v"><a class="option-trezoaanchor" href="#option-cargo-owner--v"></a><code>-v</code></dt>
+<dt class="option-term" id="option-cargo-owner---verbose"><a class="option-trezoaanchor" href="#option-cargo-owner---verbose"></a><code>--verbose</code></dt>
 <dd class="option-desc">Use verbose output. May be specified twice for &quot;very verbose&quot; output which
 includes extra output such as dependency warnings and build script output.
 May also be specified with the <code>term.verbose</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-owner--q"><a class="option-anchor" href="#option-cargo-owner--q"></a><code>-q</code></dt>
-<dt class="option-term" id="option-cargo-owner---quiet"><a class="option-anchor" href="#option-cargo-owner---quiet"></a><code>--quiet</code></dt>
+<dt class="option-term" id="option-cargo-owner--q"><a class="option-trezoaanchor" href="#option-cargo-owner--q"></a><code>-q</code></dt>
+<dt class="option-term" id="option-cargo-owner---quiet"><a class="option-trezoaanchor" href="#option-cargo-owner---quiet"></a><code>--quiet</code></dt>
 <dd class="option-desc">Do not print cargo log messages.
 May also be specified with the <code>term.quiet</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-owner---color"><a class="option-anchor" href="#option-cargo-owner---color"></a><code>--color</code> <em>when</em></dt>
+<dt class="option-term" id="option-cargo-owner---color"><a class="option-trezoaanchor" href="#option-cargo-owner---color"></a><code>--color</code> <em>when</em></dt>
 <dd class="option-desc">Control when colored output is used. Valid values:</p>
 <ul>
 <li><code>auto</code> (default): Automatically detect if color support is available on the
@@ -109,7 +109,7 @@ terminal.</li>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-owner-+toolchain"><a class="option-anchor" href="#option-cargo-owner-+toolchain"></a><code>+</code><em>toolchain</em></dt>
+<dt class="option-term" id="option-cargo-owner-+toolchain"><a class="option-trezoaanchor" href="#option-cargo-owner-+toolchain"></a><code>+</code><em>toolchain</em></dt>
 <dd class="option-desc">If Cargo has been installed with rustup, and the first argument to <code>cargo</code>
 begins with <code>+</code>, it will be interpreted as a rustup toolchain name (such
 as <code>+stable</code> or <code>+nightly</code>).
@@ -117,12 +117,12 @@ See the <a href="https://rust-lang.github.io/rustup/overrides.html">rustup docum
 for more information about how toolchain overrides work.</dd>
 
 
-<dt class="option-term" id="option-cargo-owner--h"><a class="option-anchor" href="#option-cargo-owner--h"></a><code>-h</code></dt>
-<dt class="option-term" id="option-cargo-owner---help"><a class="option-anchor" href="#option-cargo-owner---help"></a><code>--help</code></dt>
+<dt class="option-term" id="option-cargo-owner--h"><a class="option-trezoaanchor" href="#option-cargo-owner--h"></a><code>-h</code></dt>
+<dt class="option-term" id="option-cargo-owner---help"><a class="option-trezoaanchor" href="#option-cargo-owner---help"></a><code>--help</code></dt>
 <dd class="option-desc">Prints help information.</dd>
 
 
-<dt class="option-term" id="option-cargo-owner--Z"><a class="option-anchor" href="#option-cargo-owner--Z"></a><code>-Z</code> <em>flag</em></dt>
+<dt class="option-term" id="option-cargo-owner--Z"><a class="option-trezoaanchor" href="#option-cargo-owner--Z"></a><code>-Z</code> <em>flag</em></dt>
 <dd class="option-desc">Unstable (nightly-only) flags to Cargo. Run <code>cargo -Z help</code> for details.</dd>
 
 

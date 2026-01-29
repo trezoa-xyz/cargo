@@ -31,16 +31,16 @@ current directory.
 
 <dl>
 
-<dt class="option-term" id="option-cargo-yank---vers"><a class="option-anchor" href="#option-cargo-yank---vers"></a><code>--vers</code> <em>version</em></dt>
-<dt class="option-term" id="option-cargo-yank---version"><a class="option-anchor" href="#option-cargo-yank---version"></a><code>--version</code> <em>version</em></dt>
+<dt class="option-term" id="option-cargo-yank---vers"><a class="option-trezoaanchor" href="#option-cargo-yank---vers"></a><code>--vers</code> <em>version</em></dt>
+<dt class="option-term" id="option-cargo-yank---version"><a class="option-trezoaanchor" href="#option-cargo-yank---version"></a><code>--version</code> <em>version</em></dt>
 <dd class="option-desc">The version to yank or un-yank.</dd>
 
 
-<dt class="option-term" id="option-cargo-yank---undo"><a class="option-anchor" href="#option-cargo-yank---undo"></a><code>--undo</code></dt>
+<dt class="option-term" id="option-cargo-yank---undo"><a class="option-trezoaanchor" href="#option-cargo-yank---undo"></a><code>--undo</code></dt>
 <dd class="option-desc">Undo a yank, putting a version back into the index.</dd>
 
 
-<dt class="option-term" id="option-cargo-yank---token"><a class="option-anchor" href="#option-cargo-yank---token"></a><code>--token</code> <em>token</em></dt>
+<dt class="option-term" id="option-cargo-yank---token"><a class="option-trezoaanchor" href="#option-cargo-yank---token"></a><code>--token</code> <em>token</em></dt>
 <dd class="option-desc">API token to use when authenticating. This overrides the token stored in
 the credentials file (which is created by <a href="cargo-login.html">cargo-login(1)</a>).</p>
 <p><a href="../reference/config.html">Cargo config</a> environment variables can be
@@ -52,12 +52,12 @@ of the registry in all capital letters.</dd>
 
 
 
-<dt class="option-term" id="option-cargo-yank---index"><a class="option-anchor" href="#option-cargo-yank---index"></a><code>--index</code> <em>index</em></dt>
+<dt class="option-term" id="option-cargo-yank---index"><a class="option-trezoaanchor" href="#option-cargo-yank---index"></a><code>--index</code> <em>index</em></dt>
 <dd class="option-desc">The URL of the registry index to use.</dd>
 
 
 
-<dt class="option-term" id="option-cargo-yank---registry"><a class="option-anchor" href="#option-cargo-yank---registry"></a><code>--registry</code> <em>registry</em></dt>
+<dt class="option-term" id="option-cargo-yank---registry"><a class="option-trezoaanchor" href="#option-cargo-yank---registry"></a><code>--registry</code> <em>registry</em></dt>
 <dd class="option-desc">Name of the registry to use. Registry names are defined in <a href="../reference/config.html">Cargo config
 files</a>. If not specified, the default registry is used,
 which is defined by the <code>registry.default</code> config key which defaults to
@@ -71,22 +71,22 @@ which is defined by the <code>registry.default</code> config key which defaults 
 
 <dl>
 
-<dt class="option-term" id="option-cargo-yank--v"><a class="option-anchor" href="#option-cargo-yank--v"></a><code>-v</code></dt>
-<dt class="option-term" id="option-cargo-yank---verbose"><a class="option-anchor" href="#option-cargo-yank---verbose"></a><code>--verbose</code></dt>
+<dt class="option-term" id="option-cargo-yank--v"><a class="option-trezoaanchor" href="#option-cargo-yank--v"></a><code>-v</code></dt>
+<dt class="option-term" id="option-cargo-yank---verbose"><a class="option-trezoaanchor" href="#option-cargo-yank---verbose"></a><code>--verbose</code></dt>
 <dd class="option-desc">Use verbose output. May be specified twice for &quot;very verbose&quot; output which
 includes extra output such as dependency warnings and build script output.
 May also be specified with the <code>term.verbose</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-yank--q"><a class="option-anchor" href="#option-cargo-yank--q"></a><code>-q</code></dt>
-<dt class="option-term" id="option-cargo-yank---quiet"><a class="option-anchor" href="#option-cargo-yank---quiet"></a><code>--quiet</code></dt>
+<dt class="option-term" id="option-cargo-yank--q"><a class="option-trezoaanchor" href="#option-cargo-yank--q"></a><code>-q</code></dt>
+<dt class="option-term" id="option-cargo-yank---quiet"><a class="option-trezoaanchor" href="#option-cargo-yank---quiet"></a><code>--quiet</code></dt>
 <dd class="option-desc">Do not print cargo log messages.
 May also be specified with the <code>term.quiet</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-yank---color"><a class="option-anchor" href="#option-cargo-yank---color"></a><code>--color</code> <em>when</em></dt>
+<dt class="option-term" id="option-cargo-yank---color"><a class="option-trezoaanchor" href="#option-cargo-yank---color"></a><code>--color</code> <em>when</em></dt>
 <dd class="option-desc">Control when colored output is used. Valid values:</p>
 <ul>
 <li><code>auto</code> (default): Automatically detect if color support is available on the
@@ -105,7 +105,7 @@ terminal.</li>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-yank-+toolchain"><a class="option-anchor" href="#option-cargo-yank-+toolchain"></a><code>+</code><em>toolchain</em></dt>
+<dt class="option-term" id="option-cargo-yank-+toolchain"><a class="option-trezoaanchor" href="#option-cargo-yank-+toolchain"></a><code>+</code><em>toolchain</em></dt>
 <dd class="option-desc">If Cargo has been installed with rustup, and the first argument to <code>cargo</code>
 begins with <code>+</code>, it will be interpreted as a rustup toolchain name (such
 as <code>+stable</code> or <code>+nightly</code>).
@@ -113,12 +113,12 @@ See the <a href="https://rust-lang.github.io/rustup/overrides.html">rustup docum
 for more information about how toolchain overrides work.</dd>
 
 
-<dt class="option-term" id="option-cargo-yank--h"><a class="option-anchor" href="#option-cargo-yank--h"></a><code>-h</code></dt>
-<dt class="option-term" id="option-cargo-yank---help"><a class="option-anchor" href="#option-cargo-yank---help"></a><code>--help</code></dt>
+<dt class="option-term" id="option-cargo-yank--h"><a class="option-trezoaanchor" href="#option-cargo-yank--h"></a><code>-h</code></dt>
+<dt class="option-term" id="option-cargo-yank---help"><a class="option-trezoaanchor" href="#option-cargo-yank---help"></a><code>--help</code></dt>
 <dd class="option-desc">Prints help information.</dd>
 
 
-<dt class="option-term" id="option-cargo-yank--Z"><a class="option-anchor" href="#option-cargo-yank--Z"></a><code>-Z</code> <em>flag</em></dt>
+<dt class="option-term" id="option-cargo-yank--Z"><a class="option-trezoaanchor" href="#option-cargo-yank--Z"></a><code>-Z</code> <em>flag</em></dt>
 <dd class="option-desc">Unstable (nightly-only) flags to Cargo. Run <code>cargo -Z help</code> for details.</dd>
 
 

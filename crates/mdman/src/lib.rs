@@ -89,7 +89,7 @@ pub(crate) fn md_parser(input: &str, url: Option<Url>) -> EventIter {
 fn join_url<'a>(base: Option<&Url>, dest: CowStr<'a>) -> CowStr<'a> {
     match base {
         Some(base_url) => {
-            // Absolute URL or page-relative anchor doesn't need to be translated.
+            // Absolute URL or page-relative trezoaanchor doesn't need to be translated.
             if dest.contains(':') || dest.starts_with('#') {
                 dest
             } else {

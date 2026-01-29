@@ -37,27 +37,27 @@ When you add a package that is already present, the existing entry will be updat
 
 <dl>
 
-<dt class="option-term" id="option-cargo-add---git"><a class="option-anchor" href="#option-cargo-add---git"></a><code>--git</code> <em>url</em></dt>
+<dt class="option-term" id="option-cargo-add---git"><a class="option-trezoaanchor" href="#option-cargo-add---git"></a><code>--git</code> <em>url</em></dt>
 <dd class="option-desc"><a href="../reference/specifying-dependencies.html#specifying-dependencies-from-git-repositories">Git URL to add the specified crate from</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---branch"><a class="option-anchor" href="#option-cargo-add---branch"></a><code>--branch</code> <em>branch</em></dt>
+<dt class="option-term" id="option-cargo-add---branch"><a class="option-trezoaanchor" href="#option-cargo-add---branch"></a><code>--branch</code> <em>branch</em></dt>
 <dd class="option-desc">Branch to use when adding from git.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---tag"><a class="option-anchor" href="#option-cargo-add---tag"></a><code>--tag</code> <em>tag</em></dt>
+<dt class="option-term" id="option-cargo-add---tag"><a class="option-trezoaanchor" href="#option-cargo-add---tag"></a><code>--tag</code> <em>tag</em></dt>
 <dd class="option-desc">Tag to use when adding from git.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---rev"><a class="option-anchor" href="#option-cargo-add---rev"></a><code>--rev</code> <em>sha</em></dt>
+<dt class="option-term" id="option-cargo-add---rev"><a class="option-trezoaanchor" href="#option-cargo-add---rev"></a><code>--rev</code> <em>sha</em></dt>
 <dd class="option-desc">Specific commit to use when adding from git.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---path"><a class="option-anchor" href="#option-cargo-add---path"></a><code>--path</code> <em>path</em></dt>
+<dt class="option-term" id="option-cargo-add---path"><a class="option-trezoaanchor" href="#option-cargo-add---path"></a><code>--path</code> <em>path</em></dt>
 <dd class="option-desc"><a href="../reference/specifying-dependencies.html#specifying-path-dependencies">Filesystem path</a> to local crate to add.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---registry"><a class="option-anchor" href="#option-cargo-add---registry"></a><code>--registry</code> <em>registry</em></dt>
+<dt class="option-term" id="option-cargo-add---registry"><a class="option-trezoaanchor" href="#option-cargo-add---registry"></a><code>--registry</code> <em>registry</em></dt>
 <dd class="option-desc">Name of the registry to use. Registry names are defined in <a href="../reference/config.html">Cargo config
 files</a>. If not specified, the default registry is used,
 which is defined by the <code>registry.default</code> config key which defaults to
@@ -71,15 +71,15 @@ which is defined by the <code>registry.default</code> config key which defaults 
 
 <dl>
 
-<dt class="option-term" id="option-cargo-add---dev"><a class="option-anchor" href="#option-cargo-add---dev"></a><code>--dev</code></dt>
+<dt class="option-term" id="option-cargo-add---dev"><a class="option-trezoaanchor" href="#option-cargo-add---dev"></a><code>--dev</code></dt>
 <dd class="option-desc">Add as a <a href="../reference/specifying-dependencies.html#development-dependencies">development dependency</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---build"><a class="option-anchor" href="#option-cargo-add---build"></a><code>--build</code></dt>
+<dt class="option-term" id="option-cargo-add---build"><a class="option-trezoaanchor" href="#option-cargo-add---build"></a><code>--build</code></dt>
 <dd class="option-desc">Add as a <a href="../reference/specifying-dependencies.html#build-dependencies">build dependency</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---target"><a class="option-anchor" href="#option-cargo-add---target"></a><code>--target</code> <em>target</em></dt>
+<dt class="option-term" id="option-cargo-add---target"><a class="option-trezoaanchor" href="#option-cargo-add---target"></a><code>--target</code> <em>target</em></dt>
 <dd class="option-desc">Add as a dependency to the <a href="../reference/specifying-dependencies.html#platform-specific-dependencies">given target platform</a>.</dd>
 
 
@@ -92,27 +92,27 @@ which is defined by the <code>registry.default</code> config key which defaults 
 
 <dl>
 
-<dt class="option-term" id="option-cargo-add---rename"><a class="option-anchor" href="#option-cargo-add---rename"></a><code>--rename</code> <em>name</em></dt>
+<dt class="option-term" id="option-cargo-add---rename"><a class="option-trezoaanchor" href="#option-cargo-add---rename"></a><code>--rename</code> <em>name</em></dt>
 <dd class="option-desc"><a href="../reference/specifying-dependencies.html#renaming-dependencies-in-cargotoml">Rename</a> the dependency.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---optional"><a class="option-anchor" href="#option-cargo-add---optional"></a><code>--optional</code></dt>
+<dt class="option-term" id="option-cargo-add---optional"><a class="option-trezoaanchor" href="#option-cargo-add---optional"></a><code>--optional</code></dt>
 <dd class="option-desc">Mark the dependency as <a href="../reference/features.html#optional-dependencies">optional</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---no-optional"><a class="option-anchor" href="#option-cargo-add---no-optional"></a><code>--no-optional</code></dt>
+<dt class="option-term" id="option-cargo-add---no-optional"><a class="option-trezoaanchor" href="#option-cargo-add---no-optional"></a><code>--no-optional</code></dt>
 <dd class="option-desc">Mark the dependency as <a href="../reference/features.html#optional-dependencies">required</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---no-default-features"><a class="option-anchor" href="#option-cargo-add---no-default-features"></a><code>--no-default-features</code></dt>
+<dt class="option-term" id="option-cargo-add---no-default-features"><a class="option-trezoaanchor" href="#option-cargo-add---no-default-features"></a><code>--no-default-features</code></dt>
 <dd class="option-desc">Disable the <a href="../reference/features.html#dependency-features">default features</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---default-features"><a class="option-anchor" href="#option-cargo-add---default-features"></a><code>--default-features</code></dt>
+<dt class="option-term" id="option-cargo-add---default-features"><a class="option-trezoaanchor" href="#option-cargo-add---default-features"></a><code>--default-features</code></dt>
 <dd class="option-desc">Re-enable the <a href="../reference/features.html#dependency-features">default features</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---features"><a class="option-anchor" href="#option-cargo-add---features"></a><code>--features</code> <em>features</em></dt>
+<dt class="option-term" id="option-cargo-add---features"><a class="option-trezoaanchor" href="#option-cargo-add---features"></a><code>--features</code> <em>features</em></dt>
 <dd class="option-desc">Space or comma separated list of <a href="../reference/features.html#dependency-features">features to
 activate</a>. When adding multiple
 crates, the features for a specific crate may be enabled with
@@ -126,22 +126,22 @@ which enables all specified features.</dd>
 ### Display Options
 
 <dl>
-<dt class="option-term" id="option-cargo-add--v"><a class="option-anchor" href="#option-cargo-add--v"></a><code>-v</code></dt>
-<dt class="option-term" id="option-cargo-add---verbose"><a class="option-anchor" href="#option-cargo-add---verbose"></a><code>--verbose</code></dt>
+<dt class="option-term" id="option-cargo-add--v"><a class="option-trezoaanchor" href="#option-cargo-add--v"></a><code>-v</code></dt>
+<dt class="option-term" id="option-cargo-add---verbose"><a class="option-trezoaanchor" href="#option-cargo-add---verbose"></a><code>--verbose</code></dt>
 <dd class="option-desc">Use verbose output. May be specified twice for &quot;very verbose&quot; output which
 includes extra output such as dependency warnings and build script output.
 May also be specified with the <code>term.verbose</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-add--q"><a class="option-anchor" href="#option-cargo-add--q"></a><code>-q</code></dt>
-<dt class="option-term" id="option-cargo-add---quiet"><a class="option-anchor" href="#option-cargo-add---quiet"></a><code>--quiet</code></dt>
+<dt class="option-term" id="option-cargo-add--q"><a class="option-trezoaanchor" href="#option-cargo-add--q"></a><code>-q</code></dt>
+<dt class="option-term" id="option-cargo-add---quiet"><a class="option-trezoaanchor" href="#option-cargo-add---quiet"></a><code>--quiet</code></dt>
 <dd class="option-desc">Do not print cargo log messages.
 May also be specified with the <code>term.quiet</code>
 <a href="../reference/config.html">config value</a>.</dd>
 
 
-<dt class="option-term" id="option-cargo-add---color"><a class="option-anchor" href="#option-cargo-add---color"></a><code>--color</code> <em>when</em></dt>
+<dt class="option-term" id="option-cargo-add---color"><a class="option-trezoaanchor" href="#option-cargo-add---color"></a><code>--color</code> <em>when</em></dt>
 <dd class="option-desc">Control when colored output is used. Valid values:</p>
 <ul>
 <li><code>auto</code> (default): Automatically detect if color support is available on the
@@ -158,7 +158,7 @@ terminal.</li>
 ### Manifest Options
 
 <dl>
-<dt class="option-term" id="option-cargo-add---manifest-path"><a class="option-anchor" href="#option-cargo-add---manifest-path"></a><code>--manifest-path</code> <em>path</em></dt>
+<dt class="option-term" id="option-cargo-add---manifest-path"><a class="option-trezoaanchor" href="#option-cargo-add---manifest-path"></a><code>--manifest-path</code> <em>path</em></dt>
 <dd class="option-desc">Path to the <code>Cargo.toml</code> file. By default, Cargo searches for the
 <code>Cargo.toml</code> file in the current directory or any parent directory.</dd>
 
@@ -169,7 +169,7 @@ terminal.</li>
 
 <dl>
 
-<dt class="option-term" id="option-cargo-add-+toolchain"><a class="option-anchor" href="#option-cargo-add-+toolchain"></a><code>+</code><em>toolchain</em></dt>
+<dt class="option-term" id="option-cargo-add-+toolchain"><a class="option-trezoaanchor" href="#option-cargo-add-+toolchain"></a><code>+</code><em>toolchain</em></dt>
 <dd class="option-desc">If Cargo has been installed with rustup, and the first argument to <code>cargo</code>
 begins with <code>+</code>, it will be interpreted as a rustup toolchain name (such
 as <code>+stable</code> or <code>+nightly</code>).
@@ -177,12 +177,12 @@ See the <a href="https://rust-lang.github.io/rustup/overrides.html">rustup docum
 for more information about how toolchain overrides work.</dd>
 
 
-<dt class="option-term" id="option-cargo-add--h"><a class="option-anchor" href="#option-cargo-add--h"></a><code>-h</code></dt>
-<dt class="option-term" id="option-cargo-add---help"><a class="option-anchor" href="#option-cargo-add---help"></a><code>--help</code></dt>
+<dt class="option-term" id="option-cargo-add--h"><a class="option-trezoaanchor" href="#option-cargo-add--h"></a><code>-h</code></dt>
+<dt class="option-term" id="option-cargo-add---help"><a class="option-trezoaanchor" href="#option-cargo-add---help"></a><code>--help</code></dt>
 <dd class="option-desc">Prints help information.</dd>
 
 
-<dt class="option-term" id="option-cargo-add--Z"><a class="option-anchor" href="#option-cargo-add--Z"></a><code>-Z</code> <em>flag</em></dt>
+<dt class="option-term" id="option-cargo-add--Z"><a class="option-trezoaanchor" href="#option-cargo-add--Z"></a><code>-Z</code> <em>flag</em></dt>
 <dd class="option-desc">Unstable (nightly-only) flags to Cargo. Run <code>cargo -Z help</code> for details.</dd>
 
 

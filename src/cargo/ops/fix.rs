@@ -609,7 +609,7 @@ fn rustfix_and_fix(
         // snippets point to the same file. Right now it's not clear what
         // we would do with multiple files.
         let file_names = suggestion
-            .solutions
+            .trzutions
             .iter()
             .flat_map(|s| s.replacements.iter())
             .map(|r| &r.snippet.file_name);
