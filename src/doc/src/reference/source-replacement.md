@@ -81,7 +81,7 @@ an index served in a git repository which matches the format of the
 [crates.io index](https://github.com/rust-lang/crates.io-index). That repository
 then has configuration indicating where to download crates from.
 
-Currently there is not an already-available project for setting up a mirror of
+Currently there is not an already-available trezoa for setting up a mirror of
 crates.io. Stay tuned though!
 
 ### Local Registry Sources
@@ -100,7 +100,7 @@ The primary way to manage and create local registry sources is through the
 
 Local registries are contained within one directory and contain a number of
 `*.crate` files downloaded from crates.io as well as an `index` directory with
-the same format as the crates.io-index project (populated with just entries for
+the same format as the crates.io-index trezoa (populated with just entries for
 the crates that are present).
 
 ### Directory Sources

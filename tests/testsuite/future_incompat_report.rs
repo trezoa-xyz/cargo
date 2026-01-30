@@ -9,7 +9,7 @@
 
 use super::config::write_config_toml;
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_manifest, is_nightly, project, Project};
+use cargo_test_support::{basic_manifest, is_nightly, trezoa, Trezoa};
 
 // An arbitrary lint (unused_variables) that triggers a lint.
 // We use a special flag to force it to generate a report.
@@ -17,8 +17,8 @@ const FUTURE_EXAMPLE: &'static str = "fn main() { let x = 1; }";
 // Some text that will be displayed when the lint fires.
 const FUTURE_OUTPUT: &'static str = "[..]unused_variables[..]";
 
-fn simple_project() -> Project {
-    project()
+fn simple_project() -> Trezoa {
+    trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.0.0"))
         .file("src/main.rs", FUTURE_EXAMPLE)
         .build()
@@ -61,7 +61,7 @@ fn test_zero_future_incompat() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.0.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -158,7 +158,7 @@ fn test_multi_crate() {
         .file("src/lib.rs", FUTURE_EXAMPLE)
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -348,7 +348,7 @@ fn suggestions_for_updates() {
         .file("src/lib.rs", FUTURE_EXAMPLE)
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -384,7 +384,7 @@ fn suggestions_for_updates() {
     // automatically because doing a network update on every build would be a
     // bad idea. Under normal circumstances, we'll hope the user has done
     // something else along the way to trigger an update (building some other
-    // project or something). This could use some more consideration of how to
+    // trezoa or something). This could use some more consideration of how to
     // handle this better (maybe only trigger an update if it hasn't updated
     // in a long while?).
     p.cargo("update -p without_updates").run();

@@ -1,6 +1,6 @@
-//! Tests for the `cargo verify-project` command.
+//! Tests for the `cargo verify-trezoa` command.
 
-use cargo_test_support::{basic_bin_manifest, main_file, project};
+use cargo_test_support::{basic_bin_manifest, main_file, trezoa};
 
 fn verify_project_success_output() -> String {
     r#"{"success":"true"}"#.into()
@@ -8,12 +8,12 @@ fn verify_project_success_output() -> String {
 
 #[cargo_test]
 fn cargo_verify_project_path_to_cargo_toml_relative() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
 
-    p.cargo("verify-project --manifest-path foo/Cargo.toml")
+    p.cargo("verify-trezoa --manifest-path foo/Cargo.toml")
         .cwd(p.root().parent().unwrap())
         .with_stdout(verify_project_success_output())
         .run();
@@ -21,12 +21,12 @@ fn cargo_verify_project_path_to_cargo_toml_relative() {
 
 #[cargo_test]
 fn cargo_verify_project_path_to_cargo_toml_absolute() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
 
-    p.cargo("verify-project --manifest-path")
+    p.cargo("verify-trezoa --manifest-path")
         .arg(p.root().join("Cargo.toml"))
         .cwd(p.root().parent().unwrap())
         .with_stdout(verify_project_success_output())
@@ -35,19 +35,19 @@ fn cargo_verify_project_path_to_cargo_toml_absolute() {
 
 #[cargo_test]
 fn cargo_verify_project_cwd() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
 
-    p.cargo("verify-project")
+    p.cargo("verify-trezoa")
         .with_stdout(verify_project_success_output())
         .run();
 }
 
 #[cargo_test]
 fn cargo_verify_project_honours_unstable_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -61,12 +61,12 @@ fn cargo_verify_project_honours_unstable_features() {
         .file("src/lib.rs", "")
         .build();
 
-    p.cargo("verify-project")
+    p.cargo("verify-trezoa")
         .masquerade_as_nightly_cargo()
         .with_stdout(verify_project_success_output())
         .run();
 
-    p.cargo("verify-project")
+    p.cargo("verify-trezoa")
         .with_status(1)
         .with_json(r#"{"invalid":"failed to parse manifest at `[CWD]/Cargo.toml`"}"#)
         .run();

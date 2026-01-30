@@ -3,14 +3,14 @@
 use cargo::core::compiler::RustDocFingerprint;
 use cargo_test_support::paths::CargoPathExt;
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_lib_manifest, basic_manifest, git, project};
+use cargo_test_support::{basic_lib_manifest, basic_manifest, git, trezoa};
 use cargo_test_support::{is_nightly, rustc_host, symlink_supported, tools};
 use std::fs;
 use std::str;
 
 #[cargo_test]
 fn simple() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -40,7 +40,7 @@ fn simple() {
 
 #[cargo_test]
 fn doc_no_libs() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -62,7 +62,7 @@ fn doc_no_libs() {
 
 #[cargo_test]
 fn doc_twice() {
-    let p = project().file("src/lib.rs", "pub fn foo() {}").build();
+    let p = trezoa().file("src/lib.rs", "pub fn foo() {}").build();
 
     p.cargo("doc")
         .with_stderr(
@@ -78,7 +78,7 @@ fn doc_twice() {
 
 #[cargo_test]
 fn doc_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -127,7 +127,7 @@ fn doc_deps() {
 
 #[cargo_test]
 fn doc_no_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -162,7 +162,7 @@ fn doc_no_deps() {
 
 #[cargo_test]
 fn doc_only_bin() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -189,7 +189,7 @@ fn doc_only_bin() {
 
 #[cargo_test]
 fn doc_multiple_targets_same_name_lib() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -237,7 +237,7 @@ Consider documenting only one, renaming one, or marking one with `doc = false` i
 
 #[cargo_test]
 fn doc_multiple_targets_same_name() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -291,7 +291,7 @@ the same path; see <https://github.com/rust-lang/cargo/issues/6313>.
 
 #[cargo_test]
 fn doc_multiple_targets_same_name_bin() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -335,7 +335,7 @@ Consider documenting only one, renaming one, or marking one with `doc = false` i
 
 #[cargo_test]
 fn doc_multiple_targets_same_name_undoced() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -373,7 +373,7 @@ fn doc_multiple_targets_same_name_undoced() {
 
 #[cargo_test]
 fn doc_lib_bin_same_name_documents_lib() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -408,7 +408,7 @@ fn doc_lib_bin_same_name_documents_lib() {
 
 #[cargo_test]
 fn doc_lib_bin_same_name_documents_lib_when_requested() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -443,7 +443,7 @@ fn doc_lib_bin_same_name_documents_lib_when_requested() {
 
 #[cargo_test]
 fn doc_lib_bin_same_name_documents_named_bin_when_requested() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -488,7 +488,7 @@ the same path; see <https://github.com/rust-lang/cargo/issues/6313>.
 
 #[cargo_test]
 fn doc_lib_bin_same_name_documents_bins_when_requested() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -533,7 +533,7 @@ the same path; see <https://github.com/rust-lang/cargo/issues/6313>.
 
 #[cargo_test]
 fn doc_lib_bin_example_same_name_documents_named_example_when_requested() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -579,7 +579,7 @@ fn doc_lib_bin_example_same_name_documents_named_example_when_requested() {
 
 #[cargo_test]
 fn doc_lib_bin_example_same_name_documents_examples_when_requested() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -639,7 +639,7 @@ fn doc_lib_bin_example_same_name_documents_examples_when_requested() {
 
 #[cargo_test]
 fn doc_dash_p() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -684,7 +684,7 @@ fn doc_dash_p() {
 
 #[cargo_test]
 fn doc_all_exclude() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -711,7 +711,7 @@ fn doc_all_exclude() {
 
 #[cargo_test]
 fn doc_all_exclude_glob() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -738,7 +738,7 @@ fn doc_all_exclude_glob() {
 
 #[cargo_test]
 fn doc_same_name() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/bin/main.rs", "fn main() {}")
         .file("examples/main.rs", "fn main() {}")
@@ -756,7 +756,7 @@ fn doc_target() {
     }
     const TARGET: &str = "arm-unknown-linux-gnueabihf";
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -783,7 +783,7 @@ fn doc_target() {
 
 #[cargo_test]
 fn target_specific_not_documented() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -806,7 +806,7 @@ fn target_specific_not_documented() {
 
 #[cargo_test]
 fn output_not_captured() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -839,7 +839,7 @@ fn output_not_captured() {
 
 #[cargo_test]
 fn target_specific_documented() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -881,7 +881,7 @@ fn target_specific_documented() {
 
 #[cargo_test]
 fn no_document_build_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -912,7 +912,7 @@ fn no_document_build_deps() {
 
 #[cargo_test]
 fn doc_release() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("build --release").run();
     p.cargo("doc --release -v")
@@ -928,7 +928,7 @@ fn doc_release() {
 
 #[cargo_test]
 fn doc_multiple_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -960,7 +960,7 @@ fn doc_multiple_deps() {
 
 #[cargo_test]
 fn features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1044,7 +1044,7 @@ fn features() {
 
 #[cargo_test]
 fn rerun_when_dir_removed() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -1065,7 +1065,7 @@ fn rerun_when_dir_removed() {
 
 #[cargo_test]
 fn document_only_lib() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -1090,7 +1090,7 @@ fn document_only_lib() {
 
 #[cargo_test]
 fn plugins_no_use_target() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1110,11 +1110,11 @@ fn plugins_no_use_target() {
 
 #[cargo_test]
 fn doc_all_workspace() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -1139,7 +1139,7 @@ fn doc_all_workspace() {
 
 #[cargo_test]
 fn doc_all_virtual_manifest() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1162,7 +1162,7 @@ fn doc_all_virtual_manifest() {
 
 #[cargo_test]
 fn doc_virtual_manifest_all_implied() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1185,7 +1185,7 @@ fn doc_virtual_manifest_all_implied() {
 
 #[cargo_test]
 fn doc_virtual_manifest_one_project() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1212,7 +1212,7 @@ fn doc_virtual_manifest_one_project() {
 
 #[cargo_test]
 fn doc_virtual_manifest_glob() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1239,7 +1239,7 @@ fn doc_virtual_manifest_glob() {
 
 #[cargo_test]
 fn doc_all_member_dependency_same_name() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1250,7 +1250,7 @@ fn doc_all_member_dependency_same_name() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
 
@@ -1287,7 +1287,7 @@ the same path; see <https://github.com/rust-lang/cargo/issues/6313>.
 
 #[cargo_test]
 fn doc_workspace_open_help_message() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1317,7 +1317,7 @@ fn doc_extern_map_local() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1346,7 +1346,7 @@ fn doc_extern_map_local() {
 
 #[cargo_test]
 fn open_no_doc_crate() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1371,7 +1371,7 @@ fn open_no_doc_crate() {
 
 #[cargo_test]
 fn doc_workspace_open_different_library_and_package_names() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1419,7 +1419,7 @@ fn doc_workspace_open_different_library_and_package_names() {
 
 #[cargo_test]
 fn doc_workspace_open_binary() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1450,7 +1450,7 @@ fn doc_workspace_open_binary() {
 
 #[cargo_test]
 fn doc_workspace_open_binary_and_library() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1484,7 +1484,7 @@ fn doc_workspace_open_binary_and_library() {
 
 #[cargo_test]
 fn doc_edition() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1509,7 +1509,7 @@ fn doc_edition() {
 
 #[cargo_test]
 fn doc_target_edition() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1538,7 +1538,7 @@ fn doc_target_edition() {
 // caused `cargo doc` to fail.
 #[cargo_test]
 fn issue_5345() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1565,7 +1565,7 @@ fn issue_5345() {
 
 #[cargo_test]
 fn doc_private_items() {
-    let foo = project()
+    let foo = trezoa()
         .file("src/lib.rs", "mod private { fn private_item() {} }")
         .build();
     foo.cargo("doc --document-private-items").run();
@@ -1579,7 +1579,7 @@ fn doc_private_items() {
 
 #[cargo_test]
 fn doc_private_ws() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1620,7 +1620,7 @@ fn doc_cap_lints() {
             .file("src/lib.rs", BAD_INTRA_LINK_LIB)
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1660,7 +1660,7 @@ fn doc_cap_lints() {
 
 #[cargo_test]
 fn doc_message_format() {
-    let p = project().file("src/lib.rs", BAD_INTRA_LINK_LIB).build();
+    let p = trezoa().file("src/lib.rs", BAD_INTRA_LINK_LIB).build();
 
     p.cargo("doc --message-format=json")
         .with_status(101)
@@ -1688,7 +1688,7 @@ fn doc_message_format() {
 #[cargo_test]
 fn doc_json_artifacts() {
     // Checks the output of json artifact messages.
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/bin/somebin.rs", "fn main() {}")
         .build();
@@ -1770,7 +1770,7 @@ fn doc_json_artifacts() {
 
 #[cargo_test]
 fn short_message_format() {
-    let p = project().file("src/lib.rs", BAD_INTRA_LINK_LIB).build();
+    let p = trezoa().file("src/lib.rs", BAD_INTRA_LINK_LIB).build();
     p.cargo("doc --message-format=short")
         .with_status(101)
         .with_stderr_contains("src/lib.rs:4:6: error: [..]`bad_link`[..]")
@@ -1779,7 +1779,7 @@ fn short_message_format() {
 
 #[cargo_test]
 fn doc_example() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1817,7 +1817,7 @@ fn doc_example() {
 
 #[cargo_test]
 fn doc_example_with_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1881,7 +1881,7 @@ fn doc_example_with_deps() {
 
 #[cargo_test]
 fn bin_private_items() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1933,7 +1933,7 @@ fn bin_private_items() {
 
 #[cargo_test]
 fn bin_private_items_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1986,7 +1986,7 @@ fn bin_private_items_deps() {
 
 #[cargo_test]
 fn crate_versions() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2017,7 +2017,7 @@ fn crate_versions() {
 
 #[cargo_test]
 fn crate_versions_flag_is_overridden() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2057,7 +2057,7 @@ fn doc_test_in_workspace() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2071,7 +2071,7 @@ fn doc_test_in_workspace() {
         .file(
             "crate-a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "crate-a"
                 version = "0.1.0"
             "#,
@@ -2087,7 +2087,7 @@ fn doc_test_in_workspace() {
         .file(
             "crate-b/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "crate-b"
                 version = "0.1.0"
             "#,
@@ -2142,8 +2142,8 @@ LLVM version: 9.0
         rustc_host()
     );
 
-    // Create the dummy project.
-    let dummy_project = project()
+    // Create the dummy trezoa.
+    let dummy_project = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2225,8 +2225,8 @@ LLVM version: 9.0
         rustc_host()
     );
 
-    // Create the dummy project.
-    let dummy_project = project()
+    // Create the dummy trezoa.
+    let dummy_project = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2305,7 +2305,7 @@ fn doc_fingerprint_unusual_behavior() {
     if !symlink_supported() {
         return;
     }
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.build_dir().mkdir_p();
     let real_doc = p.root().join("doc");
     real_doc.mkdir_p();
@@ -2364,7 +2364,7 @@ fn scrape_examples_basic() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2404,7 +2404,7 @@ fn scrape_examples_avoid_build_script_cycle() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         // package with build dependency
         .file(
             "Cargo.toml",
@@ -2451,7 +2451,7 @@ fn scrape_examples_complex_reverse_dependencies() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2513,7 +2513,7 @@ fn scrape_examples_crate_with_dash() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2541,7 +2541,7 @@ fn scrape_examples_missing_flag() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2567,7 +2567,7 @@ fn scrape_examples_configure_profile() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2600,7 +2600,7 @@ fn scrape_examples_issue_10545() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"                
@@ -2650,7 +2650,7 @@ fn lib_before_bin() {
     // Checks that the library is documented before the binary.
     // Previously they were built concurrently, which can cause issues
     // if the bin has intra-doc links to the lib.
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -2691,7 +2691,7 @@ fn lib_before_bin() {
 #[cargo_test]
 fn doc_lib_false() {
     // doc = false for a library
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2742,7 +2742,7 @@ fn doc_lib_false() {
 fn doc_lib_false_dep() {
     // doc = false for a dependency
     // Ensures that the rmeta gets produced
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2790,7 +2790,7 @@ fn link_to_private_item() {
     #[allow(dead_code)]
     fn bar() {}
     "#;
-    let p = project().file("src/lib.rs", main).build();
+    let p = trezoa().file("src/lib.rs", main).build();
     p.cargo("doc")
         .with_stderr_contains("[..] documentation for `foo` links to private item `bar`")
         .run();

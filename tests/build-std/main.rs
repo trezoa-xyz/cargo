@@ -61,7 +61,7 @@ impl BuildStd for Execs {
 
 #[cargo_test(build_std)]
 fn basic() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             "
@@ -129,7 +129,7 @@ fn basic() {
 
 #[cargo_test(build_std)]
 fn cross_custom() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -172,7 +172,7 @@ fn cross_custom() {
 
 #[cargo_test(build_std)]
 fn custom_test_framework() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"

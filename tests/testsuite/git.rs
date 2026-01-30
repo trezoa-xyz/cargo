@@ -11,8 +11,8 @@ use std::sync::Arc;
 use std::thread;
 
 use cargo_test_support::paths::{self, CargoPathExt};
-use cargo_test_support::{basic_lib_manifest, basic_manifest, git, main_file, path2url, project};
-use cargo_test_support::{sleep_ms, t, Project};
+use cargo_test_support::{basic_lib_manifest, basic_manifest, git, main_file, path2url, trezoa};
+use cargo_test_support::{sleep_ms, t, Trezoa};
 
 fn disable_git_cli() -> bool {
     // mingw git on Windows does not support Windows-style file URIs.
@@ -23,9 +23,9 @@ fn disable_git_cli() -> bool {
 
 #[cargo_test]
 fn cargo_compile_simple_git_dep() {
-    let project = project();
-    let git_project = git::new("dep1", |project| {
-        project
+    let trezoa = trezoa();
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file(
                 "src/dep1.rs",
@@ -37,12 +37,12 @@ fn cargo_compile_simple_git_dep() {
             )
     });
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -63,7 +63,7 @@ fn cargo_compile_simple_git_dep() {
 
     let git_root = git_project.root();
 
-    project
+    trezoa
         .cargo("build")
         .with_stderr(&format!(
             "[UPDATING] git repository `{}`\n\
@@ -75,19 +75,19 @@ fn cargo_compile_simple_git_dep() {
         ))
         .run();
 
-    assert!(project.bin("foo").is_file());
+    assert!(trezoa.bin("foo").is_file());
 
-    project
-        .process(&project.bin("foo"))
+    trezoa
+        .process(&trezoa.bin("foo"))
         .with_stdout("hello world\n")
         .run();
 }
 
 #[cargo_test]
 fn cargo_compile_git_dep_branch() {
-    let project = project();
-    let git_project = git::new("dep1", |project| {
-        project
+    let trezoa = trezoa();
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file(
                 "src/dep1.rs",
@@ -105,12 +105,12 @@ fn cargo_compile_git_dep_branch() {
     let head = repo.find_commit(head).unwrap();
     repo.branch("branchy", &head, true).unwrap();
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -133,7 +133,7 @@ fn cargo_compile_git_dep_branch() {
 
     let git_root = git_project.root();
 
-    project
+    trezoa
         .cargo("build")
         .with_stderr(&format!(
             "[UPDATING] git repository `{}`\n\
@@ -145,19 +145,19 @@ fn cargo_compile_git_dep_branch() {
         ))
         .run();
 
-    assert!(project.bin("foo").is_file());
+    assert!(trezoa.bin("foo").is_file());
 
-    project
-        .process(&project.bin("foo"))
+    trezoa
+        .process(&trezoa.bin("foo"))
         .with_stdout("hello world\n")
         .run();
 }
 
 #[cargo_test]
 fn cargo_compile_git_dep_tag() {
-    let project = project();
-    let git_project = git::new("dep1", |project| {
-        project
+    let trezoa = trezoa();
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file(
                 "src/dep1.rs",
@@ -181,12 +181,12 @@ fn cargo_compile_git_dep_tag() {
     )
     .unwrap();
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -208,7 +208,7 @@ fn cargo_compile_git_dep_tag() {
 
     let git_root = git_project.root();
 
-    project
+    trezoa
         .cargo("build")
         .with_stderr(&format!(
             "[UPDATING] git repository `{}`\n\
@@ -220,21 +220,21 @@ fn cargo_compile_git_dep_tag() {
         ))
         .run();
 
-    assert!(project.bin("foo").is_file());
+    assert!(trezoa.bin("foo").is_file());
 
-    project
-        .process(&project.bin("foo"))
+    trezoa
+        .process(&trezoa.bin("foo"))
         .with_stdout("hello world\n")
         .run();
 
-    project.cargo("build").run();
+    trezoa.cargo("build").run();
 }
 
 #[cargo_test]
 fn cargo_compile_git_dep_pull_request() {
-    let project = project();
-    let git_project = git::new("dep1", |project| {
-        project
+    let trezoa = trezoa();
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file(
                 "src/dep1.rs",
@@ -254,12 +254,12 @@ fn cargo_compile_git_dep_pull_request() {
     repo.reference("refs/pull/330/head", oid, force, log_message)
         .unwrap();
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.0"
 
@@ -277,7 +277,7 @@ fn cargo_compile_git_dep_pull_request() {
 
     let git_root = git_project.root();
 
-    project
+    trezoa
         .cargo("build")
         .with_stderr(&format!(
             "[UPDATING] git repository `{}`\n\
@@ -289,17 +289,17 @@ fn cargo_compile_git_dep_pull_request() {
         ))
         .run();
 
-    assert!(project.bin("foo").is_file());
+    assert!(trezoa.bin("foo").is_file());
 }
 
 #[cargo_test]
 fn cargo_compile_with_nested_paths() {
-    let git_project = git::new("dep1", |project| {
-        project
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "dep1"
                     version = "0.5.0"
@@ -336,12 +336,12 @@ fn cargo_compile_with_nested_paths() {
             )
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -374,8 +374,8 @@ fn cargo_compile_with_nested_paths() {
 
 #[cargo_test]
 fn cargo_compile_with_malformed_nested_paths() {
-    let git_project = git::new("dep1", |project| {
-        project
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file(
                 "src/dep1.rs",
@@ -389,7 +389,7 @@ fn cargo_compile_with_malformed_nested_paths() {
             .file(
                 "vendor/dep3/Cargo.toml",
                 r#"
-                [project]
+                [trezoa]
                 name = "dep3"
                 version = "0.5.0"
                 [dependencies]
@@ -399,12 +399,12 @@ fn cargo_compile_with_malformed_nested_paths() {
             .file("vendor/dep3/src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -437,8 +437,8 @@ fn cargo_compile_with_malformed_nested_paths() {
 
 #[cargo_test]
 fn cargo_compile_with_meta_package() {
-    let git_project = git::new("meta-dep", |project| {
-        project
+    let git_project = git::new("meta-dep", |trezoa| {
+        trezoa
             .file("dep1/Cargo.toml", &basic_lib_manifest("dep1"))
             .file(
                 "dep1/src/dep1.rs",
@@ -459,12 +459,12 @@ fn cargo_compile_with_meta_package() {
             )
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -510,12 +510,12 @@ fn cargo_compile_with_meta_package() {
 fn cargo_compile_with_short_ssh_git() {
     let url = "git@github.com:a/dep";
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -555,8 +555,8 @@ Caused by:
 
 #[cargo_test]
 fn two_revs_same_deps() {
-    let bar = git::new("meta-dep", |project| {
-        project
+    let bar = git::new("meta-dep", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "0.0.0"))
             .file("src/lib.rs", "pub fn bar() -> i32 { 1 }")
     });
@@ -569,12 +569,12 @@ fn two_revs_same_deps() {
     git::add(&repo);
     let rev2 = git::commit(&repo);
 
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.0"
                     authors = []
@@ -604,7 +604,7 @@ fn two_revs_same_deps() {
         )
         .build();
 
-    let _baz = project()
+    let _baz = trezoa()
         .at("baz")
         .file(
             "Cargo.toml",
@@ -639,18 +639,18 @@ fn two_revs_same_deps() {
 
 #[cargo_test]
 fn recompilation() {
-    let git_project = git::new("bar", |project| {
-        project
+    let git_project = git::new("bar", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("bar"))
             .file("src/bar.rs", "pub fn bar() {}")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -740,13 +740,13 @@ fn recompilation() {
 
 #[cargo_test]
 fn update_with_shared_deps() {
-    let git_project = git::new("bar", |project| {
-        project
+    let git_project = git::new("bar", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("bar"))
             .file("src/bar.rs", "pub fn bar() {}")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -895,23 +895,23 @@ Caused by:
 
 #[cargo_test]
 fn dep_with_submodule() {
-    let project = project();
-    let git_project = git::new("dep1", |project| {
-        project.file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
+    let trezoa = trezoa();
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa.file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
     });
-    let git_project2 = git::new("dep2", |project| project.file("lib.rs", "pub fn dep() {}"));
+    let git_project2 = git::new("dep2", |trezoa| trezoa.file("lib.rs", "pub fn dep() {}"));
 
     let repo = git2::Repository::open(&git_project.root()).unwrap();
     let url = path2url(git_project2.root()).to_string();
     git::add_submodule(&repo, &url, Path::new("src"));
     git::commit(&repo);
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -930,7 +930,7 @@ fn dep_with_submodule() {
         )
         .build();
 
-    project
+    trezoa
         .cargo("build")
         .with_stderr(
             "\
@@ -945,11 +945,11 @@ fn dep_with_submodule() {
 
 #[cargo_test]
 fn dep_with_bad_submodule() {
-    let project = project();
-    let git_project = git::new("dep1", |project| {
-        project.file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
+    let trezoa = trezoa();
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa.file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
     });
-    let git_project2 = git::new("dep2", |project| project.file("lib.rs", "pub fn dep() {}"));
+    let git_project2 = git::new("dep2", |trezoa| trezoa.file("lib.rs", "pub fn dep() {}"));
 
     let repo = git2::Repository::open(&git_project.root()).unwrap();
     let url = path2url(git_project2.root()).to_string();
@@ -972,12 +972,12 @@ fn dep_with_bad_submodule() {
         )
         .unwrap();
 
-    let p = project
+    let p = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -1025,9 +1025,9 @@ Caused by:
 
 #[cargo_test]
 fn dep_ambiguous() {
-    let project = project();
-    let git_project = git::new("dep", |project| {
-        project
+    let trezoa = trezoa();
+    let git_project = git::new("dep", |trezoa| {
+        trezoa
             .file("aaa/Cargo.toml", &basic_manifest("bar", "0.5.0"))
             .file("aaa/src/lib.rs", "")
             .file("bbb/Cargo.toml", &basic_manifest("bar", "0.5.0"))
@@ -1036,12 +1036,12 @@ fn dep_ambiguous() {
             .file("ccc/src/lib.rs", "")
     });
 
-    let p = project
+    let p = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -1071,24 +1071,24 @@ fn dep_ambiguous() {
 
 #[cargo_test]
 fn two_deps_only_update_one() {
-    let project = project();
-    let git1 = git::new("dep1", |project| {
-        project
+    let trezoa = trezoa();
+    let git1 = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
             .file("src/lib.rs", "")
     });
-    let git2 = git::new("dep2", |project| {
-        project
+    let git2 = git::new("dep2", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep2", "0.5.0"))
             .file("src/lib.rs", "")
     });
 
-    let p = project
+    let p = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -1109,7 +1109,7 @@ fn two_deps_only_update_one() {
     fn oid_to_short_sha(oid: git2::Oid) -> String {
         oid.to_string()[..8].to_string()
     }
-    fn git_repo_head_sha(p: &Project) -> String {
+    fn git_repo_head_sha(p: &Trezoa) -> String {
         let repo = git2::Repository::open(p.root()).unwrap();
         let head = repo.head().unwrap().target().unwrap();
         oid_to_short_sha(head)
@@ -1147,20 +1147,20 @@ fn two_deps_only_update_one() {
 
 #[cargo_test]
 fn stale_cached_version() {
-    let bar = git::new("meta-dep", |project| {
-        project
+    let bar = git::new("meta-dep", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "0.0.0"))
             .file("src/lib.rs", "pub fn bar() -> i32 { 1 }")
     });
 
     // Update the git database in the cache with the current state of the git
     // repo
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.0"
                     authors = []
@@ -1233,29 +1233,29 @@ fn stale_cached_version() {
 
 #[cargo_test]
 fn dep_with_changed_submodule() {
-    let project = project();
-    let git_project = git::new("dep1", |project| {
-        project.file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
+    let trezoa = trezoa();
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa.file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
     });
 
-    let git_project2 = git::new("dep2", |project| {
-        project.file("lib.rs", "pub fn dep() -> &'static str { \"project2\" }")
+    let git_project2 = git::new("dep2", |trezoa| {
+        trezoa.file("lib.rs", "pub fn dep() -> &'static str { \"project2\" }")
     });
 
-    let git_project3 = git::new("dep3", |project| {
-        project.file("lib.rs", "pub fn dep() -> &'static str { \"project3\" }")
+    let git_project3 = git::new("dep3", |trezoa| {
+        trezoa.file("lib.rs", "pub fn dep() -> &'static str { \"project3\" }")
     });
 
     let repo = git2::Repository::open(&git_project.root()).unwrap();
     let mut sub = git::add_submodule(&repo, &git_project2.url().to_string(), Path::new("src"));
     git::commit(&repo);
 
-    let p = project
+    let p = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = ["wycats@example.com"]
@@ -1345,8 +1345,8 @@ fn dep_with_changed_submodule() {
 
 #[cargo_test]
 fn dev_deps_with_testing() {
-    let p2 = git::new("bar", |project| {
-        project
+    let p2 = git::new("bar", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
             .file(
                 "src/lib.rs",
@@ -1356,12 +1356,12 @@ fn dev_deps_with_testing() {
             )
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -1417,8 +1417,8 @@ fn dev_deps_with_testing() {
 
 #[cargo_test]
 fn git_build_cmd_freshness() {
-    let foo = git::new("foo", |project| {
-        project
+    let foo = git::new("foo", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 r#"
@@ -1458,8 +1458,8 @@ fn git_build_cmd_freshness() {
 
 #[cargo_test]
 fn git_name_not_always_needed() {
-    let p2 = git::new("bar", |project| {
-        project
+    let p2 = git::new("bar", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
             .file(
                 "src/lib.rs",
@@ -1474,12 +1474,12 @@ fn git_name_not_always_needed() {
     let _ = cfg.remove("user.name");
     let _ = cfg.remove("user.email");
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -1509,20 +1509,20 @@ fn git_name_not_always_needed() {
 
 #[cargo_test]
 fn git_repo_changing_no_rebuild() {
-    let bar = git::new("bar", |project| {
-        project
+    let bar = git::new("bar", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
             .file("src/lib.rs", "pub fn bar() -> i32 { 1 }")
     });
 
     // Lock p1 to the first rev in the git repo
-    let p1 = project()
+    let p1 = trezoa()
         .at("p1")
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "p1"
                     version = "0.5.0"
                     authors = []
@@ -1556,13 +1556,13 @@ fn git_repo_changing_no_rebuild() {
     git::commit(&repo);
 
     // Lock p2 to the second rev
-    let p2 = project()
+    let p2 = trezoa()
         .at("p2")
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "p2"
                     version = "0.5.0"
                     authors = []
@@ -1593,12 +1593,12 @@ fn git_repo_changing_no_rebuild() {
 
 #[cargo_test]
 fn git_dep_build_cmd() {
-    let p = git::new("foo", |project| {
-        project
+    let p = git::new("foo", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -1618,7 +1618,7 @@ fn git_dep_build_cmd() {
             .file(
                 "bar/Cargo.toml",
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "bar"
                     version = "0.5.0"
@@ -1663,18 +1663,18 @@ fn git_dep_build_cmd() {
 
 #[cargo_test]
 fn fetch_downloads() {
-    let bar = git::new("bar", |project| {
-        project
+    let bar = git::new("bar", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
             .file("src/lib.rs", "pub fn bar() -> i32 { 1 }")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -1698,18 +1698,18 @@ fn fetch_downloads() {
 
 #[cargo_test]
 fn warnings_in_git_dep() {
-    let bar = git::new("bar", |project| {
-        project
+    let bar = git::new("bar", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
             .file("src/lib.rs", "fn unused() {}")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -1736,18 +1736,18 @@ fn warnings_in_git_dep() {
 
 #[cargo_test]
 fn update_ambiguous() {
-    let bar1 = git::new("bar1", |project| {
-        project
+    let bar1 = git::new("bar1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
             .file("src/lib.rs", "")
     });
-    let bar2 = git::new("bar2", |project| {
-        project
+    let bar2 = git::new("bar2", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "0.6.0"))
             .file("src/lib.rs", "")
     });
-    let baz = git::new("baz", |project| {
-        project
+    let baz = git::new("baz", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 &format!(
@@ -1766,12 +1766,12 @@ fn update_ambiguous() {
             .file("src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -1792,7 +1792,7 @@ fn update_ambiguous() {
         .with_status(101)
         .with_stderr(
             "\
-[ERROR] There are multiple `bar` packages in your project, and the specification `bar` \
+[ERROR] There are multiple `bar` packages in your trezoa, and the specification `bar` \
 is ambiguous.
 Please re-run this command with `-p <spec>` where `<spec>` is one of the \
 following:
@@ -1805,20 +1805,20 @@ following:
 
 #[cargo_test]
 fn update_one_dep_in_repo_with_many_deps() {
-    let bar = git::new("bar", |project| {
-        project
+    let bar = git::new("bar", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
             .file("src/lib.rs", "")
             .file("a/Cargo.toml", &basic_manifest("a", "0.5.0"))
             .file("a/src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -1842,13 +1842,13 @@ fn update_one_dep_in_repo_with_many_deps() {
 
 #[cargo_test]
 fn switch_deps_does_not_update_transitive() {
-    let transitive = git::new("transitive", |project| {
-        project
+    let transitive = git::new("transitive", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("transitive", "0.5.0"))
             .file("src/lib.rs", "")
     });
-    let dep1 = git::new("dep1", |project| {
-        project
+    let dep1 = git::new("dep1", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 &format!(
@@ -1866,8 +1866,8 @@ fn switch_deps_does_not_update_transitive() {
             )
             .file("src/lib.rs", "")
     });
-    let dep2 = git::new("dep2", |project| {
-        project
+    let dep2 = git::new("dep2", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 &format!(
@@ -1886,12 +1886,12 @@ fn switch_deps_does_not_update_transitive() {
             .file("src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -1925,7 +1925,7 @@ fn switch_deps_does_not_update_transitive() {
         "Cargo.toml",
         &format!(
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1951,8 +1951,8 @@ fn switch_deps_does_not_update_transitive() {
 
 #[cargo_test]
 fn update_one_source_updates_all_packages_in_that_git_source() {
-    let dep = git::new("dep", |project| {
-        project
+    let dep = git::new("dep", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 r#"
@@ -1970,12 +1970,12 @@ fn update_one_source_updates_all_packages_in_that_git_source() {
             .file("a/src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -2010,22 +2010,22 @@ fn update_one_source_updates_all_packages_in_that_git_source() {
 
 #[cargo_test]
 fn switch_sources() {
-    let a1 = git::new("a1", |project| {
-        project
+    let a1 = git::new("a1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("a", "0.5.0"))
             .file("src/lib.rs", "")
     });
-    let a2 = git::new("a2", |project| {
-        project
+    let a2 = git::new("a2", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("a", "0.5.1"))
             .file("src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2038,7 +2038,7 @@ fn switch_sources() {
             "b/Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "b"
                     version = "0.5.0"
                     authors = []
@@ -2067,7 +2067,7 @@ fn switch_sources() {
         "b/Cargo.toml",
         &format!(
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.5.0"
                 authors = []
@@ -2093,12 +2093,12 @@ fn switch_sources() {
 
 #[cargo_test]
 fn dont_require_submodules_are_checked_out() {
-    let p = project().build();
+    let p = trezoa().build();
     let git1 = git::new("dep1", |p| {
         p.file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2136,7 +2136,7 @@ fn doctest_same_name() {
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "a"
                     version = "0.5.0"
                     authors = []
@@ -2149,7 +2149,7 @@ fn doctest_same_name() {
         .file("src/lib.rs", "extern crate a; pub fn a1() {}")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -2188,7 +2188,7 @@ fn lints_are_suppressed() {
         )
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -2231,7 +2231,7 @@ fn denied_lints_are_allowed() {
         )
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -2269,7 +2269,7 @@ fn add_a_git_dep() {
             .file("src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -2335,7 +2335,7 @@ fn two_at_rev_instead_of_tag() {
     )
     .unwrap();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -2411,13 +2411,13 @@ src/lib.rs
 
 #[cargo_test]
 fn invalid_git_dependency_manifest() {
-    let project = project();
-    let git_project = git::new("dep1", |project| {
-        project
+    let trezoa = trezoa();
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "dep1"
                     version = "0.5.0"
@@ -2440,12 +2440,12 @@ fn invalid_git_dependency_manifest() {
             )
     });
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
 
                     name = "foo"
                     version = "0.5.0"
@@ -2466,7 +2466,7 @@ fn invalid_git_dependency_manifest() {
 
     let git_root = git_project.root();
 
-    project
+    trezoa
         .cargo("build")
         .with_status(101)
         .with_stderr(&format!(
@@ -2491,7 +2491,7 @@ Caused by:
     |
   8 |                     categories = [\"algorithms\"]
     |                     ^
-  Duplicate key `categories` in table `project`
+  Duplicate key `categories` in table `trezoa`
 
 ",
             path2url(&git_root),
@@ -2502,12 +2502,12 @@ Caused by:
 
 #[cargo_test]
 fn failed_submodule_checkout() {
-    let project = project();
-    let git_project = git::new("dep1", |project| {
-        project.file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
+    let trezoa = trezoa();
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa.file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
     });
 
-    let git_project2 = git::new("dep2", |project| project.file("lib.rs", ""));
+    let git_project2 = git::new("dep2", |trezoa| trezoa.file("lib.rs", ""));
 
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let addr = listener.local_addr().unwrap();
@@ -2542,12 +2542,12 @@ fn failed_submodule_checkout() {
     git::commit(&repo);
     drop(repo);
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -2561,13 +2561,13 @@ fn failed_submodule_checkout() {
         .file("src/lib.rs", "")
         .build();
 
-    project
+    trezoa
         .cargo("build")
         .with_status(101)
         .with_stderr_contains("  failed to update submodule `src`")
         .with_stderr_contains("  failed to update submodule `bar`")
         .run();
-    project
+    trezoa
         .cargo("build")
         .with_status(101)
         .with_stderr_contains("  failed to update submodule `src`")
@@ -2584,19 +2584,19 @@ fn use_the_cli() {
     if disable_git_cli() {
         return;
     }
-    let project = project();
-    let git_project = git::new("dep1", |project| {
-        project
+    let trezoa = trezoa();
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
             .file("src/lib.rs", "")
     });
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -2627,28 +2627,28 @@ fn use_the_cli() {
 [FINISHED] [..]
 ";
 
-    project.cargo("build -v").with_stderr(stderr).run();
+    trezoa.cargo("build -v").with_stderr(stderr).run();
     assert!(paths::home().join(".cargo/git/CACHEDIR.TAG").is_file());
 }
 
 #[cargo_test]
 fn templatedir_doesnt_cause_problems() {
-    let git_project2 = git::new("dep2", |project| {
-        project
+    let git_project2 = git::new("dep2", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep2", "0.5.0"))
             .file("src/lib.rs", "")
     });
-    let git_project = git::new("dep1", |project| {
-        project
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
             .file("src/lib.rs", "")
     });
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "fo"
                     version = "0.5.0"
                     authors = []
@@ -2689,17 +2689,17 @@ fn git_with_cli_force() {
         return;
     }
     // Supports a force-pushed repo.
-    let git_project = git::new("dep1", |project| {
-        project
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file("src/lib.rs", r#"pub fn f() { println!("one"); }"#)
     });
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 edition = "2018"
@@ -2750,14 +2750,14 @@ fn git_fetch_cli_env_clean() {
     }
     // This tests that git-fetch-with-cli works when GIT_DIR environment
     // variable is set (for whatever reason).
-    let git_dep = git::new("dep1", |project| {
-        project
+    let git_dep = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
             .file("src/lib.rs", "")
     });
 
-    let git_proj = git::new("foo", |project| {
-        project
+    let git_proj = git::new("foo", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 &format!(
@@ -2793,14 +2793,14 @@ fn git_fetch_cli_env_clean() {
 #[cargo_test]
 fn dirty_submodule() {
     // `cargo package` warns for dirty file in submodule.
-    let (git_project, repo) = git::new_repo("foo", |project| {
-        project
+    let (git_project, repo) = git::new_repo("foo", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("foo", "0.5.0"))
             // This is necessary because `git::add` is too eager.
             .file(".gitignore", "/target")
     });
-    let git_project2 = git::new("src", |project| {
-        project.no_manifest().file("lib.rs", "pub fn f() {}")
+    let git_project2 = git::new("src", |trezoa| {
+        trezoa.no_manifest().file("lib.rs", "pub fn f() {}")
     });
 
     let url = path2url(git_project2.root()).to_string();
@@ -2852,7 +2852,7 @@ to proceed despite [..]
     git_project.cargo("package --no-verify").run();
 
     // Try with a nested submodule.
-    let git_project3 = git::new("bar", |project| project.no_manifest().file("mod.rs", ""));
+    let git_project3 = git::new("bar", |trezoa| trezoa.no_manifest().file("mod.rs", ""));
     let url = path2url(git_project3.root()).to_string();
     git::add_submodule(&sub_repo, &url, Path::new("bar"));
     git_project
@@ -2906,12 +2906,12 @@ to proceed despite [..]
 
 #[cargo_test]
 fn default_not_master() {
-    let project = project();
+    let trezoa = trezoa();
 
     // Create a repository with a `master` branch, but switch the head to a
     // branch called `main` at the same time.
-    let (git_project, repo) = git::new_repo("dep1", |project| {
-        project
+    let (git_project, repo) = git::new_repo("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file("src/lib.rs", "pub fn foo() {}")
     });
@@ -2926,12 +2926,12 @@ fn default_not_master() {
     git::add(&repo);
     git::commit(&repo);
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     [dependencies]
@@ -2943,7 +2943,7 @@ fn default_not_master() {
         .file("src/lib.rs", "pub fn foo() { dep1::bar() }")
         .build();
 
-    project
+    trezoa
         .cargo("build")
         .with_stderr(
             "\
@@ -2957,21 +2957,21 @@ fn default_not_master() {
 
 #[cargo_test]
 fn historical_lockfile_works() {
-    let project = project();
+    let trezoa = trezoa();
 
-    let (git_project, repo) = git::new_repo("dep1", |project| {
-        project
+    let (git_project, repo) = git::new_repo("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file("src/lib.rs", "")
     });
     let head_id = repo.head().unwrap().target().unwrap();
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
 
@@ -2984,8 +2984,8 @@ fn historical_lockfile_works() {
         .file("src/lib.rs", "")
         .build();
 
-    project.cargo("build").run();
-    project.change_file(
+    trezoa.cargo("build").run();
+    trezoa.change_file(
         "Cargo.lock",
         &format!(
             r#"# This file is automatically @generated by Cargo.
@@ -3006,7 +3006,7 @@ dependencies = [
             head_id
         ),
     );
-    project
+    trezoa
         .cargo("build")
         .with_stderr("[FINISHED] [..]\n")
         .run();
@@ -3014,21 +3014,21 @@ dependencies = [
 
 #[cargo_test]
 fn historical_lockfile_works_with_vendor() {
-    let project = project();
+    let trezoa = trezoa();
 
-    let (git_project, repo) = git::new_repo("dep1", |project| {
-        project
+    let (git_project, repo) = git::new_repo("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file("src/lib.rs", "")
     });
     let head_id = repo.head().unwrap().target().unwrap();
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
 
@@ -3041,9 +3041,9 @@ fn historical_lockfile_works_with_vendor() {
         .file("src/lib.rs", "")
         .build();
 
-    let output = project.cargo("vendor").exec_with_output().unwrap();
-    project.change_file(".cargo/config", str::from_utf8(&output.stdout).unwrap());
-    project.change_file(
+    let output = trezoa.cargo("vendor").exec_with_output().unwrap();
+    trezoa.change_file(".cargo/config", str::from_utf8(&output.stdout).unwrap());
+    trezoa.change_file(
         "Cargo.lock",
         &format!(
             r#"# This file is automatically @generated by Cargo.
@@ -3064,25 +3064,25 @@ dependencies = [
             head_id
         ),
     );
-    project.cargo("build").run();
+    trezoa.cargo("build").run();
 }
 
 #[cargo_test]
 fn two_dep_forms() {
-    let project = project();
+    let trezoa = trezoa();
 
-    let (git_project, _repo) = git::new_repo("dep1", |project| {
-        project
+    let (git_project, _repo) = git::new_repo("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file("src/lib.rs", "")
     });
 
-    let project = project
+    let trezoa = trezoa
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     [dependencies]
@@ -3097,7 +3097,7 @@ fn two_dep_forms() {
             "a/Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "a"
                     version = "0.5.0"
                     [dependencies]
@@ -3112,7 +3112,7 @@ fn two_dep_forms() {
     // This'll download the git repository twice, one with HEAD and once with
     // the master branch. Then it'll compile 4 crates, the 2 git deps, then
     // the two local deps.
-    project
+    trezoa
         .cargo("build")
         .with_stderr(
             "\
@@ -3132,15 +3132,15 @@ fn two_dep_forms() {
 fn metadata_master_consistency() {
     // SourceId consistency in the `cargo metadata` output when `master` is
     // explicit or implicit, using new or old Cargo.lock.
-    let (git_project, git_repo) = git::new_repo("bar", |project| {
-        project
+    let (git_project, git_repo) = git::new_repo("bar", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("bar", "1.0.0"))
             .file("src/lib.rs", "")
     });
     let bar_hash = git_repo.head().unwrap().target().unwrap().to_string();
 
     // Explicit branch="master" with a lock file created before 1.47 (does not contain ?branch=master).
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -3295,7 +3295,7 @@ fn metadata_master_consistency() {
     p.cargo("metadata").with_json(&metadata(&bar_source)).run();
 
     // Conversely, remove branch="master" from Cargo.toml, but use a new Cargo.lock that has ?branch=master.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -3345,15 +3345,15 @@ fn git_with_force_push() {
     // commit, and tries with various forms (default branch, branch, rev,
     // tag).
     let main = |text| format!(r#"pub fn f() {{ println!("{}"); }}"#, text);
-    let (git_project, repo) = git::new_repo("dep1", |project| {
-        project
+    let (git_project, repo) = git::new_repo("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file("src/lib.rs", &main("one"))
     });
     let manifest = |extra| {
         format!(
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 edition = "2018"
@@ -3365,7 +3365,7 @@ fn git_with_force_push() {
             extra
         )
     };
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &manifest(""))
         .file("src/main.rs", "fn main() { dep1::f(); }")
         .build();

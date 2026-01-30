@@ -2,7 +2,7 @@
 
 use cargo_test_support::is_nightly;
 use cargo_test_support::paths::CargoPathExt;
-use cargo_test_support::{basic_bin_manifest, basic_lib_manifest, basic_manifest, project};
+use cargo_test_support::{basic_bin_manifest, basic_lib_manifest, basic_manifest, trezoa};
 
 #[cargo_test]
 fn cargo_bench_simple() {
@@ -10,7 +10,7 @@ fn cargo_bench_simple() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file(
             "src/main.rs",
@@ -57,7 +57,7 @@ fn bench_bench_implicit() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -105,7 +105,7 @@ fn bench_bin_implicit() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -152,7 +152,7 @@ fn bench_tarname() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "benches/bin1.rs",
             r#"
@@ -189,7 +189,7 @@ fn bench_multiple_targets() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "benches/bin1.rs",
             r#"
@@ -229,7 +229,7 @@ fn cargo_bench_verbose() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file(
             "src/main.rs",
@@ -261,7 +261,7 @@ fn many_similar_names() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "
@@ -308,7 +308,7 @@ fn cargo_bench_failing_test() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file(
             "src/main.rs",
@@ -362,11 +362,11 @@ fn bench_with_lib_dep() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -430,7 +430,7 @@ fn bench_with_deep_lib_dep() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .at("bar")
         .file(
             "Cargo.toml",
@@ -459,7 +459,7 @@ fn bench_with_deep_lib_dep() {
         ",
         )
         .build();
-    let _p2 = project()
+    let _p2 = trezoa()
         .file(
             "src/lib.rs",
             "
@@ -493,11 +493,11 @@ fn external_bench_explicit() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -552,7 +552,7 @@ fn external_bench_implicit() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -599,11 +599,11 @@ fn bench_autodiscover_2015() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -676,7 +676,7 @@ fn dont_run_examples() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "examples/dont-run-me-i-will-fail.rs",
@@ -692,7 +692,7 @@ fn pass_through_command_line() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "
@@ -733,7 +733,7 @@ fn cargo_bench_twice() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file(
             "src/foo.rs",
@@ -760,11 +760,11 @@ fn lib_bin_same_name() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -817,7 +817,7 @@ fn lib_with_standard_name() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("syntax", "0.0.1"))
         .file(
             "src/lib.rs",
@@ -867,7 +867,7 @@ fn lib_with_standard_name2() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -917,7 +917,7 @@ fn bench_dylib() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1011,7 +1011,7 @@ fn bench_twice_with_build_cmd() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1060,7 +1060,7 @@ fn bench_with_examples() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1147,11 +1147,11 @@ fn test_a_bench() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 authors = []
                 version = "0.1.0"
@@ -1187,7 +1187,7 @@ fn test_bench_no_run() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "benches/bbaz.rs",
@@ -1222,7 +1222,7 @@ fn test_bench_no_run_emit_json() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "benches/bbaz.rs",
@@ -1255,7 +1255,7 @@ fn test_bench_no_fail_fast() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file(
             "src/foo.rs",
@@ -1300,11 +1300,11 @@ fn test_bench_multiple_packages() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 authors = []
                 version = "0.1.0"
@@ -1319,12 +1319,12 @@ fn test_bench_multiple_packages() {
         .file("src/lib.rs", "")
         .build();
 
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 authors = []
                 version = "0.1.0"
@@ -1349,12 +1349,12 @@ fn test_bench_multiple_packages() {
         )
         .build();
 
-    let _baz = project()
+    let _baz = trezoa()
         .at("baz")
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "baz"
                 authors = []
                 version = "0.1.0"
@@ -1393,11 +1393,11 @@ fn bench_all_workspace() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -1450,11 +1450,11 @@ fn bench_all_exclude() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -1499,11 +1499,11 @@ fn bench_all_exclude_glob() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -1548,7 +1548,7 @@ fn bench_all_virtual_manifest() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1601,7 +1601,7 @@ fn bench_virtual_manifest_glob() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1655,11 +1655,11 @@ fn legacy_bench_name() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -1697,7 +1697,7 @@ fn bench_virtual_manifest_all_implied() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1747,7 +1747,7 @@ fn json_artifact_includes_executable_for_benchmark() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "benches/benchmark.rs",
             r#"

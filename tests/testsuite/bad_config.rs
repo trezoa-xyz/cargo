@@ -1,11 +1,11 @@
 //! Tests for some invalid .cargo/config files.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_manifest, project, rustc_host};
+use cargo_test_support::{basic_manifest, trezoa, rustc_host};
 
 #[cargo_test]
 fn bad1() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             ".cargo/config",
@@ -28,7 +28,7 @@ expected a table, but found a string for `[..]` in [..]config
 
 #[cargo_test]
 fn bad2() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             ".cargo/config",
@@ -62,7 +62,7 @@ Caused by:
 
 #[cargo_test]
 fn bad3() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             ".cargo/config",
@@ -89,7 +89,7 @@ Caused by:
 
 #[cargo_test]
 fn bad4() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -113,7 +113,7 @@ Caused by:
 
 #[cargo_test]
 fn bad6() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             ".cargo/config",
@@ -140,7 +140,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_cargo_config_jobs() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             ".cargo/config",
@@ -166,7 +166,7 @@ Caused by:
 
 #[cargo_test]
 fn invalid_global_config() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -209,7 +209,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_cargo_lock() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.lock", "[[package]]\nfoo = 92")
         .file("src/lib.rs", "")
         .build();
@@ -231,11 +231,11 @@ Caused by:
 fn duplicate_packages_in_cargo_lock() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -285,11 +285,11 @@ Caused by:
 fn bad_source_in_cargo_lock() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -332,7 +332,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_dependency_in_lockfile() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "Cargo.lock",
@@ -352,7 +352,7 @@ fn bad_dependency_in_lockfile() {
 
 #[cargo_test]
 fn bad_git_dependency() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -393,7 +393,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_crate_type() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -419,7 +419,7 @@ fn bad_crate_type() {
 
 #[cargo_test]
 fn malformed_override() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -461,7 +461,7 @@ Caused by:
 
 #[cargo_test]
 fn duplicate_binary_names() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -498,7 +498,7 @@ Caused by:
 
 #[cargo_test]
 fn duplicate_example_names() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -535,7 +535,7 @@ Caused by:
 
 #[cargo_test]
 fn duplicate_bench_names() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -572,7 +572,7 @@ Caused by:
 
 #[cargo_test]
 fn duplicate_deps() {
-    let p = project()
+    let p = trezoa()
         .file("shim-bar/Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file("shim-bar/src/lib.rs", "pub fn a() {}")
         .file("linux-bar/Cargo.toml", &basic_manifest("bar", "0.0.1"))
@@ -611,7 +611,7 @@ have a single canonical source path irrespective of build target.
 
 #[cargo_test]
 fn duplicate_deps_diff_sources() {
-    let p = project()
+    let p = trezoa()
         .file("shim-bar/Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file("shim-bar/src/lib.rs", "pub fn a() {}")
         .file("linux-bar/Cargo.toml", &basic_manifest("bar", "0.0.1"))
@@ -650,7 +650,7 @@ have a single canonical source path irrespective of build target.
 
 #[cargo_test]
 fn unused_keys() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -676,11 +676,11 @@ warning: unused manifest key: target.foo.bar
         )
         .run();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -693,19 +693,19 @@ warning: unused manifest key: target.foo.bar
     p.cargo("build")
         .with_stderr(
             "\
-warning: unused manifest key: project.bulid
+warning: unused manifest key: trezoa.bulid
 [COMPILING] foo [..]
 [FINISHED] dev [unoptimized + debuginfo] target(s) in [..]
 ",
         )
         .run();
 
-    let p = project()
+    let p = trezoa()
         .at("bar")
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -730,7 +730,7 @@ warning: unused manifest key: lib.build
 
 #[cargo_test]
 fn unused_keys_in_virtual_manifest() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -755,7 +755,7 @@ fn unused_keys_in_virtual_manifest() {
 
 #[cargo_test]
 fn empty_dependencies() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -785,7 +785,7 @@ to use. This will be considered an error in future versions
 
 #[cargo_test]
 fn invalid_toml_historically_allowed_fails() {
-    let p = project()
+    let p = trezoa()
         .file(".cargo/config", "[bar] baz = 2")
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -817,7 +817,7 @@ Caused by:
 
 #[cargo_test]
 fn ambiguous_git_reference() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -850,7 +850,7 @@ Caused by:
 
 #[cargo_test]
 fn fragment_in_git_url() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -880,7 +880,7 @@ use `rev = \"foo\"` in the dependency declaration.
 
 #[cargo_test]
 fn bad_source_config1() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(".cargo/config", "[source.foo]")
         .build();
@@ -893,7 +893,7 @@ fn bad_source_config1() {
 
 #[cargo_test]
 fn bad_source_config2() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -939,7 +939,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_source_config3() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -984,7 +984,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_source_config4() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1033,7 +1033,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_source_config5() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1075,7 +1075,7 @@ Caused by:
 
 #[cargo_test]
 fn both_git_and_path_specified() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1107,7 +1107,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_source_config6() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1146,7 +1146,7 @@ Caused by:
 
 #[cargo_test]
 fn ignored_git_revision() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1178,7 +1178,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_source_config7() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1212,7 +1212,7 @@ fn bad_source_config7() {
 
 #[cargo_test]
 fn bad_source_config8() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1246,7 +1246,7 @@ fn bad_source_config8() {
 
 #[cargo_test]
 fn bad_dependency() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1277,7 +1277,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_debuginfo() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1308,7 +1308,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_opt_level() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1338,7 +1338,7 @@ Caused by:
 #[cargo_test]
 fn warn_semver_metadata() {
     Package::new("bar", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1366,7 +1366,7 @@ fn bad_target_cfg() {
     // adds some context to the error message. Also, untagged enums provide
     // strange error messages. Hopefully most users will be able to untangle
     // the message.
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -1405,7 +1405,7 @@ fn bad_target_links_overrides() {
     // using config::Value<>, so nothing is able to report the location. I
     // think this illustrates how the way things break down with how it
     // currently is designed with serde.
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -1445,7 +1445,7 @@ fn bad_target_links_overrides() {
 #[cargo_test]
 fn redefined_sources() {
     // Cannot define a source multiple times.
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"

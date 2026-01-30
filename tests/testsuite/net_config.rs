@@ -1,14 +1,14 @@
 //! Tests for network configuration.
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 
 #[cargo_test]
 fn net_retry_loads_from_config() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -40,11 +40,11 @@ fn net_retry_loads_from_config() {
 
 #[cargo_test]
 fn net_retry_git_outputs_warning() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []

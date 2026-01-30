@@ -8,11 +8,11 @@ use std::fs;
 
 use cargo_test_support::git;
 use cargo_test_support::registry::{self, Package};
-use cargo_test_support::{basic_lib_manifest, paths, project, Project};
+use cargo_test_support::{basic_lib_manifest, paths, trezoa, Trezoa};
 
 #[cargo_test]
 fn vendor_simple() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -39,7 +39,7 @@ fn vendor_simple() {
 
 #[cargo_test]
 fn vendor_sample_config() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -69,7 +69,7 @@ directory = "vendor"
         .run();
 }
 
-fn add_vendor_config(p: &Project) {
+fn add_vendor_config(p: &Trezoa) {
     p.change_file(
         ".cargo/config",
         r#"
@@ -84,7 +84,7 @@ fn add_vendor_config(p: &Project) {
 
 #[cargo_test]
 fn package_exclude() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -128,7 +128,7 @@ fn package_exclude() {
 
 #[cargo_test]
 fn two_versions() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -172,7 +172,7 @@ fn two_versions() {
 
 #[cargo_test]
 fn two_explicit_versions() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -217,13 +217,13 @@ fn two_explicit_versions() {
 
 #[cargo_test]
 fn help() {
-    let p = project().build();
+    let p = trezoa().build();
     p.cargo("vendor -h").run();
 }
 
 #[cargo_test]
 fn update_versions() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -265,7 +265,7 @@ fn update_versions() {
 
 #[cargo_test]
 fn two_lockfiles() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "foo/Cargo.toml",
@@ -311,7 +311,7 @@ fn two_lockfiles() {
 
 #[cargo_test]
 fn test_sync_argument() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "foo/Cargo.toml",
@@ -377,7 +377,7 @@ For more information try --help",
 
 #[cargo_test]
 fn delete_old_crates() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -418,7 +418,7 @@ fn delete_old_crates() {
 
 #[cargo_test]
 fn ignore_files() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -459,7 +459,7 @@ fn included_files_only() {
             .file("a/b.md", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -500,7 +500,7 @@ fn dependent_crates_in_crates() {
         .file("b/Cargo.toml", &basic_lib_manifest("b"))
         .file("b/src/lib.rs", "")
     });
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -531,7 +531,7 @@ fn vendoring_git_crates() {
             .file("src/wut.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -573,7 +573,7 @@ fn git_simple() {
             .file("src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -615,7 +615,7 @@ fn git_duplicate() {
         .file("b/src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -658,7 +658,7 @@ Caused by:
 
 #[cargo_test]
 fn depend_on_vendor_dir_not_deleted() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -701,7 +701,7 @@ fn depend_on_vendor_dir_not_deleted() {
 fn ignore_hidden() {
     // Don't delete files starting with `.`
     Package::new("bar", "0.1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -739,12 +739,12 @@ fn config_instructions_works() {
     registry::alt_init();
     Package::new("dep", "0.1.0").publish();
     Package::new("altdep", "0.1.0").alternative(true).publish();
-    let git_project = git::new("gitdep", |project| {
-        project
+    let git_project = git::new("gitdep", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("gitdep"))
             .file("src/lib.rs", "")
     });
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -787,7 +787,7 @@ fn git_crlf_preservation() {
             .file("src/lib.rs", input)
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -829,7 +829,7 @@ fn vendor_preserves_permissions() {
         .file("src/lib.rs", "")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -854,7 +854,7 @@ fn vendor_preserves_permissions() {
 
 #[cargo_test]
 fn no_remote_dependency_no_vendor() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -878,7 +878,7 @@ fn no_remote_dependency_no_vendor() {
         .build();
 
     p.cargo("vendor")
-        .with_stderr("There is no dependency to vendor in this project.")
+        .with_stderr("There is no dependency to vendor in this trezoa.")
         .run();
     assert!(!p.root().join("vendor").exists());
 }

@@ -2,7 +2,7 @@
 
 use cargo_test_support::paths::{self, CargoPathExt};
 use cargo_test_support::registry::{registry_path, Package};
-use cargo_test_support::{basic_manifest, project, t};
+use cargo_test_support::{basic_manifest, trezoa, t};
 use std::fs;
 
 fn setup() {
@@ -29,11 +29,11 @@ fn simple() {
         .file("src/lib.rs", "pub fn bar() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -69,11 +69,11 @@ fn not_found() {
     // Note, however, that we declare a dependency on baZ.
     Package::new("bar", "0.0.1").local(true).publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -105,11 +105,11 @@ fn depend_on_yanked() {
     setup();
     Package::new("bar", "0.0.1").local(true).publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -148,11 +148,11 @@ fn multiple_versions() {
         .file("src/lib.rs", "pub fn bar() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -200,11 +200,11 @@ fn multiple_names() {
         .file("src/lib.rs", "pub fn baz() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -254,11 +254,11 @@ fn interdependent() {
         .file("src/lib.rs", "extern crate bar; pub fn baz() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -308,7 +308,7 @@ fn path_dep_rewritten() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "baz"
                 version = "0.1.0"
                 authors = []
@@ -322,11 +322,11 @@ fn path_dep_rewritten() {
         .file("bar/src/lib.rs", "pub fn bar() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -366,11 +366,11 @@ fn path_dep_rewritten() {
 #[cargo_test]
 fn invalid_dir_bad() {
     setup();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -425,11 +425,11 @@ fn different_directory_replacing_the_registry_is_bad() {
     let config_tmp = paths::root().join(".cargo-old");
     t!(fs::rename(&config, &config_tmp));
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -494,11 +494,11 @@ fn crates_io_registry_url_is_optional() {
         .file("src/lib.rs", "pub fn bar() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []

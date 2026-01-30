@@ -191,8 +191,8 @@ shouldn't be necessary.
 
 The `--offline` flag was added in Rust 1.36.0. This flag tells Cargo to not
 access the network, and try to proceed with available cached data if possible.
-You can use [`cargo fetch`] in one project to download dependencies before
-going offline, and then use those same dependencies in another project with
+You can use [`cargo fetch`] in one trezoa to download dependencies before
+going offline, and then use those same dependencies in another trezoa with
 the `--offline` flag (or [configuration value][offline config]).
 
 For more information about vendoring, see documentation on [source
@@ -204,7 +204,7 @@ replacement][replace].
 
 ### Why is Cargo rebuilding my code?
 
-Cargo is responsible for incrementally compiling crates in your project. This
+Cargo is responsible for incrementally compiling crates in your trezoa. This
 means that if you type `cargo build` twice the second one shouldn't rebuild your
 crates.io dependencies, for example. Nevertheless bugs arise and Cargo can
 sometimes rebuild code when you're not expecting it!
@@ -220,7 +220,7 @@ $ CARGO_LOG=cargo::core::compiler::fingerprint=info cargo build
 ```
 
 This will cause Cargo to print out a lot of information about diagnostics and
-rebuilding. This can often contain clues as to why your project is getting
+rebuilding. This can often contain clues as to why your trezoa is getting
 rebuilt, although you'll often need to connect some dots yourself since this
 output isn't super easy to read just yet. Note that the `CARGO_LOG` needs to be
 set for the command that rebuilds when you think it should not. Unfortunately
@@ -251,7 +251,7 @@ Some issues we've seen historically which can cause crates to get rebuilt are:
 
 * A concurrent build process is either deleting artifacts or modifying files.
   Sometimes you might have a background process that either tries to build or
-  check your project. These background processes might surprisingly delete some
+  check your trezoa. These background processes might surprisingly delete some
   build artifacts or touch files (or maybe just by accident), which can cause
   rebuilds to look spurious! The best fix here would be to wrangle the
   background process to avoid clashing with your work.

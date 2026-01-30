@@ -1,12 +1,12 @@
 //! Tests for build.rs rerun-if-env-changed and rustc-env
 
 use cargo_test_support::basic_manifest;
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::sleep_ms;
 
 #[cargo_test]
 fn rerun_if_env_changes() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file(
             "build.rs",
@@ -60,7 +60,7 @@ fn rerun_if_env_changes() {
 
 #[cargo_test]
 fn rerun_if_env_or_file_changes() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file(
             "build.rs",
@@ -115,7 +115,7 @@ fn rustc_bootstrap() {
             println!("cargo:rustc-env=RUSTC_BOOTSTRAP=1");
         }
     "#;
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("has-dashes", "0.0.1"))
         .file("src/lib.rs", "#![feature(rustc_attrs)]")
         .file("build.rs", build_rs)
@@ -152,7 +152,7 @@ fn rustc_bootstrap() {
         .run();
 
     // Tests for binaries instead of libraries
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.0.1"))
         .file("src/main.rs", "#![feature(rustc_attrs)] fn main() {}")
         .file("build.rs", build_rs)

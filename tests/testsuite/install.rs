@@ -7,7 +7,7 @@ use cargo_test_support::cross_compile;
 use cargo_test_support::git;
 use cargo_test_support::registry::{self, registry_path, registry_url, Package};
 use cargo_test_support::{
-    basic_manifest, cargo_process, no_such_file_err_msg, project, project_in, symlink_supported, t,
+    basic_manifest, cargo_process, no_such_file_err_msg, trezoa, trezoa_in, symlink_supported, t,
 };
 
 use cargo_test_support::install::{
@@ -429,7 +429,7 @@ fn install_location_precedence() {
 
 #[cargo_test]
 fn install_path() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     cargo_process("install --path").arg(p.root()).run();
     assert_has_installed_exe(cargo_home(), "foo");
@@ -449,7 +449,7 @@ fn install_path() {
 
 #[cargo_test]
 fn install_target_dir() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     p.cargo("install --target-dir td_test")
         .with_stderr(
@@ -495,7 +495,7 @@ but found cargo.toml please try to rename it to Cargo.toml. --path must point to
 
 #[cargo_test]
 fn install_relative_path_outside_current_ws() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -525,7 +525,7 @@ fn install_relative_path_outside_current_ws() {
         .file("baz/src/lib.rs", "")
         .build();
 
-    let _bin_project = project_in("bar")
+    let _bin_project = trezoa_in("bar")
         .file("src/main.rs", "fn main() {}")
         .build();
 
@@ -630,7 +630,7 @@ fn multiple_crates_git_all() {
 
 #[cargo_test]
 fn multiple_crates_auto_binaries() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -654,7 +654,7 @@ fn multiple_crates_auto_binaries() {
 
 #[cargo_test]
 fn multiple_crates_auto_examples() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -689,7 +689,7 @@ fn multiple_crates_auto_examples() {
 
 #[cargo_test]
 fn no_binaries_or_examples() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -716,7 +716,7 @@ fn no_binaries_or_examples() {
 
 #[cargo_test]
 fn no_binaries() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("examples/foo.rs", "fn main() {}")
         .build();
@@ -736,7 +736,7 @@ fn no_binaries() {
 
 #[cargo_test]
 fn examples() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("examples/foo.rs", "extern crate foo; fn main() {}")
         .build();
@@ -750,11 +750,11 @@ fn examples() {
 
 #[cargo_test]
 fn install_force() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     cargo_process("install --path").arg(p.root()).run();
 
-    let p = project()
+    let p = trezoa()
         .at("foo2")
         .file("Cargo.toml", &basic_manifest("foo", "0.2.0"))
         .file("src/main.rs", "fn main() {}")
@@ -786,14 +786,14 @@ foo v0.2.0 ([..]):
 
 #[cargo_test]
 fn install_force_partial_overlap() {
-    let p = project()
+    let p = trezoa()
         .file("src/bin/foo-bin1.rs", "fn main() {}")
         .file("src/bin/foo-bin2.rs", "fn main() {}")
         .build();
 
     cargo_process("install --path").arg(p.root()).run();
 
-    let p = project()
+    let p = trezoa()
         .at("foo2")
         .file("Cargo.toml", &basic_manifest("foo", "0.2.0"))
         .file("src/bin/foo-bin2.rs", "fn main() {}")
@@ -830,14 +830,14 @@ foo v0.2.0 ([..]):
 
 #[cargo_test]
 fn install_force_bin() {
-    let p = project()
+    let p = trezoa()
         .file("src/bin/foo-bin1.rs", "fn main() {}")
         .file("src/bin/foo-bin2.rs", "fn main() {}")
         .build();
 
     cargo_process("install --path").arg(p.root()).run();
 
-    let p = project()
+    let p = trezoa()
         .at("foo2")
         .file("Cargo.toml", &basic_manifest("foo", "0.2.0"))
         .file("src/bin/foo-bin1.rs", "fn main() {}")
@@ -872,7 +872,7 @@ foo v0.2.0 ([..]):
 
 #[cargo_test]
 fn compile_failure() {
-    let p = project().file("src/main.rs", "").build();
+    let p = trezoa().file("src/main.rs", "").build();
 
     cargo_process("install --path")
         .arg(p.root())
@@ -1018,7 +1018,7 @@ fn uninstall_bin_does_not_exist() {
 
 #[cargo_test]
 fn uninstall_piecemeal() {
-    let p = project()
+    let p = trezoa()
         .file("src/bin/foo.rs", "fn main() {}")
         .file("src/bin/bar.rs", "fn main() {}")
         .build();
@@ -1059,7 +1059,7 @@ fn subcommand_works_out_of_the_box() {
 
 #[cargo_test]
 fn installs_from_cwd_by_default() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     p.cargo("install")
         .with_stderr_contains(
@@ -1074,7 +1074,7 @@ fn installs_from_cwd_by_default() {
 
 #[cargo_test]
 fn installs_from_cwd_with_2018_warnings() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1102,7 +1102,7 @@ fn installs_from_cwd_with_2018_warnings() {
 
 #[cargo_test]
 fn uninstall_cwd() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("install --path .")
         .with_stderr(&format!(
             "\
@@ -1129,7 +1129,7 @@ fn uninstall_cwd() {
 
 #[cargo_test]
 fn uninstall_cwd_not_installed() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("uninstall")
         .with_status(101)
         .with_stdout("")
@@ -1155,7 +1155,7 @@ Caused by:
 
 #[cargo_test]
 fn do_not_rebuilds_on_local_install() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     p.cargo("build --release").run();
     cargo_process("install --path")
@@ -1231,7 +1231,7 @@ fn git_with_lockfile() {
 
 #[cargo_test]
 fn q_silences_warnings() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     cargo_process("install -q --path")
         .arg(p.root())
@@ -1257,7 +1257,7 @@ fn readonly_dir() {
 #[cargo_test]
 fn use_path_workspace() {
     Package::new("foo", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1296,7 +1296,7 @@ fn use_path_workspace() {
 #[cargo_test]
 fn dev_dependencies_no_check() {
     Package::new("foo", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1322,7 +1322,7 @@ fn dev_dependencies_no_check() {
 #[cargo_test]
 fn dev_dependencies_lock_file_untouched() {
     Package::new("foo", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1575,7 +1575,7 @@ fn install_path_respects_lock_file() {
     Package::new("bar", "0.1.1")
         .file("src/lib.rs", "not rust")
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1686,7 +1686,7 @@ fn git_repo_replace() {
 
 #[cargo_test]
 fn workspace_uses_workspace_target_dir() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1724,7 +1724,7 @@ fn workspace_uses_workspace_target_dir() {
 fn install_ignores_local_cargo_config() {
     pkg("bar", "0.0.1");
 
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -1743,7 +1743,7 @@ fn install_ignores_local_cargo_config() {
 fn install_ignores_unstable_table_in_local_cargo_config() {
     pkg("bar", "0.0.1");
 
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -1781,7 +1781,7 @@ fn install_global_cargo_config() {
 
 #[cargo_test]
 fn install_path_config() {
-    project()
+    trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -1900,7 +1900,7 @@ fn install_cargo_package_in_a_patched_workspace() {
     pkg("foo", "0.1.0");
     pkg("fizz", "1.0.0");
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

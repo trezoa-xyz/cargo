@@ -12,7 +12,7 @@ use cargo_test_support::install::{cargo_home, exe};
 use cargo_test_support::paths::CargoPathExt;
 use cargo_test_support::registry::{self, Package};
 use cargo_test_support::{
-    basic_manifest, cargo_process, cross_compile, execs, git, process, project, Execs,
+    basic_manifest, cargo_process, cross_compile, execs, git, process, trezoa, Execs,
 };
 
 fn pkg_maybe_yanked(name: &str, vers: &str, yanked: bool) {
@@ -56,7 +56,7 @@ fn installed_process(name: &str) -> Execs {
     thread_local!(static UNIQUE_ID: usize = NEXT_ID.fetch_add(1, Ordering::SeqCst));
 
     // This copies the executable to a unique name so that it may be safely
-    // replaced on Windows.  See Project::rename_run for details.
+    // replaced on Windows.  See Trezoa::rename_run for details.
     let src = installed_exe(name);
     let dst = installed_exe(&UNIQUE_ID.with(|my_id| format!("{}-{}", name, my_id)));
     // Note: Cannot use copy. On Linux, file descriptors may be left open to
@@ -243,7 +243,7 @@ if you want to specify semver range, add an explicit qualifier, like ^1.0
 #[cargo_test]
 fn path_is_always_dirty() {
     // --path should always reinstall.
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("install --path .").run();
     p.cargo("install --path .")
         .with_stderr_contains("[REPLACING] [..]/foo[EXE]")
@@ -402,7 +402,7 @@ fn change_target_rebuilds() {
 
 #[cargo_test]
 fn change_bin_sets_rebuilds() {
-    // Changing which bins in a multi-bin project should reinstall.
+    // Changing which bins in a multi-bin trezoa should reinstall.
     Package::new("foo", "1.0.0")
         .file("src/main.rs", "fn main() { }")
         .file("src/bin/x.rs", "fn main() { }")
@@ -459,7 +459,7 @@ fn v2_syncs() {
     pkg("one", "1.0.0");
     pkg("two", "1.0.0");
     pkg("three", "1.0.0");
-    let p = project()
+    let p = trezoa()
         .file("src/bin/x.rs", "fn main() {}")
         .file("src/bin/y.rs", "fn main() {}")
         .build();
@@ -511,7 +511,7 @@ two v1.0.0:
 
 #[cargo_test]
 fn upgrade_git() {
-    let git_project = git::new("foo", |project| project.file("src/main.rs", "fn main() {}"));
+    let git_project = git::new("foo", |trezoa| trezoa.file("src/main.rs", "fn main() {}"));
     // install
     cargo_process("install --git")
         .arg(git_project.url().to_string())
@@ -556,13 +556,13 @@ fn switch_sources() {
         .file("src/main.rs", r#"fn main() { println!("alt"); }"#)
         .alternative(true)
         .publish();
-    let p = project()
-        .at("foo-local") // so it doesn't use the same directory as the git project
+    let p = trezoa()
+        .at("foo-local") // so it doesn't use the same directory as the git trezoa
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", r#"fn main() { println!("local"); }"#)
         .build();
-    let git_project = git::new("foo", |project| {
-        project.file("src/main.rs", r#"fn main() { println!("git"); }"#)
+    let git_project = git::new("foo", |trezoa| {
+        trezoa.file("src/main.rs", r#"fn main() { println!("git"); }"#)
     });
 
     cargo_process("install foo").run();
@@ -705,8 +705,8 @@ Add --force to overwrite
 
 #[cargo_test]
 fn deletes_orphaned() {
-    // When an executable is removed from a project, upgrading should remove it.
-    let p = project()
+    // When an executable is removed from a trezoa, upgrading should remove it.
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

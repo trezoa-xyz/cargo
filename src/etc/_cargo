@@ -180,7 +180,7 @@ _cargo() {
                         '*: :_guard "^-*" "crate"'
                         ;;
 
-                locate-project)
+                locate-trezoa)
                     _arguments -s -S $common $manifest \
                         '--message-format=[specify output representation]:output representation [json]:(json plain)'
                         '--workspace[locate Cargo.toml of the workspace root]'
@@ -322,7 +322,7 @@ _cargo() {
                         '--precise=[update single dependency to precise release]:release'
                         ;;
 
-                verify-project)
+                verify-trezoa)
                     _arguments -s -S $common $manifest
                         ;;
 
@@ -395,7 +395,7 @@ _cargo_package_names() {
 # Extracts the values of "name" from the array given in $1 and shows them as
 # command line options for completion
 _cargo_names_from_array() {
-    local manifest=$(cargo locate-project --message-format plain)
+    local manifest=$(cargo locate-trezoa --message-format plain)
     if [[ -z $manifest ]]; then
         return 0
     fi

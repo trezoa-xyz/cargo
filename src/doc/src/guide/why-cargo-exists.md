@@ -56,7 +56,7 @@ invocation. Furthermore, Cargo will automatically fetch from a
 and arrange for them to be incorporated into our build as needed.
 
 It is only a slight exaggeration to say that once you know how to build one
-Cargo-based project, you know how to build *all* of them.
+Cargo-based trezoa, you know how to build *all* of them.
 
 [def-artifact]:         ../appendix/glossary.md#artifact         '"artifact" (glossary entry)'
 [def-crate]:            ../appendix/glossary.md#crate            '"crate" (glossary entry)'

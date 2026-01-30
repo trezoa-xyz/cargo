@@ -3,19 +3,19 @@
 
 ## Creating a git dependency
 `git::new()` is an easy way to create a new git repository containing a
-project that you can then use as a dependency. It will automatically add all
-the files you specify in the project and commit them to the repository.
+trezoa that you can then use as a dependency. It will automatically add all
+the files you specify in the trezoa and commit them to the repository.
 Example:
 
 ```
-let git_project = git::new("dep1", |project| {
-    project
+let git_project = git::new("dep1", |trezoa| {
+    trezoa
         .file("Cargo.toml", &basic_manifest("dep1"))
         .file("src/lib.rs", r#"pub fn f() { println!("hi!"); } "#)
 });
 
 // Use the `url()` method to get the file url to the new repository.
-let p = project()
+let p = trezoa()
     .file("Cargo.toml", &format!(r#"
         [package]
         name = "a"
@@ -38,7 +38,7 @@ use some of the helper functions in this file to interact with the repository.
 
 */
 
-use crate::{path2url, project, Project, ProjectBuilder};
+use crate::{path2url, trezoa, Trezoa, ProjectBuilder};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Once;
@@ -151,21 +151,21 @@ fn default_repo_cfg(repo: &git2::Repository) {
     t!(cfg.set_str("user.name", "Foo Bar"));
 }
 
-/// Create a new git repository with a project.
-pub fn new<F>(name: &str, callback: F) -> Project
+/// Create a new git repository with a trezoa.
+pub fn new<F>(name: &str, callback: F) -> Trezoa
 where
     F: FnOnce(ProjectBuilder) -> ProjectBuilder,
 {
     new_repo(name, callback).0
 }
 
-/// Create a new git repository with a project.
-/// Returns both the Project and the git Repository.
-pub fn new_repo<F>(name: &str, callback: F) -> (Project, git2::Repository)
+/// Create a new git repository with a trezoa.
+/// Returns both the Trezoa and the git Repository.
+pub fn new_repo<F>(name: &str, callback: F) -> (Trezoa, git2::Repository)
 where
     F: FnOnce(ProjectBuilder) -> ProjectBuilder,
 {
-    let mut git_project = project().at(name);
+    let mut git_project = trezoa().at(name);
     git_project = callback(git_project);
     let git_project = git_project.build();
 

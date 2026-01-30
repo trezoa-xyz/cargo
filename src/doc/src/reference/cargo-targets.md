@@ -83,14 +83,14 @@ example that you want to run with [`cargo test`].
 
 ### Tests
 
-There are two styles of tests within a Cargo project:
+There are two styles of tests within a Cargo trezoa:
 
 * *Unit tests* which are functions marked with the [`#[test]`
   attribute][test-attribute] located within your library or binaries (or any
   target enabled with [the `test` field](#the-test-field)). These tests have
   access to private APIs located within the target they are defined in.
 * *Integration tests* which is a separate executable binary, also containing
-  `#[test]` functions, which is linked with the project's library and has
+  `#[test]` functions, which is linked with the trezoa's library and has
   access to its *public* API.
 
 Tests are run with the [`cargo test`] command. By default, Cargo and `rustc`
@@ -376,7 +376,7 @@ autobins = false
 [documentation examples]: ../../rustdoc/documentation-tests.html
 [features]: features.md
 [nightly channel]: ../../book/appendix-07-nightly-rust.html
-[package layout]: ../guide/project-layout.md
+[package layout]: ../guide/trezoa-layout.md
 [package-edition]: manifest.md#the-edition-field
 [proc-macro-reference]: ../../reference/procedural-macros.html
 [procedural macro]: ../../book/ch19-06-macros.html

@@ -1,13 +1,13 @@
 use cargo::core::compiler::Lto;
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_manifest, project, Project};
+use cargo_test_support::{basic_manifest, trezoa, Trezoa};
 use std::process::Output;
 
 #[cargo_test]
 fn with_deps() {
     Package::new("bar", "0.0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -34,7 +34,7 @@ fn with_deps() {
 fn shared_deps() {
     Package::new("bar", "0.0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -64,7 +64,7 @@ fn shared_deps() {
 fn build_dep_not_ltod() {
     Package::new("bar", "0.0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -148,7 +148,7 @@ fn complicated() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -225,7 +225,7 @@ fn off_in_manifest_works() {
         .file("src/lib.rs", "pub fn foo() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -268,7 +268,7 @@ fn off_in_manifest_works() {
 
 #[cargo_test]
 fn between_builds() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -305,7 +305,7 @@ fn between_builds() {
 
 #[cargo_test]
 fn test_all() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -328,7 +328,7 @@ fn test_all() {
 
 #[cargo_test]
 fn test_all_and_bench() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -362,7 +362,7 @@ fn test_all_and_bench() {
 /// └── registry-shared v0.0.1
 ///
 /// Where `bar` will have the given crate types.
-fn project_with_dep(crate_types: &str) -> Project {
+fn trezoa_with_dep(crate_types: &str) -> Trezoa {
     Package::new("registry", "0.0.1")
         .file("src/lib.rs", r#"pub fn foo() { println!("registry"); }"#)
         .publish();
@@ -370,7 +370,7 @@ fn project_with_dep(crate_types: &str) -> Project {
         .file("src/lib.rs", r#"pub fn foo() { println!("shared"); }"#)
         .publish();
 
-    project()
+    trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -480,7 +480,7 @@ fn verify_lto(output: &Output, krate: &str, krate_info: &str, expected_lto: Lto)
 
 #[cargo_test]
 fn cdylib_and_rlib() {
-    let p = project_with_dep("'cdylib', 'rlib'");
+    let p = trezoa_with_dep("'cdylib', 'rlib'");
     let output = p.cargo("build --release -v").exec_with_output().unwrap();
     // `registry` is ObjectAndBitcode because because it needs Object for the
     // rlib, and Bitcode for the cdylib (which doesn't support LTO).
@@ -550,7 +550,7 @@ fn cdylib_and_rlib() {
 
 #[cargo_test]
 fn dylib() {
-    let p = project_with_dep("'dylib'");
+    let p = trezoa_with_dep("'dylib'");
     let output = p.cargo("build --release -v").exec_with_output().unwrap();
     // `registry` is OnlyObject because rustc doesn't support LTO with dylibs.
     verify_lto(&output, "registry", "--crate-type lib", Lto::OnlyObject);
@@ -630,7 +630,7 @@ fn test_profile() {
         .file("src/lib.rs", "pub fn foo() -> i32 { 123 } ")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -678,7 +678,7 @@ fn test_profile() {
 
 #[cargo_test]
 fn doctest() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -739,7 +739,7 @@ fn doctest() {
 #[cargo_test]
 fn dylib_rlib_bin() {
     // dylib+rlib linked with a binary
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -775,7 +775,7 @@ fn fresh_swapping_commands() {
     // cache to thrash in that scenario.
     Package::new("bar", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

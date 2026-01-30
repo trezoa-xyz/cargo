@@ -3,12 +3,12 @@
 use cargo_test_support::install::cargo_home;
 use cargo_test_support::paths::CargoPathExt;
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_bin_manifest, basic_lib_manifest, main_file, project, rustc_host};
+use cargo_test_support::{basic_bin_manifest, basic_lib_manifest, main_file, trezoa, rustc_host};
 use serde_json::json;
 
 #[cargo_test]
 fn cargo_metadata_simple() {
-    let p = project()
+    let p = trezoa()
         .file("src/foo.rs", "")
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .build();
@@ -87,7 +87,7 @@ fn cargo_metadata_simple() {
 
 #[cargo_test]
 fn cargo_metadata_warns_on_implicit_version() {
-    let p = project()
+    let p = trezoa()
         .file("src/foo.rs", "")
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .build();
@@ -99,7 +99,7 @@ fn cargo_metadata_warns_on_implicit_version() {
 
 #[cargo_test]
 fn library_with_several_crate_types() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "Cargo.toml",
@@ -186,7 +186,7 @@ crate-type = ["lib", "staticlib"]
 
 #[cargo_test]
 fn library_with_features() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "Cargo.toml",
@@ -282,12 +282,12 @@ optional_feat = []
 
 #[cargo_test]
 fn cargo_metadata_with_deps_and_version() {
-    let p = project()
+    let p = trezoa()
         .file("src/foo.rs", "")
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -596,7 +596,7 @@ fn cargo_metadata_with_deps_and_version() {
 
 #[cargo_test]
 fn example() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("examples/ex.rs", "")
         .file(
@@ -690,7 +690,7 @@ name = "ex"
 
 #[cargo_test]
 fn example_lib() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("examples/ex.rs", "")
         .file(
@@ -785,7 +785,7 @@ crate-type = ["rlib", "dylib"]
 
 #[cargo_test]
 fn workspace_metadata() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -926,7 +926,7 @@ fn workspace_metadata() {
 
 #[cargo_test]
 fn workspace_metadata_with_dependencies_no_deps() {
-    let p = project()
+    let p = trezoa()
         // NOTE that 'artifact' isn't mentioned in the workspace here, yet it shows up as member.
         .file(
             "Cargo.toml",
@@ -1136,7 +1136,7 @@ fn workspace_metadata_with_dependencies_no_deps() {
 #[cargo_test]
 fn workspace_metadata_with_dependencies_and_resolve() {
     let alt_target = "wasm32-unknown-unknown";
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1692,7 +1692,7 @@ fn workspace_metadata_with_dependencies_and_resolve() {
 
 #[cargo_test]
 fn cargo_metadata_with_invalid_manifest() {
-    let p = project().file("Cargo.toml", "").build();
+    let p = trezoa().file("Cargo.toml", "").build();
 
     p.cargo("metadata --format-version 1")
         .with_status(101)
@@ -1755,7 +1755,7 @@ const MANIFEST_OUTPUT: &str = r#"
 
 #[cargo_test]
 fn cargo_metadata_no_deps_path_to_cargo_toml_relative() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -1768,7 +1768,7 @@ fn cargo_metadata_no_deps_path_to_cargo_toml_relative() {
 
 #[cargo_test]
 fn cargo_metadata_no_deps_path_to_cargo_toml_absolute() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -1782,7 +1782,7 @@ fn cargo_metadata_no_deps_path_to_cargo_toml_absolute() {
 
 #[cargo_test]
 fn cargo_metadata_no_deps_path_to_cargo_toml_parent_relative() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -1799,7 +1799,7 @@ fn cargo_metadata_no_deps_path_to_cargo_toml_parent_relative() {
 
 #[cargo_test]
 fn cargo_metadata_no_deps_path_to_cargo_toml_parent_absolute() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -1817,7 +1817,7 @@ fn cargo_metadata_no_deps_path_to_cargo_toml_parent_absolute() {
 
 #[cargo_test]
 fn cargo_metadata_no_deps_cwd() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -1829,7 +1829,7 @@ fn cargo_metadata_no_deps_cwd() {
 
 #[cargo_test]
 fn cargo_metadata_bad_version() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -1847,7 +1847,7 @@ error: \"2\" isn't a valid value for '--format-version <VERSION>'
 
 #[cargo_test]
 fn multiple_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1869,7 +1869,7 @@ fn multiple_features() {
 
 #[cargo_test]
 fn package_metadata() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1952,7 +1952,7 @@ fn package_metadata() {
 
 #[cargo_test]
 fn package_publish() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2027,7 +2027,7 @@ fn package_publish() {
 
 #[cargo_test]
 fn cargo_metadata_path_to_cargo_toml_project() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2120,7 +2120,7 @@ fn cargo_metadata_path_to_cargo_toml_project() {
 
 #[cargo_test]
 fn package_edition_2018() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "Cargo.toml",
@@ -2208,14 +2208,14 @@ fn package_edition_2018() {
 
 #[cargo_test]
 fn package_default_run() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/bin/a.rs", r#"fn main() { println!("hello A"); }"#)
         .file("src/bin/b.rs", r#"fn main() { println!("hello B"); }"#)
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = ["wycats@example.com"]
@@ -2230,12 +2230,12 @@ fn package_default_run() {
 
 #[cargo_test]
 fn package_rust_version() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = ["wycats@example.com"]
@@ -2250,7 +2250,7 @@ fn package_rust_version() {
 
 #[cargo_test]
 fn target_edition_2018() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/main.rs", "")
         .file(
@@ -2359,11 +2359,11 @@ fn rename_dependency() {
     Package::new("bar", "0.1.0").publish();
     Package::new("bar", "0.2.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -2591,11 +2591,11 @@ fn rename_dependency() {
 
 #[cargo_test]
 fn metadata_links() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.5.0"
             links = "a"
@@ -2692,7 +2692,7 @@ fn metadata_links() {
 
 #[cargo_test]
 fn deps_with_bin_only() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2804,7 +2804,7 @@ fn filter_platform() {
     // Presumably nobody runs these tests on wasm. 🙃
     let alt_target = "wasm32-unknown-unknown";
     let host_target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -3519,7 +3519,7 @@ fn dep_kinds() {
     Package::new("bar", "0.1.0").publish();
     Package::new("winapi", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -3623,7 +3623,7 @@ fn dep_kinds_workspace() {
     // Here:
     //     foo -> dep
     //     bar -> foo[feat1] -> dep
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -3736,7 +3736,7 @@ fn cargo_metadata_non_utf8() {
 
     let base = PathBuf::from(OsString::from_vec(vec![255]));
 
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(base.join("./src/lib.rs"), "")
         .file(base.join("./Cargo.toml"), &basic_lib_manifest("foo"))
@@ -3754,7 +3754,7 @@ fn cargo_metadata_non_utf8() {
 // TODO: Consider using this test instead of the version without the 'artifact' suffix or merge them because they should be pretty much the same.
 #[cargo_test]
 fn workspace_metadata_with_dependencies_no_deps_artifact() {
-    let p = project()
+    let p = trezoa()
         // NOTE that 'artifact' isn't mentioned in the workspace here, yet it shows up as member.
         .file(
             "Cargo.toml",

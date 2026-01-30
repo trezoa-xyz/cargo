@@ -6,11 +6,11 @@ use cargo_test_support::install::exe;
 use cargo_test_support::paths::CargoPathExt;
 use cargo_test_support::registry::Package;
 use cargo_test_support::tools;
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 
 #[cargo_test]
 fn check_success() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -28,7 +28,7 @@ fn check_success() {
             "extern crate bar; fn main() { ::bar::baz(); }",
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file("src/lib.rs", "pub fn baz() {}")
@@ -39,7 +39,7 @@ fn check_success() {
 
 #[cargo_test]
 fn check_fail() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -57,7 +57,7 @@ fn check_fail() {
             "extern crate bar; fn main() { ::bar::baz(42); }",
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file("src/lib.rs", "pub fn baz() {}")
@@ -71,7 +71,7 @@ fn check_fail() {
 
 #[cargo_test]
 fn custom_derive() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -104,7 +104,7 @@ fn custom_derive() {
             "#,
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file(
             "Cargo.toml",
@@ -137,7 +137,7 @@ fn custom_derive() {
 
 #[cargo_test]
 fn check_build() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -156,7 +156,7 @@ fn check_build() {
         )
         .build();
 
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file("src/lib.rs", "pub fn baz() {}")
@@ -168,7 +168,7 @@ fn check_build() {
 
 #[cargo_test]
 fn build_check() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -187,7 +187,7 @@ fn build_check() {
         )
         .build();
 
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file("src/lib.rs", "pub fn baz() {}")
@@ -197,11 +197,11 @@ fn build_check() {
     foo.cargo("check -v").run();
 }
 
-// Checks that where a project has both a lib and a bin, the lib is only checked
+// Checks that where a trezoa has both a lib and a bin, the lib is only checked
 // not built.
 #[cargo_test]
 fn issue_3418() {
-    let foo = project()
+    let foo = trezoa()
         .file("src/lib.rs", "")
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -215,7 +215,7 @@ fn issue_3418() {
 // checked, but in this case with a proc macro too.
 #[cargo_test]
 fn issue_3419() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -278,7 +278,7 @@ fn issue_3419() {
 // Check on a dylib should have a different metadata hash than build.
 #[cargo_test]
 fn dylib_check_preserves_build_cache() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -315,7 +315,7 @@ fn dylib_check_preserves_build_cache() {
 // test `cargo rustc --profile check`
 #[cargo_test]
 fn rustc_check() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -333,7 +333,7 @@ fn rustc_check() {
             "extern crate bar; fn main() { ::bar::baz(); }",
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file("src/lib.rs", "pub fn baz() {}")
@@ -350,7 +350,7 @@ fn rustc_check() {
 
 #[cargo_test]
 fn rustc_check_err() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -368,7 +368,7 @@ fn rustc_check_err() {
             "extern crate bar; fn main() { ::bar::qux(); }",
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file("src/lib.rs", "pub fn baz() {}")
@@ -384,7 +384,7 @@ fn rustc_check_err() {
 
 #[cargo_test]
 fn check_all() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -417,7 +417,7 @@ fn check_all() {
 
 #[cargo_test]
 fn check_all_exclude() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -444,7 +444,7 @@ fn check_all_exclude() {
 
 #[cargo_test]
 fn check_all_exclude_glob() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -471,7 +471,7 @@ fn check_all_exclude_glob() {
 
 #[cargo_test]
 fn check_virtual_all_implied() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -493,7 +493,7 @@ fn check_virtual_all_implied() {
 
 #[cargo_test]
 fn check_virtual_manifest_one_project() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -520,7 +520,7 @@ fn check_virtual_manifest_one_project() {
 
 #[cargo_test]
 fn check_virtual_manifest_glob() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -547,7 +547,7 @@ fn check_virtual_manifest_glob() {
 
 #[cargo_test]
 fn exclude_warns_on_non_existing_package() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("check --workspace --exclude bar")
         .with_stdout("")
         .with_stderr(
@@ -562,7 +562,7 @@ fn exclude_warns_on_non_existing_package() {
 
 #[cargo_test]
 fn targets_selected_default() {
-    let foo = project()
+    let foo = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("src/lib.rs", "pub fn smth() {}")
         .file("examples/example1.rs", "fn main() {}")
@@ -581,7 +581,7 @@ fn targets_selected_default() {
 
 #[cargo_test]
 fn targets_selected_all() {
-    let foo = project()
+    let foo = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("src/lib.rs", "pub fn smth() {}")
         .file("examples/example1.rs", "fn main() {}")
@@ -600,7 +600,7 @@ fn targets_selected_all() {
 
 #[cargo_test]
 fn check_unit_test_profile() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -625,7 +625,7 @@ fn check_unit_test_profile() {
 // Verify what is checked with various command-line filters.
 #[cargo_test]
 fn check_filters() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -734,7 +734,7 @@ fn check_filters() {
 #[cargo_test]
 fn check_artifacts() {
     // Verify which artifacts are created when running check (#4059).
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/main.rs", "fn main() {}")
         .file("tests/t1.rs", "")
@@ -795,7 +795,7 @@ fn check_artifacts() {
 
 #[cargo_test]
 fn short_message_format() {
-    let foo = project()
+    let foo = trezoa()
         .file("src/lib.rs", "fn foo() { let _x: bool = 'a'; }")
         .build();
     foo.cargo("check --message-format=short")
@@ -811,7 +811,7 @@ error: could not compile `foo` due to previous error
 
 #[cargo_test]
 fn proc_macro() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -854,7 +854,7 @@ fn proc_macro() {
 
 #[cargo_test]
 fn check_keep_going() {
-    let foo = project()
+    let foo = trezoa()
         .file("src/bin/one.rs", "compile_error!(\"ONE\"); fn main() {}")
         .file("src/bin/two.rs", "compile_error!(\"TWO\"); fn main() {}")
         .build();
@@ -870,13 +870,13 @@ fn check_keep_going() {
 
 #[cargo_test]
 fn does_not_use_empty_rustc_wrapper() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("check").env("RUSTC_WRAPPER", "").run();
 }
 
 #[cargo_test]
 fn does_not_use_empty_rustc_workspace_wrapper() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("check").env("RUSTC_WORKSPACE_WRAPPER", "").run();
 }
 
@@ -890,7 +890,7 @@ fn error_from_deep_recursion() -> Result<(), fmt::Error> {
     writeln!(big_macro, "}}")?;
     writeln!(big_macro, "m!(0);")?;
 
-    let p = project().file("src/lib.rs", &big_macro).build();
+    let p = trezoa().file("src/lib.rs", &big_macro).build();
     p.cargo("check --message-format=json")
         .with_status(101)
         .with_stdout_contains(
@@ -903,7 +903,7 @@ fn error_from_deep_recursion() -> Result<(), fmt::Error> {
 
 #[cargo_test]
 fn rustc_workspace_wrapper_affects_all_workspace_members() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -926,11 +926,11 @@ fn rustc_workspace_wrapper_affects_all_workspace_members() {
 
 #[cargo_test]
 fn rustc_workspace_wrapper_includes_path_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -959,7 +959,7 @@ fn rustc_workspace_wrapper_includes_path_deps() {
 
 #[cargo_test]
 fn rustc_workspace_wrapper_respects_primary_units() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -982,11 +982,11 @@ fn rustc_workspace_wrapper_respects_primary_units() {
 
 #[cargo_test]
 fn rustc_workspace_wrapper_excludes_published_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []

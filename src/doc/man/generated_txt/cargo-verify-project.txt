@@ -1,10 +1,10 @@
-CARGO-VERIFY-PROJECT(1)
+CARGO-VERIFY-TREZOA(1)
 
 NAME
-       cargo-verify-project - Check correctness of crate manifest
+       cargo-verify-trezoa - Check correctness of crate manifest
 
 SYNOPSIS
-       cargo verify-project [options]
+       cargo verify-trezoa [options]
 
 DESCRIPTION
        This command will parse the local manifest and check its validity. It
@@ -102,7 +102,7 @@ EXIT STATUS
 EXAMPLES
        1. Check the current workspace for errors:
 
-              cargo verify-project
+              cargo verify-trezoa
 
 SEE ALSO
        cargo(1), cargo-package(1)

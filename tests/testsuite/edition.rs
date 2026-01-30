@@ -1,11 +1,11 @@
 //! Tests for edition setting.
 
 use cargo::core::Edition;
-use cargo_test_support::{basic_lib_manifest, is_nightly, project};
+use cargo_test_support::{basic_lib_manifest, is_nightly, trezoa};
 
 #[cargo_test]
 fn edition_works_for_build_script() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -46,7 +46,7 @@ fn edition_unstable_gated() {
             return;
         }
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -98,7 +98,7 @@ fn edition_unstable() {
             return;
         }
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(

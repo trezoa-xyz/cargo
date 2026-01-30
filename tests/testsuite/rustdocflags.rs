@@ -1,10 +1,10 @@
 //! Tests for setting custom rustdoc flags.
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 
 #[cargo_test]
 fn parses_env() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("doc -v")
         .env("RUSTDOCFLAGS", "--cfg=foo")
@@ -14,7 +14,7 @@ fn parses_env() {
 
 #[cargo_test]
 fn parses_config() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             ".cargo/config",
@@ -32,7 +32,7 @@ fn parses_config() {
 
 #[cargo_test]
 fn bad_flags() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("doc")
         .env("RUSTDOCFLAGS", "--bogus")
@@ -43,7 +43,7 @@ fn bad_flags() {
 
 #[cargo_test]
 fn rerun() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("doc").env("RUSTDOCFLAGS", "--cfg=foo").run();
     p.cargo("doc")
@@ -63,7 +63,7 @@ fn rerun() {
 
 #[cargo_test]
 fn rustdocflags_passed_to_rustdoc_through_cargo_test() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -81,7 +81,7 @@ fn rustdocflags_passed_to_rustdoc_through_cargo_test() {
 
 #[cargo_test]
 fn rustdocflags_passed_to_rustdoc_through_cargo_test_only_once() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("test --doc")
         .env("RUSTDOCFLAGS", "--markdown-no-toc")
@@ -90,7 +90,7 @@ fn rustdocflags_passed_to_rustdoc_through_cargo_test_only_once() {
 
 #[cargo_test]
 fn rustdocflags_misspelled() {
-    let p = project().file("src/main.rs", "fn main() { }").build();
+    let p = trezoa().file("src/main.rs", "fn main() { }").build();
 
     p.cargo("doc")
         .env("RUSTDOC_FLAGS", "foo")
@@ -101,7 +101,7 @@ fn rustdocflags_misspelled() {
 #[cargo_test]
 fn whitespace() {
     // Checks behavior of different whitespace characters.
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     // "too many operands"
     p.cargo("doc")

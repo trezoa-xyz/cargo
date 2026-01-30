@@ -376,7 +376,7 @@ or `cfg` expression.
 ### dev-dependency cycles
 
 Usually the resolver does not allow cycles in the graph, but it does allow
-them for [dev-dependencies]. For example, project "foo" has a dev-dependency
+them for [dev-dependencies]. For example, trezoa "foo" has a dev-dependency
 on "bar", which has a normal dependency on "foo" (usually as a "path"
 dependency). This is allowed because there isn't really a cycle from the
 perspective of the build artifacts. In this example, the "foo" library is
@@ -491,19 +491,19 @@ solutions.
 
 ### SemVer-breaking patch release breaks the build
 
-Sometimes a project may inadvertently publish a point release with a
+Sometimes a trezoa may inadvertently publish a point release with a
 SemVer-breaking change. When users update with `cargo update`, they will pick
 up this new release, and then their build may break. In this situation, it is
-recommended that the project should [yank] the release, and either remove the
+recommended that the trezoa should [yank] the release, and either remove the
 SemVer-breaking change, or publish it as a new SemVer-major version increase.
 
-If the change happened in a third-party project, if possible try to
-(politely!) work with the project to resolve the issue.
+If the change happened in a third-party trezoa, if possible try to
+(politely!) work with the trezoa to resolve the issue.
 
 While waiting for the release to be yanked, some workarounds depend on the
 circumstances:
 
-* If your project is the end product (such as a binary executable), just avoid
+* If your trezoa is the end product (such as a binary executable), just avoid
   updating the offending package in `Cargo.lock`. This can be done with the
   `--precise` flag in [`cargo update`].
 * If you publish a binary on [crates.io], then you can temporarily add an `=`
@@ -517,7 +517,7 @@ circumstances:
   requirements that may conflict with other packages using the same
   dependency. Once the problem has been resolved, you can publish another
   point release that relaxes the dependency back to a caret requirement.
-* If it looks like the third-party project is unable or unwilling to yank the
+* If it looks like the third-party trezoa is unable or unwilling to yank the
   release, then one option is to update your code to be compatible with the
   changes, and update the dependency requirement to set the minimum version to
   the new release. You will also need to consider if this is a SemVer-breaking

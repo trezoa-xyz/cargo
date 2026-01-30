@@ -9,7 +9,7 @@
 //!
 //! These tests are all disabled on rust-lang/rust's CI, but run in Cargo's CI.
 
-use crate::{basic_manifest, main_file, project};
+use crate::{basic_manifest, main_file, trezoa};
 use cargo_util::ProcessError;
 use std::env;
 use std::fmt::Write;
@@ -41,7 +41,7 @@ pub fn disabled() -> bool {
     let cross_target = alternate();
 
     let run_cross_test = || -> anyhow::Result<Output> {
-        let p = project()
+        let p = trezoa()
             .at("cross_test")
             .file("Cargo.toml", &basic_manifest("cross_test", "1.0.0"))
             .file("src/main.rs", &main_file(r#""testing!""#, &[]))
@@ -72,13 +72,13 @@ pub fn disabled() -> bool {
     });
 
     if CAN_BUILD_CROSS_TESTS.load(Ordering::SeqCst) {
-        // We were able to compile a simple project, so the user has the
+        // We were able to compile a simple trezoa, so the user has the
         // necessary `std::` bits installed. Therefore, tests should not
         // be disabled.
         return false;
     }
 
-    // We can't compile a simple cross project. We want to warn the user
+    // We can't compile a simple cross trezoa. We want to warn the user
     // by failing a single test and having the remainder of the cross tests
     // pass. We don't use `std::sync::Once` here because panicking inside its
     // `call_once` method would poison the `Once` instance, which is not what

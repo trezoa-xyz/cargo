@@ -3,7 +3,7 @@
 use cargo_test_support::compare::assert_match_exact;
 use cargo_test_support::git;
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_lib_manifest, basic_manifest, project};
+use cargo_test_support::{basic_lib_manifest, basic_manifest, trezoa};
 
 #[cargo_test]
 fn oldest_lockfile_still_works() {
@@ -48,11 +48,11 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 "#;
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -94,11 +94,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
         cksum,
     );
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -121,11 +121,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 fn totally_wild_checksums_works() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -187,11 +187,11 @@ dependencies = [
 fn wrong_checksum_is_an_error() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -250,11 +250,11 @@ unable to verify that `bar v0.1.0` is the same as when the lockfile was generate
 fn unlisted_checksum_is_bad_if_we_calculate() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -315,12 +315,12 @@ fn listed_checksum_bad_if_we_cannot_compute() {
             .file("src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.1"
                     authors = []
@@ -382,7 +382,7 @@ unable to verify that `bar v0.1.0 ([..])` is the same as when the lockfile was g
 fn current_lockfile_format() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -442,7 +442,7 @@ dependencies = [
 ]
 "#;
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -489,11 +489,11 @@ dependencies = [
 fn locked_correct_error() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -541,11 +541,11 @@ dependencies = [
         cksum
     );
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -600,11 +600,11 @@ dependencies = [
         cksum010, cksum020,
     );
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -619,7 +619,7 @@ dependencies = [
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.2.0"
             "#,
@@ -637,8 +637,8 @@ dependencies = [
 
 #[cargo_test]
 fn v3_and_git() {
-    let (git_project, repo) = git::new_repo("dep1", |project| {
-        project
+    let (git_project, repo) = git::new_repo("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("dep1"))
             .file("src/lib.rs", "")
     });
@@ -665,12 +665,12 @@ dependencies = [
         head_id,
     );
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.1"
                     authors = []
@@ -693,11 +693,11 @@ dependencies = [
 
 #[cargo_test]
 fn lock_from_the_future() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -745,11 +745,11 @@ dependencies = [
         cksum
     );
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -768,12 +768,12 @@ dependencies = [
 #[cargo_test]
 fn same_name_version_different_sources() {
     let cksum = Package::new("foo", "0.1.0").publish();
-    let (git_project, repo) = git::new_repo("dep1", |project| {
-        project
+    let (git_project, repo) = git::new_repo("dep1", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.1.0"
                 "#,
@@ -812,12 +812,12 @@ source = "git+{url}#{sha}"
         cksum = cksum
     );
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.1.0"
 
@@ -841,7 +841,7 @@ source = "git+{url}#{sha}"
 fn bad_data_in_lockfile_error_meg() {
     Package::new("bar", "0.0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

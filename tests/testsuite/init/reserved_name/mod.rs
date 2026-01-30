@@ -6,16 +6,16 @@ use cargo_test_support::curr_dir;
 
 #[cargo_test]
 fn reserved_name() {
-    let project_root = &paths::root().join("test");
-    fs::create_dir_all(project_root).unwrap();
+    let trezoa_root = &paths::root().join("test");
+    fs::create_dir_all(trezoa_root).unwrap();
 
     snapbox::cmd::Command::cargo()
         .arg_line("init")
-        .current_dir(project_root)
+        .current_dir(trezoa_root)
         .assert()
         .code(101)
         .stdout_matches_path(curr_dir!().join("stdout.log"))
         .stderr_matches_path(curr_dir!().join("stderr.log"));
 
-    assert!(!project_root.join("Cargo.toml").is_file());
+    assert!(!trezoa_root.join("Cargo.toml").is_file());
 }

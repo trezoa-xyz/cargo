@@ -10,7 +10,7 @@ then
 fi
 
 if [ ! -f Cargo.toml ]; then
-    echo "Must be run from root of project."
+    echo "Must be run from root of trezoa."
     exit 1
 fi
 

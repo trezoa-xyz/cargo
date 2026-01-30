@@ -1,14 +1,14 @@
 //! Tests for the -Zrustdoc-map feature.
 
 use cargo_test_support::registry::{self, Package};
-use cargo_test_support::{is_nightly, paths, project, Project};
+use cargo_test_support::{is_nightly, paths, trezoa, Trezoa};
 
-fn basic_project() -> Project {
+fn basic_project() -> Trezoa {
     Package::new("bar", "1.0.0")
         .file("src/lib.rs", "pub struct Straw;")
         .publish();
 
-    project()
+    trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -125,7 +125,7 @@ fn renamed_dep() {
         .file("src/lib.rs", "pub struct Straw;")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -179,7 +179,7 @@ fn lib_name() {
         .file("src/lib.rs", "pub struct Straw;")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -238,7 +238,7 @@ fn alt_registry() {
         .file("src/lib.rs", "pub struct Gold;")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -305,7 +305,7 @@ fn multiple_versions() {
     Package::new("bar", "2.0.0")
         .file("src/lib.rs", "pub struct Straw;")
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

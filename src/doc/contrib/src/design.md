@@ -2,7 +2,7 @@
 
 The purpose of Cargo is to formalize a canonical Rust workflow, by automating
 the standard tasks associated with distributing software. Cargo simplifies
-structuring a new project, adding dependencies, writing and running unit
+structuring a new trezoa, adding dependencies, writing and running unit
 tests, and more.
 
 Cargo is not intended to be a general-purpose build tool. Ideally, it should

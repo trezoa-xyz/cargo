@@ -1,7 +1,7 @@
 //! Tests for public/private dependencies.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{is_nightly, project};
+use cargo_test_support::{is_nightly, trezoa};
 
 #[cargo_test]
 fn exported_priv_warning() {
@@ -13,7 +13,7 @@ fn exported_priv_warning() {
         .file("src/lib.rs", "pub struct FromPriv;")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -56,7 +56,7 @@ fn exported_pub_dep() {
         .file("src/lib.rs", "pub struct FromPub;")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -96,7 +96,7 @@ fn exported_pub_dep() {
 
 #[cargo_test]
 pub fn requires_nightly_cargo() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -127,7 +127,7 @@ fn requires_feature() {
         .file("src/lib.rs", "")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -169,7 +169,7 @@ fn pub_dev_dependency() {
         .file("src/lib.rs", "pub struct FromPub;")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

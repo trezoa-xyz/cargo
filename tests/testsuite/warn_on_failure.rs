@@ -1,7 +1,7 @@
 //! Tests for whether or not warnings are displayed for build scripts.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{project, Project};
+use cargo_test_support::{trezoa, Trezoa};
 
 static WARNING1: &str = "Hello! I'm a warning. :)";
 static WARNING2: &str = "And one more!";
@@ -37,8 +37,8 @@ fn make_lib(lib_src: &str) {
         .publish();
 }
 
-fn make_upstream(main_src: &str) -> Project {
-    project()
+fn make_upstream(main_src: &str) -> Trezoa {
+    trezoa()
         .file(
             "Cargo.toml",
             r#"

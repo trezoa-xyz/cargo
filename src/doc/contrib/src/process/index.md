@@ -18,21 +18,21 @@ reviewed.**
 ## Cargo team
 
 Cargo is managed by a [team] of volunteers. The Cargo Team reviews all
-changes, and sets the direction for the project.
+changes, and sets the direction for the trezoa.
 
 The team meets on a weekly basis on a video chat. If you are interested in
 participating, feel free to contact us on [Zulip].
 
 ## Roadmap
 
-The [Roadmap Project Board] is used for tracking major initiatives. This gives
+The [Roadmap Trezoa Board] is used for tracking major initiatives. This gives
 an overview of the things the team is interested in and thinking about.
 
-The [RFC Project Board] is used for tracking [RFCs].
+The [RFC Trezoa Board] is used for tracking [RFCs].
 
 [the 2020 roadmap]: https://blog.rust-lang.org/inside-rust/2020/01/10/cargo-in-2020.html
-[Roadmap Project Board]: https://github.com/rust-lang/cargo/projects/1
-[RFC Project Board]: https://github.com/rust-lang/cargo/projects/2
+[Roadmap Trezoa Board]: https://github.com/rust-lang/cargo/projects/1
+[RFC Trezoa Board]: https://github.com/rust-lang/cargo/projects/2
 [RFCs]: https://github.com/rust-lang/rfcs/
 
 ## Working on small bugs
@@ -92,7 +92,7 @@ implemented.
 
 ## Bots and infrastructure
 
-The Cargo project uses several bots:
+The Cargo trezoa uses several bots:
 
 * [GitHub Actions] are used to automatically run all tests for each PR.
 * [rust-highfive] automatically assigns reviewers for PRs.

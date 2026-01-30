@@ -14,12 +14,12 @@ use super::death;
 use cargo_test_support::paths::{self, CargoPathExt};
 use cargo_test_support::registry::Package;
 use cargo_test_support::{
-    basic_manifest, is_coarse_mtime, project, rustc_host, rustc_host_env, sleep_ms,
+    basic_manifest, is_coarse_mtime, trezoa, rustc_host, rustc_host_env, sleep_ms,
 };
 
 #[cargo_test]
 fn modifying_and_moving() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "mod a; fn main() {}")
         .file("src/a.rs", "")
         .build();
@@ -56,7 +56,7 @@ fn modifying_and_moving() {
 
 #[cargo_test]
 fn modify_only_some_files() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "mod a;")
         .file("src/a.rs", "")
         .file("src/main.rs", "mod b; fn main() {}")
@@ -96,7 +96,7 @@ fn modify_only_some_files() {
 
 #[cargo_test]
 fn rebuild_sub_package_then_while_package() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -175,7 +175,7 @@ fn rebuild_sub_package_then_while_package() {
 
 #[cargo_test]
 fn changing_lib_features_caches_targets() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -224,7 +224,7 @@ fn changing_lib_features_caches_targets() {
 
 #[cargo_test]
 fn changing_profiles_caches_targets() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -279,7 +279,7 @@ fn changing_profiles_caches_targets() {
 #[cargo_test]
 fn changing_bin_paths_common_target_features_caches_targets() {
     // Make sure dep_cache crate is built once per feature
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             ".cargo/config",
@@ -446,7 +446,7 @@ fn changing_bin_paths_common_target_features_caches_targets() {
 
 #[cargo_test]
 fn changing_bin_features_caches_targets() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -514,7 +514,7 @@ fn changing_bin_features_caches_targets() {
 
 #[cargo_test]
 fn rebuild_tests_if_lib_changes() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "pub fn foo() {}")
         .file(
             "tests/foo.rs",
@@ -541,7 +541,7 @@ fn rebuild_tests_if_lib_changes() {
 
 #[cargo_test]
 fn no_rebuild_transitive_target_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -605,7 +605,7 @@ fn no_rebuild_transitive_target_deps() {
 
 #[cargo_test]
 fn rerun_if_changed_in_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -646,7 +646,7 @@ fn rerun_if_changed_in_dep() {
 
 #[cargo_test]
 fn same_build_dir_cached_packages() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "a1/Cargo.toml",
@@ -733,7 +733,7 @@ fn same_build_dir_cached_packages() {
 
 #[cargo_test]
 fn no_rebuild_if_build_artifacts_move_backwards_in_time() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -763,7 +763,7 @@ fn no_rebuild_if_build_artifacts_move_backwards_in_time() {
 
 #[cargo_test]
 fn rebuild_if_build_artifacts_move_forward_in_time() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -800,7 +800,7 @@ fn rebuild_if_build_artifacts_move_forward_in_time() {
 
 #[cargo_test]
 fn rebuild_if_environment_changes() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -857,7 +857,7 @@ fn rebuild_if_environment_changes() {
 
 #[cargo_test]
 fn no_rebuild_when_rename_dir() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -903,7 +903,7 @@ fn unused_optional_dep() {
     Package::new("registry2", "0.1.0").publish();
     Package::new("registry3", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -956,7 +956,7 @@ fn path_dev_dep_registry_updates() {
     Package::new("registry1", "0.1.0").publish();
     Package::new("registry2", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1007,7 +1007,7 @@ fn path_dev_dep_registry_updates() {
 
 #[cargo_test]
 fn change_panic_mode() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1044,7 +1044,7 @@ fn change_panic_mode() {
 
 #[cargo_test]
 fn dont_rebuild_based_on_plugins() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1101,7 +1101,7 @@ fn dont_rebuild_based_on_plugins() {
 
 #[cargo_test]
 fn reuse_workspace_lib() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1135,7 +1135,7 @@ fn reuse_workspace_lib() {
 
 #[cargo_test]
 fn reuse_shared_build_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1183,7 +1183,7 @@ fn reuse_shared_build_dep() {
 
 #[cargo_test]
 fn changing_rustflags_is_cached() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     // This isn't ever cached, we always have to recompile
     for _ in 0..2 {
@@ -1207,7 +1207,7 @@ fn changing_rustflags_is_cached() {
 
 #[cargo_test]
 fn update_dependency_mtime_does_not_rebuild() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1282,7 +1282,7 @@ fn fingerprint_cleaner(mut dir: PathBuf, timestamp: filetime::FileTime) {
 
 #[cargo_test]
 fn fingerprint_cleaner_does_not_rebuild() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1344,7 +1344,7 @@ fn fingerprint_cleaner_does_not_rebuild() {
 
 #[cargo_test]
 fn reuse_panic_build_dep_test() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1389,7 +1389,7 @@ fn reuse_panic_build_dep_test() {
 fn reuse_panic_pm() {
     // foo(panic) -> bar(panic)
     // somepm(nopanic) -> bar(nopanic)
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1450,7 +1450,7 @@ fn bust_patched_dep() {
         .dep("registry1", "0.1.0")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1508,7 +1508,7 @@ fn rebuild_on_mid_build_file_modification() {
     let server = TcpListener::bind("127.0.0.1:0").unwrap();
     let addr = server.local_addr().unwrap();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1616,7 +1616,7 @@ fn dirty_both_lib_and_test() {
     // script will get rebuilt when the build script reruns, even for separate
     // commands. It does the following:
     //
-    // 1. Project "foo" has a build script which will compile a small
+    // 1. Trezoa "foo" has a build script which will compile a small
     //    staticlib to link against. Normally this would use the `cc` crate,
     //    but here we just use rustc to avoid the `cc` dependency.
     // 2. Build the library.
@@ -1637,7 +1637,7 @@ fn dirty_both_lib_and_test() {
         )
     };
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -1710,7 +1710,7 @@ fn script_fails_stay_dirty() {
     // 2. Make a change that triggers the build script to re-run. Abort the
     //    script while it is running.
     // 3. Run the build again and make sure it re-runs the script.
-    let p = project()
+    let p = trezoa()
         .file(
             "build.rs",
             r#"
@@ -1772,7 +1772,7 @@ fn simulated_docker_deps_stay_cached() {
         .file("src/lib.rs", "")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1889,7 +1889,7 @@ fn simulated_docker_deps_stay_cached() {
 
 #[cargo_test]
 fn metadata_change_invalidates() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1932,7 +1932,7 @@ fn edition_change_invalidates() {
         name = "foo"
         version = "0.1.0"
     "#;
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", MANIFEST)
         .file("src/lib.rs", "")
         .build();
@@ -1962,11 +1962,11 @@ fn edition_change_invalidates() {
 
 #[cargo_test]
 fn rename_with_path_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1979,7 +1979,7 @@ fn rename_with_path_deps() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -1992,7 +1992,7 @@ fn rename_with_path_deps() {
         .file(
             "a/b/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.5.0"
                 authors = []
@@ -2019,11 +2019,11 @@ fn rename_with_path_deps() {
 
 #[cargo_test]
 fn move_target_directory_with_path_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2035,7 +2035,7 @@ fn move_target_directory_with_path_deps() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -2086,7 +2086,7 @@ fn move_target_directory_with_path_deps() {
 
 #[cargo_test]
 fn rerun_if_changes() {
-    let p = project()
+    let p = trezoa()
         .file(
             "build.rs",
             r#"
@@ -2238,7 +2238,7 @@ LLVM version: 9.0
         rustc_host()
     );
 
-    let compiler = project()
+    let compiler = trezoa()
         .at("compiler")
         .file("Cargo.toml", &basic_manifest("compiler", "0.1.0"))
         .file(
@@ -2271,7 +2271,7 @@ LLVM version: 9.0
     makeit("stable2", stable2);
 
     // Run `cargo check` with different rustc versions to observe its behavior.
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     // Runs `cargo check` and returns the rmeta filename created.
     // Checks that the freshness matches the given value.
@@ -2343,7 +2343,7 @@ fn linking_interrupted() {
     let rustc_addr = rustc_listener.local_addr().unwrap();
 
     // Create a linker that we can interrupt.
-    let linker = project()
+    let linker = trezoa()
         .at("linker")
         .file("Cargo.toml", &basic_manifest("linker", "1.0.0"))
         .file(
@@ -2377,7 +2377,7 @@ fn linking_interrupted() {
     linker.cargo("build").run();
 
     // Create a wrapper around rustc that will tell us when rustc is finished.
-    let rustc = project()
+    let rustc = trezoa()
         .at("rustc-waiter")
         .file("Cargo.toml", &basic_manifest("rustc-waiter", "1.0.0"))
         .file(
@@ -2403,7 +2403,7 @@ fn linking_interrupted() {
     rustc.cargo("build").run();
 
     // Build it once so that the fingerprint gets saved to disk.
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("tests/t1.rs", "")
         .build();
@@ -2457,7 +2457,7 @@ fn linking_interrupted() {
 )]
 fn lld_is_fresh() {
     // Check for bug when using lld linker that it remains fresh with dylib.
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -2488,7 +2488,7 @@ fn lld_is_fresh() {
 
 #[cargo_test]
 fn env_in_code_causes_rebuild() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2554,7 +2554,7 @@ fn env_in_code_causes_rebuild() {
 
 #[cargo_test]
 fn env_build_script_no_rebuild() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2589,7 +2589,7 @@ fn env_build_script_no_rebuild() {
 fn cargo_env_changes() {
     // Checks that changes to the env var CARGO in the dep-info file triggers
     // a rebuild.
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file(
             "src/main.rs",
@@ -2648,7 +2648,7 @@ fn cargo_env_changes() {
 #[cargo_test]
 fn changing_linker() {
     // Changing linker should rebuild.
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("build").run();
     let linker_env = format!("CARGO_TARGET_{}_LINKER", rustc_host_env());
     p.cargo("build --verbose")

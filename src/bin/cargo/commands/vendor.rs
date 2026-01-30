@@ -4,7 +4,7 @@ use std::path::PathBuf;
 
 pub fn cli() -> App {
     subcommand("vendor")
-        .about("Vendor all dependencies for a project locally")
+        .about("Vendor all dependencies for a trezoa locally")
         .arg_quiet()
         .arg_manifest_path()
         .arg(

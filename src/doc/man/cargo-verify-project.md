@@ -1,12 +1,12 @@
-# cargo-verify-project(1)
+# cargo-verify-trezoa(1)
 
 ## NAME
 
-cargo-verify-project - Check correctness of crate manifest
+cargo-verify-trezoa - Check correctness of crate manifest
 
 ## SYNOPSIS
 
-`cargo verify-project` [_options_]
+`cargo verify-trezoa` [_options_]
 
 ## DESCRIPTION
 
@@ -52,7 +52,7 @@ An invalid workspace will display:
 
 1. Check the current workspace for errors:
 
-       cargo verify-project
+       cargo verify-trezoa
 
 ## SEE ALSO
 {{man "cargo" 1}}, {{man "cargo-package" 1}}

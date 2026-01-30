@@ -13,7 +13,7 @@ cargo-tree - Display a tree visualization of a dependency graph
 ## DESCRIPTION
 
 This command will display a tree of dependencies to the terminal. An example
-of a simple project that depends on the "rand" package:
+of a simple trezoa that depends on the "rand" package:
 
 ```
 myproject v0.1.0 (/myproject)

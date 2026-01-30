@@ -1,12 +1,12 @@
-# cargo-locate-project(1)
+# cargo-locate-trezoa(1)
 
 ## NAME
 
-cargo-locate-project - Print a JSON representation of a Cargo.toml file's location
+cargo-locate-trezoa - Print a JSON representation of a Cargo.toml file's location
 
 ## SYNOPSIS
 
-`cargo locate-project` [_options_]
+`cargo locate-trezoa` [_options_]
 
 ## DESCRIPTION
 
@@ -29,7 +29,7 @@ workspace member.
 {{#options}}
 
 {{#option "`--message-format` _fmt_" }}
-The representation in which to print the project location. Valid values:
+The representation in which to print the trezoa location. Valid values:
 
 - `json` (default): JSON object with the path under the key "root".
 - `plain`: Just the path.
@@ -54,7 +54,7 @@ The representation in which to print the project location. Valid values:
 
 1. Display the path to the manifest based on the current directory:
 
-       cargo locate-project
+       cargo locate-trezoa
 
 ## SEE ALSO
 {{man "cargo" 1}}, {{man "cargo-metadata" 1}}

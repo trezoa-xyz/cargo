@@ -3,18 +3,18 @@
 use cargo_test_support::git;
 use cargo_test_support::paths;
 use cargo_test_support::registry::{self, Package};
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 
 #[cargo_test]
 fn rename_dependency() {
     Package::new("bar", "0.1.0").publish();
     Package::new("bar", "0.2.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -32,11 +32,11 @@ fn rename_dependency() {
 
 #[cargo_test]
 fn rename_with_different_names() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -49,7 +49,7 @@ fn rename_with_different_names() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.0.1"
                 authors = []
@@ -83,7 +83,7 @@ fn lots_of_names() {
         .file("src/lib.rs", "pub fn foo3() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -132,7 +132,7 @@ fn lots_of_names() {
 fn rename_and_patch() {
     Package::new("foo", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -163,7 +163,7 @@ fn rename_and_patch() {
 fn rename_twice() {
     Package::new("foo", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -198,7 +198,7 @@ error: the crate `test v0.1.0 ([CWD])` depends on crate `foo v0.1.0` multiple ti
 fn rename_affects_fingerprint() {
     Package::new("foo", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -240,11 +240,11 @@ fn can_run_doc_tests() {
     Package::new("bar", "0.1.0").publish();
     Package::new("bar", "0.2.0").publish();
 
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
 
@@ -281,7 +281,7 @@ fn features_still_work() {
     Package::new("foo", "0.1.0").publish();
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -335,7 +335,7 @@ fn features_not_working() {
     Package::new("foo", "0.1.0").publish();
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -370,7 +370,7 @@ Caused by:
 
 #[cargo_test]
 fn rename_with_dash() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

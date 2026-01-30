@@ -946,7 +946,7 @@
   [#9092](https://github.com/rust-lang/cargo/pull/9092)
 - Added support for Rust edition 2021.
   [#8922](https://github.com/rust-lang/cargo/pull/8922)
-- Added support for the `rust-version` field in project metadata.
+- Added support for the `rust-version` field in trezoa metadata.
   [#8037](https://github.com/rust-lang/cargo/pull/8037)
 - Added a schema field to the index.
   [#9161](https://github.com/rust-lang/cargo/pull/9161)
@@ -1086,10 +1086,10 @@
   progress bar is displayed.
   [docs](https://doc.rust-lang.org/nightly/cargo/reference/config.html#termprogresswhen)
   [#8165](https://github.com/rust-lang/cargo/pull/8165)
-- Added `--message-format plain` option to `cargo locate-project` to display
-  the project location without JSON to make it easier to use in a script.
+- Added `--message-format plain` option to `cargo locate-trezoa` to display
+  the trezoa location without JSON to make it easier to use in a script.
   [#8707](https://github.com/rust-lang/cargo/pull/8707)
-- Added `--workspace` option to `cargo locate-project` to display the path to
+- Added `--workspace` option to `cargo locate-trezoa` to display the path to
   the workspace manifest.
   [#8712](https://github.com/rust-lang/cargo/pull/8712)
 - A new contributor guide has been added for contributing to Cargo itself.
@@ -1138,7 +1138,7 @@
   works](https://doc.rust-lang.org/nightly/cargo/reference/resolver.html) and
   [SemVer
   compatibility](https://doc.rust-lang.org/nightly/cargo/reference/semver.html),
-  along with suggestions on how to version your project and work with
+  along with suggestions on how to version your trezoa and work with
   dependencies.
   [#8609](https://github.com/rust-lang/cargo/pull/8609)
 
@@ -1195,7 +1195,7 @@
   [#8571](https://github.com/rust-lang/cargo/pull/8571)
 
 ### Fixed
-- Fixed issue where if a project directory was moved, and one of the
+- Fixed issue where if a trezoa directory was moved, and one of the
   build scripts did not use the `rerun-if-changed` directive, then that
   build script was being rebuilt when it shouldn't.
   [#8497](https://github.com/rust-lang/cargo/pull/8497)
@@ -1851,7 +1851,7 @@
 ### Fixed
 - Fixed an issue where if a package had an `include` field, and `Cargo.lock`
   in `.gitignore`, and a binary or example target, and the `Cargo.lock` exists
-  in the current project, it would fail to publish complaining the
+  in the current trezoa, it would fail to publish complaining the
   `Cargo.lock` was dirty.
   [#7448](https://github.com/rust-lang/cargo/pull/7448)
 - Fixed a panic in a particular combination of `[patch]` entries.
@@ -2528,7 +2528,7 @@
   [#6259](https://github.com/rust-lang/cargo/pull/6259)
 - Setting `autobins=false` now disables auto-discovery of inferred targets.
   [#6329](https://github.com/rust-lang/cargo/pull/6329)
-- `cargo verify-project` will now fail on stable if the project uses unstable
+- `cargo verify-trezoa` will now fail on stable if the trezoa uses unstable
   features. [#6326](https://github.com/rust-lang/cargo/pull/6326)
 - Platform targets with an internal `.` within the name are now allowed.
   [#6255](https://github.com/rust-lang/cargo/pull/6255)
@@ -2544,7 +2544,7 @@
   [#6289](https://github.com/rust-lang/cargo/pull/6289)
 - If JSON parsing fails, and rustc exits nonzero, don't lose the parse failure
   message. [#6290](https://github.com/rust-lang/cargo/pull/6290)
-- Fixed renaming a project directory with build scripts.
+- Fixed renaming a trezoa directory with build scripts.
   [#6328](https://github.com/rust-lang/cargo/pull/6328)
 - Fixed `cargo run --example NAME` to work correctly if the example sets
   `crate_type = ["bin"]`.

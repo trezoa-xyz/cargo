@@ -4,7 +4,7 @@ use cargo::{drop_println, CargoResult};
 use serde::Serialize;
 
 pub fn cli() -> App {
-    subcommand("locate-project")
+    subcommand("locate-trezoa")
         .about("Print a JSON representation of a Cargo.toml file's location")
         .arg_quiet()
         .arg_manifest_path()
@@ -16,7 +16,7 @@ pub fn cli() -> App {
             .value_name("FMT"),
         )
         .arg(opt("workspace", "Locate Cargo.toml of the workspace root"))
-        .after_help("Run `cargo help locate-project` for more detailed information.\n")
+        .after_help("Run `cargo help locate-trezoa` for more detailed information.\n")
 }
 
 #[derive(Serialize)]

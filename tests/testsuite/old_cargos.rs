@@ -13,7 +13,7 @@
 use cargo::CargoResult;
 use cargo_test_support::paths::CargoPathExt;
 use cargo_test_support::registry::{self, Dependency, Package};
-use cargo_test_support::{cargo_exe, execs, paths, process, project, rustc_host};
+use cargo_test_support::{cargo_exe, execs, paths, process, trezoa, rustc_host};
 use cargo_util::{ProcessBuilder, ProcessError};
 use semver::Version;
 use std::fs;
@@ -136,7 +136,7 @@ fn new_features() {
         .add_dep(Dependency::new("baz", "1.0").enable_features(&["new-feat"]))
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -551,7 +551,7 @@ fn index_cache_rebuild() {
         .feature("baz", &["dep:baz"])
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -626,7 +626,7 @@ fn avoids_split_debuginfo_collision() {
     }
     // Checks for a bug where .o files were being incorrectly shared between
     // different toolchains using incremental and split-debuginfo on macOS.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

@@ -4,7 +4,7 @@ use cargo_test_support::compare::assert_match_exact;
 use cargo_test_support::paths::CargoPathExt;
 use cargo_test_support::registry::Package;
 use cargo_test_support::tools;
-use cargo_test_support::{basic_manifest, cross_compile, is_coarse_mtime, project, project_in};
+use cargo_test_support::{basic_manifest, cross_compile, is_coarse_mtime, trezoa, trezoa_in};
 use cargo_test_support::{rustc_host, sleep_ms, slow_cpu_multiplier, symlink_supported};
 use cargo_util::paths::remove_dir_all;
 use std::env;
@@ -14,11 +14,11 @@ use std::thread;
 
 #[cargo_test]
 fn custom_build_script_failed() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -46,11 +46,11 @@ Caused by:
 
 #[cargo_test]
 fn custom_build_env_vars() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -67,7 +67,7 @@ fn custom_build_env_vars() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "bar"
                 version = "0.5.0"
@@ -141,7 +141,7 @@ fn custom_build_env_vars() {
 fn custom_build_env_var_rustflags() {
     let rustflags = "--cfg=special";
     let rustflags_alt = "--cfg=notspecial";
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -186,7 +186,7 @@ fn custom_build_env_var_encoded_rustflags() {
     // NOTE: We use "-Clink-arg=-B nope" here rather than, say, "-A missing_docs", since for the
     // latter it won't matter if the whitespace accidentally gets split, as rustc will do the right
     // thing either way.
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -213,7 +213,7 @@ fn custom_build_env_var_encoded_rustflags() {
 #[cargo_test]
 fn custom_build_env_var_rustc_wrapper() {
     let wrapper = tools::echo_wrapper();
-    let p = project()
+    let p = trezoa()
         .file(
             "build.rs",
             r#"
@@ -241,7 +241,7 @@ fn custom_build_env_var_rustc_workspace_wrapper() {
     let wrapper = tools::echo_wrapper();
 
     // Workspace wrapper should be set for any crate we're operating directly on.
-    let p = project()
+    let p = trezoa()
         .file(
             "build.rs",
             r#"
@@ -286,7 +286,7 @@ fn custom_build_env_var_rustc_workspace_wrapper() {
         )
         .file("src/lib.rs", "")
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -312,7 +312,7 @@ fn custom_build_env_var_rustc_linker() {
         return;
     }
     let target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -344,7 +344,7 @@ fn custom_build_env_var_rustc_linker() {
 #[cargo_test]
 fn custom_build_env_var_rustc_linker_bad_host_target() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -375,7 +375,7 @@ fn custom_build_env_var_rustc_linker_bad_host_target() {
 #[cargo_test]
 fn custom_build_env_var_rustc_linker_host_target() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -411,7 +411,7 @@ fn custom_build_env_var_rustc_linker_host_target() {
 #[cargo_test]
 fn custom_build_env_var_rustc_linker_host_target_env() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -447,7 +447,7 @@ fn custom_build_env_var_rustc_linker_host_target_env() {
 #[cargo_test]
 fn custom_build_invalid_host_config_feature_flag() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -478,7 +478,7 @@ error: the -Zhost-config flag requires the -Ztarget-applies-to-host flag to be s
 #[cargo_test]
 fn custom_build_linker_host_target_with_bad_host_config() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -513,7 +513,7 @@ fn custom_build_linker_host_target_with_bad_host_config() {
 #[cargo_test]
 fn custom_build_linker_bad_host() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -548,7 +548,7 @@ fn custom_build_linker_bad_host() {
 #[cargo_test]
 fn custom_build_linker_bad_host_with_arch() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -586,7 +586,7 @@ fn custom_build_linker_bad_host_with_arch() {
 fn custom_build_env_var_rustc_linker_cross_arch_host() {
     let target = rustc_host();
     let cross_target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -624,7 +624,7 @@ fn custom_build_env_var_rustc_linker_cross_arch_host() {
 fn custom_build_linker_bad_cross_arch_host() {
     let target = rustc_host();
     let cross_target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -660,11 +660,11 @@ fn custom_build_linker_bad_cross_arch_host() {
 
 #[cargo_test]
 fn custom_build_script_wrong_rustc_flags() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -690,11 +690,11 @@ fn custom_build_script_wrong_rustc_flags() {
 
 #[cargo_test]
 fn custom_build_script_rustc_flags() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "bar"
                 version = "0.5.0"
@@ -708,7 +708,7 @@ fn custom_build_script_rustc_flags() {
         .file(
             "foo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -749,11 +749,11 @@ fn custom_build_script_rustc_flags() {
 
 #[cargo_test]
 fn custom_build_script_rustc_flags_no_space() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "bar"
                 version = "0.5.0"
@@ -767,7 +767,7 @@ fn custom_build_script_rustc_flags_no_space() {
         .file(
             "foo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -808,11 +808,11 @@ fn custom_build_script_rustc_flags_no_space() {
 
 #[cargo_test]
 fn links_no_build_cmd() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -839,11 +839,11 @@ not have a custom build script
 #[cargo_test]
 fn links_duplicates() {
     // this tests that the links_duplicates are caught at resolver time
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -859,7 +859,7 @@ fn links_duplicates() {
         .file(
             "a-sys/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a-sys"
                 version = "0.5.0"
                 authors = []
@@ -902,7 +902,7 @@ fn links_duplicates_old_registry() {
         .file("src/lib.rs", "")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -943,11 +943,11 @@ also links to native library `a`
 #[cargo_test]
 fn links_duplicates_deep_dependency() {
     // this tests that the links_duplicates are caught at resolver time
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -963,7 +963,7 @@ fn links_duplicates_deep_dependency() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -978,7 +978,7 @@ fn links_duplicates_deep_dependency() {
         .file(
             "a/a-sys/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a-sys"
                 version = "0.5.0"
                 authors = []
@@ -1009,11 +1009,11 @@ failed to select a version for `a-sys` which could resolve this conflict
 fn overrides_and_links() {
     let target = rustc_host();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1051,7 +1051,7 @@ fn overrides_and_links() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -1082,11 +1082,11 @@ fn overrides_and_links() {
 fn unused_overrides() {
     let target = rustc_host();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1114,11 +1114,11 @@ fn unused_overrides() {
 
 #[cargo_test]
 fn links_passes_env_vars() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1142,7 +1142,7 @@ fn links_passes_env_vars() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -1171,11 +1171,11 @@ fn links_passes_env_vars() {
 
 #[cargo_test]
 fn only_rerun_build_script() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1206,12 +1206,12 @@ fn only_rerun_build_script() {
 
 #[cargo_test]
 fn rebuild_continues_to_pass_env_vars() {
-    let a = project()
+    let a = trezoa()
         .at("a")
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -1234,12 +1234,12 @@ fn rebuild_continues_to_pass_env_vars() {
         .build();
     a.root().move_into_the_past();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -1275,11 +1275,11 @@ fn rebuild_continues_to_pass_env_vars() {
 
 #[cargo_test]
 fn testing_and_such() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1340,11 +1340,11 @@ fn testing_and_such() {
 #[cargo_test]
 fn propagation_of_l_flags() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1356,7 +1356,7 @@ fn propagation_of_l_flags() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -1375,7 +1375,7 @@ fn propagation_of_l_flags() {
         .file(
             "b/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.5.0"
                 authors = []
@@ -1411,11 +1411,11 @@ fn propagation_of_l_flags() {
 #[cargo_test]
 fn propagation_of_l_flags_new() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1427,7 +1427,7 @@ fn propagation_of_l_flags_new() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -1450,7 +1450,7 @@ fn propagation_of_l_flags_new() {
         .file(
             "b/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.5.0"
                 authors = []
@@ -1485,11 +1485,11 @@ fn propagation_of_l_flags_new() {
 
 #[cargo_test]
 fn build_deps_simple() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1529,11 +1529,11 @@ fn build_deps_simple() {
 #[cargo_test]
 fn build_deps_not_for_normal() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1575,11 +1575,11 @@ Caused by:
 
 #[cargo_test]
 fn build_cmd_with_a_build_cmd() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1601,7 +1601,7 @@ fn build_cmd_with_a_build_cmd() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -1653,11 +1653,11 @@ fn build_cmd_with_a_build_cmd() {
 
 #[cargo_test]
 fn out_dir_is_preserved() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1733,11 +1733,11 @@ fn out_dir_is_preserved() {
 
 #[cargo_test]
 fn output_separate_lines() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1771,11 +1771,11 @@ fn output_separate_lines() {
 
 #[cargo_test]
 fn output_separate_lines_new() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1813,11 +1813,11 @@ fn output_separate_lines_new() {
 #[cfg(not(windows))] // FIXME(#867)
 #[cargo_test]
 fn code_generation() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1870,11 +1870,11 @@ fn code_generation() {
 
 #[cargo_test]
 fn release_with_build_script() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1895,11 +1895,11 @@ fn release_with_build_script() {
 
 #[cargo_test]
 fn build_script_only() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                  [project]
+                  [trezoa]
                   name = "foo"
                   version = "0.0.0"
                   authors = []
@@ -1923,11 +1923,11 @@ Caused by:
 
 #[cargo_test]
 fn shared_dep_with_a_build_script() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1973,11 +1973,11 @@ fn shared_dep_with_a_build_script() {
 
 #[cargo_test]
 fn transitive_dep_host() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2025,11 +2025,11 @@ fn transitive_dep_host() {
 
 #[cargo_test]
 fn test_a_lib_with_a_build_command() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2068,11 +2068,11 @@ fn test_a_lib_with_a_build_command() {
 
 #[cargo_test]
 fn test_dev_dep_build_script() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2085,7 +2085,7 @@ fn test_dev_dep_build_script() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -2101,7 +2101,7 @@ fn test_dev_dep_build_script() {
 
 #[cargo_test]
 fn build_script_with_dynamic_native_dependency() {
-    let build = project()
+    let build = trezoa()
         .at("builder")
         .file(
             "Cargo.toml",
@@ -2119,7 +2119,7 @@ fn build_script_with_dynamic_native_dependency() {
         .file("src/lib.rs", "#[no_mangle] pub extern fn foo() {}")
         .build();
 
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2196,7 +2196,7 @@ fn build_script_with_dynamic_native_dependency() {
 
 #[cargo_test]
 fn profile_and_opt_level_set_correctly() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2226,7 +2226,7 @@ fn profile_and_opt_level_set_correctly() {
 
 #[cargo_test]
 fn profile_debug_0() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2257,7 +2257,7 @@ fn profile_debug_0() {
 
 #[cargo_test]
 fn build_script_with_lto() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2279,11 +2279,11 @@ fn build_script_with_lto() {
 
 #[cargo_test]
 fn test_duplicate_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -2319,7 +2319,7 @@ fn test_duplicate_deps() {
 
 #[cargo_test]
 fn cfg_feedback() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2343,11 +2343,11 @@ fn cfg_feedback() {
 fn cfg_override() {
     let target = rustc_host();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2374,7 +2374,7 @@ fn cfg_override() {
 
 #[cargo_test]
 fn cfg_test() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2436,7 +2436,7 @@ fn cfg_test() {
 
 #[cargo_test]
 fn cfg_doc() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2479,7 +2479,7 @@ fn cfg_doc() {
 
 #[cargo_test]
 fn cfg_override_test() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2547,7 +2547,7 @@ fn cfg_override_test() {
 
 #[cargo_test]
 fn cfg_override_doc() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2598,7 +2598,7 @@ fn cfg_override_doc() {
 
 #[cargo_test]
 fn env_build() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2629,7 +2629,7 @@ fn env_build() {
 
 #[cargo_test]
 fn env_test() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2682,7 +2682,7 @@ fn env_test() {
 
 #[cargo_test]
 fn env_doc() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2710,11 +2710,11 @@ fn env_doc() {
 
 #[cargo_test]
 fn flags_go_into_tests() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2728,7 +2728,7 @@ fn flags_go_into_tests() {
         .file(
             "b/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.5.0"
                 authors = []
@@ -2740,7 +2740,7 @@ fn flags_go_into_tests() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -2791,11 +2791,11 @@ fn flags_go_into_tests() {
 
 #[cargo_test]
 fn diamond_passes_args_only_once() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2810,7 +2810,7 @@ fn diamond_passes_args_only_once() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -2823,7 +2823,7 @@ fn diamond_passes_args_only_once() {
         .file(
             "b/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.5.0"
                 authors = []
@@ -2835,7 +2835,7 @@ fn diamond_passes_args_only_once() {
         .file(
             "c/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "c"
                 version = "0.5.0"
                 authors = []
@@ -2875,11 +2875,11 @@ fn diamond_passes_args_only_once() {
 #[cargo_test]
 fn adding_an_override_invalidates() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2936,11 +2936,11 @@ fn adding_an_override_invalidates() {
 #[cargo_test]
 fn changing_an_override_invalidates() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -2998,11 +2998,11 @@ fn changing_an_override_invalidates() {
 fn fresh_builds_possible_with_link_libs() {
     // The bug is non-deterministic. Sometimes you can get a fresh build
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3050,11 +3050,11 @@ fn fresh_builds_possible_with_link_libs() {
 fn fresh_builds_possible_with_multiple_metadata_overrides() {
     // The bug is non-deterministic. Sometimes you can get a fresh build
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3106,11 +3106,11 @@ fn generate_good_d_files() {
     // this is here to stop regression on an issue where build.rs rerun-if-changed paths aren't
     // made absolute properly, which in turn interacts poorly with the dep-info-basedir setting,
     // and the dep-info files have other-crate-relative paths spat out in them
-    let p = project()
+    let p = trezoa()
         .file(
             "awoo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "awoo"
                 version = "0.5.0"
                 build = "build.rs"
@@ -3129,7 +3129,7 @@ fn generate_good_d_files() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "meow"
                 version = "0.5.0"
                 [dependencies]
@@ -3184,12 +3184,12 @@ fn generate_good_d_files() {
 #[cargo_test]
 fn generate_good_d_files_for_external_tools() {
     // This tests having a relative paths going out of the
-    // project root in config's dep-info-basedir
-    let p = project_in("rust_things")
+    // trezoa root in config's dep-info-basedir
+    let p = trezoa_in("rust_things")
         .file(
             "awoo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "awoo"
                 version = "0.5.0"
                 build = "build.rs"
@@ -3208,7 +3208,7 @@ fn generate_good_d_files_for_external_tools() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "meow"
                 version = "0.5.0"
                 [dependencies]
@@ -3246,11 +3246,11 @@ fn generate_good_d_files_for_external_tools() {
 
 #[cargo_test]
 fn rebuild_only_on_explicit_paths() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3357,11 +3357,11 @@ fn rebuild_only_on_explicit_paths() {
 
 #[cargo_test]
 fn doctest_receives_build_link_args() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3373,7 +3373,7 @@ fn doctest_receives_build_link_args() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -3401,11 +3401,11 @@ fn doctest_receives_build_link_args() {
 
 #[cargo_test]
 fn please_respect_the_dag() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3427,7 +3427,7 @@ fn please_respect_the_dag() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -3453,11 +3453,11 @@ fn please_respect_the_dag() {
 
 #[cargo_test]
 fn non_utf8_output() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3490,11 +3490,11 @@ fn non_utf8_output() {
 
 #[cargo_test]
 fn custom_target_dir() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3514,7 +3514,7 @@ fn custom_target_dir() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -3530,11 +3530,11 @@ fn custom_target_dir() {
 
 #[cargo_test]
 fn panic_abort_with_build_scripts() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3554,7 +3554,7 @@ fn panic_abort_with_build_scripts() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -3572,7 +3572,7 @@ fn panic_abort_with_build_scripts() {
         .file(
             "b/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.5.0"
                 authors = []
@@ -3592,11 +3592,11 @@ fn panic_abort_with_build_scripts() {
 
 #[cargo_test]
 fn warnings_emitted() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3632,11 +3632,11 @@ warning: bar
 
 #[cargo_test]
 fn warnings_emitted_when_build_script_panics() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3678,7 +3678,7 @@ fn warnings_hidden_for_upstream() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -3688,11 +3688,11 @@ fn warnings_hidden_for_upstream() {
         .file("src/lib.rs", "")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3737,7 +3737,7 @@ fn warnings_printed_on_vv() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -3747,11 +3747,11 @@ fn warnings_printed_on_vv() {
         .file("src/lib.rs", "")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3785,11 +3785,11 @@ warning: bar
 
 #[cargo_test]
 fn output_shows_on_vv() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3829,11 +3829,11 @@ fn output_shows_on_vv() {
 fn links_with_dots() {
     let target = rustc_host();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -3869,7 +3869,7 @@ fn links_with_dots() {
 
 #[cargo_test]
 fn rustc_and_rustdoc_set_correctly() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -3898,7 +3898,7 @@ fn rustc_and_rustdoc_set_correctly() {
 
 #[cargo_test]
 fn cfg_env_vars_available() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -3931,7 +3931,7 @@ fn cfg_env_vars_available() {
 
 #[cargo_test]
 fn switch_features_rerun() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -3986,7 +3986,7 @@ fn switch_features_rerun() {
 
 #[cargo_test]
 fn assume_build_script_when_build_rs_present() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -4012,7 +4012,7 @@ fn assume_build_script_when_build_rs_present() {
 
 #[cargo_test]
 fn if_build_set_to_false_dont_treat_build_rs_as_build_script() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -4055,7 +4055,7 @@ fn deterministic_rustc_dependency_flags() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "dep1"
                 version = "0.1.0"
                 authors = []
@@ -4076,7 +4076,7 @@ fn deterministic_rustc_dependency_flags() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "dep2"
                 version = "0.1.0"
                 authors = []
@@ -4097,7 +4097,7 @@ fn deterministic_rustc_dependency_flags() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "dep3"
                 version = "0.1.0"
                 authors = []
@@ -4118,7 +4118,7 @@ fn deterministic_rustc_dependency_flags() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "dep4"
                 version = "0.1.0"
                 authors = []
@@ -4136,11 +4136,11 @@ fn deterministic_rustc_dependency_flags() {
         .file("src/lib.rs", "")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -4168,11 +4168,11 @@ fn deterministic_rustc_dependency_flags() {
 #[cargo_test]
 fn links_duplicates_with_cycle() {
     // this tests that the links_duplicates are caught at resolver time
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -4191,7 +4191,7 @@ fn links_duplicates_with_cycle() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -4204,7 +4204,7 @@ fn links_duplicates_with_cycle() {
         .file(
             "b/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.5.0"
                 authors = []
@@ -4252,11 +4252,11 @@ fn _rename_with_link_search_path(cross: bool) {
     } else {
         "".to_string()
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -4273,7 +4273,7 @@ fn _rename_with_link_search_path(cross: bool) {
 
     p.cargo(&format!("build{}", target_arg)).run();
 
-    let p2 = project()
+    let p2 = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
         .file(
@@ -4284,7 +4284,7 @@ fn _rename_with_link_search_path(cross: bool) {
                 use std::path::PathBuf;
 
                 fn main() {
-                    // Move the `libfoo.so` from the root of our project into the
+                    // Move the `libfoo.so` from the root of our trezoa into the
                     // build directory. This way Cargo should automatically manage
                     // `LD_LIBRARY_PATH` and such.
                     let root = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap());
@@ -4325,7 +4325,7 @@ fn _rename_with_link_search_path(cross: bool) {
     let p2 = p2.build();
 
     // Move the output `libfoo.so` into the directory of `p2`, and then delete
-    // the `p` project. On macOS, the `libfoo.dylib` artifact references the
+    // the `p` trezoa. On macOS, the `libfoo.dylib` artifact references the
     // original path in `p` so we want to make sure that it can't find it (hence
     // the deletion).
     let root = if cross {
@@ -4393,11 +4393,11 @@ fn _rename_with_link_search_path(cross: bool) {
 
 #[cargo_test]
 fn optional_build_script_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -4445,7 +4445,7 @@ fn optional_build_script_dep() {
 
 #[cargo_test]
 fn optional_build_dep_and_required_normal_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -4506,7 +4506,7 @@ fn optional_build_dep_and_required_normal_dep() {
 
 #[cargo_test]
 fn using_rerun_if_changed_does_not_rebuild() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -4540,7 +4540,7 @@ fn links_interrupted_can_restart() {
     //    dependent build script to run again. Kill the top-level build script
     //    while it is running (such as hitting Ctrl-C).
     // 3. Run the build again, it should re-run the build script.
-    let bar = project()
+    let bar = trezoa()
         .at("bar")
         .file(
             "Cargo.toml",
@@ -4564,7 +4564,7 @@ fn links_interrupted_can_restart() {
         )
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -4616,7 +4616,7 @@ fn links_interrupted_can_restart() {
 
 #[cargo_test]
 fn dev_dep_with_links() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -4658,7 +4658,7 @@ fn rerun_if_directory() {
     }
 
     // rerun-if-changed of a directory should rerun if any file in the directory changes.
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/lib.rs", "")
         .file(
@@ -4740,7 +4740,7 @@ fn rerun_if_directory() {
 
 #[cargo_test]
 fn test_with_dep_metadata() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -4793,7 +4793,7 @@ fn duplicate_script_with_extra_env() {
     }
 
     let target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -4878,7 +4878,7 @@ fn duplicate_script_with_extra_env() {
 
 #[cargo_test]
 fn wrong_output() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "build.rs",

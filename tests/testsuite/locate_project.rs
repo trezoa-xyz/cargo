@@ -1,29 +1,29 @@
-//! Tests for the `cargo locate-project` command.
+//! Tests for the `cargo locate-trezoa` command.
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 
 #[cargo_test]
 fn simple() {
-    let p = project().build();
+    let p = trezoa().build();
 
-    p.cargo("locate-project")
+    p.cargo("locate-trezoa")
         .with_json(r#"{"root": "[ROOT]/foo/Cargo.toml"}"#)
         .run();
 }
 
 #[cargo_test]
 fn message_format() {
-    let p = project().build();
+    let p = trezoa().build();
 
-    p.cargo("locate-project --message-format plain")
+    p.cargo("locate-trezoa --message-format plain")
         .with_stdout("[ROOT]/foo/Cargo.toml")
         .run();
 
-    p.cargo("locate-project --message-format json")
+    p.cargo("locate-trezoa --message-format json")
         .with_json(r#"{"root": "[ROOT]/foo/Cargo.toml"}"#)
         .run();
 
-    p.cargo("locate-project --message-format cryptic")
+    p.cargo("locate-trezoa --message-format cryptic")
         .with_stderr("error: invalid message format specifier: `cryptic`")
         .with_status(101)
         .run();
@@ -31,7 +31,7 @@ fn message_format() {
 
 #[cargo_test]
 fn workspace() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -58,18 +58,18 @@ fn workspace() {
     let outer_manifest = r#"{"root": "[ROOT]/foo/Cargo.toml"}"#;
     let inner_manifest = r#"{"root": "[ROOT]/foo/inner/Cargo.toml"}"#;
 
-    p.cargo("locate-project").with_json(outer_manifest).run();
+    p.cargo("locate-trezoa").with_json(outer_manifest).run();
 
-    p.cargo("locate-project")
+    p.cargo("locate-trezoa")
         .cwd("inner")
         .with_json(inner_manifest)
         .run();
 
-    p.cargo("locate-project --workspace")
+    p.cargo("locate-trezoa --workspace")
         .with_json(outer_manifest)
         .run();
 
-    p.cargo("locate-project --workspace")
+    p.cargo("locate-trezoa --workspace")
         .cwd("inner")
         .with_json(outer_manifest)
         .run();

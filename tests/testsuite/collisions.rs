@@ -4,13 +4,13 @@
 //! prevent all collisions.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_manifest, cross_compile, project};
+use cargo_test_support::{basic_manifest, cross_compile, trezoa};
 use std::env;
 
 #[cargo_test]
 fn collision_dylib() {
     // Path dependencies don't include metadata hash in filename for dylibs.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -62,7 +62,7 @@ This may become a hard error in the future; see <https://github.com/rust-lang/ca
 #[cargo_test]
 fn collision_example() {
     // Examples in a workspace can easily collide.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -96,7 +96,7 @@ This may become a hard error in the future; see <https://github.com/rust-lang/ca
 #[cfg_attr(any(target_env = "msvc", target_vendor = "apple"), ignore)]
 fn collision_export() {
     // `--out-dir` combines some things which can cause conflicts.
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("examples/foo.rs", "fn main() {}")
         .file("src/main.rs", "fn main() {}")
@@ -119,7 +119,7 @@ This may become a hard error in the future; see <https://github.com/rust-lang/ca
 
 #[cargo_test]
 fn collision_doc() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -169,7 +169,7 @@ fn collision_doc_multiple_versions() {
     // Note that this removes "old-dep". Just checking what happens when there
     // are orphans.
     Package::new("bar", "2.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -244,7 +244,7 @@ fn collision_doc_host_target_feature_split() {
             "#,
         )
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -318,7 +318,7 @@ fn collision_doc_host_target_feature_split() {
 fn collision_doc_profile_split() {
     // Same dependency built twice due to different profile settings.
     Package::new("common", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -389,7 +389,7 @@ fn collision_doc_profile_split() {
 fn collision_doc_sources() {
     // Different sources with the same package.
     Package::new("bar", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -443,7 +443,7 @@ fn collision_doc_target() {
         .dep("orphaned", "1.0")
         .publish();
     Package::new("bar", "2.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -487,7 +487,7 @@ fn collision_with_root() {
     // by removing the root unit.
     Package::new("foo-macro", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

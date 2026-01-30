@@ -417,7 +417,7 @@ version = "0.0.1"
 
 [dependencies]
 foo = "0.1"
-bar = { git = "https://github.com/example/project", package = "foo" }
+bar = { git = "https://github.com/example/trezoa", package = "foo" }
 baz = { version = "0.1", registry = "custom", package = "foo" }
 ```
 

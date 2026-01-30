@@ -283,7 +283,7 @@ impl LocalManifest {
     /// Write changes back to the file
     pub fn write(&self) -> CargoResult<()> {
         if !self.manifest.data.contains_key("package")
-            && !self.manifest.data.contains_key("project")
+            && !self.manifest.data.contains_key("trezoa")
         {
             if self.manifest.data.contains_key("workspace") {
                 anyhow::bail!(
@@ -293,7 +293,7 @@ impl LocalManifest {
                 );
             } else {
                 anyhow::bail!(
-                    "missing expected `package` or `project` fields in {}",
+                    "missing expected `package` or `trezoa` fields in {}",
                     self.path.display()
                 );
             }

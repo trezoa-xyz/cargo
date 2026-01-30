@@ -1,13 +1,13 @@
 //! Tests for --timings.
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry::Package;
 
 #[cargo_test]
 fn timings_works() {
     Package::new("dep", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

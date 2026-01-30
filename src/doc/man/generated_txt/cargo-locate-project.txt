@@ -1,11 +1,11 @@
-CARGO-LOCATE-PROJECT(1)
+CARGO-LOCATE-TREZOA(1)
 
 NAME
-       cargo-locate-project - Print a JSON representation of a Cargo.toml
+       cargo-locate-trezoa - Print a JSON representation of a Cargo.toml
        file's location
 
 SYNOPSIS
-       cargo locate-project [options]
+       cargo locate-trezoa [options]
 
 DESCRIPTION
        This command will print a JSON object to stdout with the full path to
@@ -18,7 +18,7 @@ OPTIONS
 
    Display Options
        --message-format fmt
-           The representation in which to print the project location. Valid
+           The representation in which to print the trezoa location. Valid
            values:
 
            o  json (default): JSON object with the path under the key "root".
@@ -82,7 +82,7 @@ EXIT STATUS
 EXAMPLES
        1. Display the path to the manifest based on the current directory:
 
-              cargo locate-project
+              cargo locate-trezoa
 
 SEE ALSO
        cargo(1), cargo-metadata(1)

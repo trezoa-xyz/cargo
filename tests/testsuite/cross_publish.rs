@@ -2,14 +2,14 @@
 
 use std::fs::File;
 
-use cargo_test_support::{cross_compile, project, publish, registry};
+use cargo_test_support::{cross_compile, trezoa, publish, registry};
 
 #[cargo_test]
 fn simple_cross_package() {
     if cross_compile::disabled() {
         return;
     }
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -68,7 +68,7 @@ fn publish_with_target() {
 
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

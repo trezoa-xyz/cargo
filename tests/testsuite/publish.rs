@@ -3,7 +3,7 @@
 use cargo_test_support::git::{self, repo};
 use cargo_test_support::paths;
 use cargo_test_support::registry::{self, registry_url, Package};
-use cargo_test_support::{basic_manifest, no_such_file_err_msg, project, publish};
+use cargo_test_support::{basic_manifest, no_such_file_err_msg, trezoa, publish};
 use std::fs;
 
 const CLEAN_FOO_JSON: &str = r#"
@@ -102,11 +102,11 @@ fn validate_upload_foo_clean() {
 fn simple() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -138,11 +138,11 @@ fn old_token_location() {
     // `[registry]` table.
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -189,11 +189,11 @@ See [..]
 fn simple_with_index() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -215,11 +215,11 @@ fn simple_with_index() {
 fn git_deps() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -251,11 +251,11 @@ the `git` specification will be removed from the dependency declaration.
 fn path_dependency_no_version() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -289,11 +289,11 @@ the `path` specification will be removed from the dependency declaration.
 fn unpublishable_crate() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -320,13 +320,13 @@ The registry `crates-io` is not listed in the `publish` value in Cargo.toml.
 #[cargo_test]
 fn dont_publish_dirty() {
     registry::init();
-    let p = project().file("bar", "").build();
+    let p = trezoa().file("bar", "").build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -360,13 +360,13 @@ to proceed despite this and include the uncommitted changes, pass the `--allow-d
 fn publish_clean() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = repo(&paths::root().join("foo"))
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -389,13 +389,13 @@ fn publish_clean() {
 fn publish_in_sub_repo() {
     registry::init();
 
-    let p = project().no_manifest().file("baz", "").build();
+    let p = trezoa().no_manifest().file("baz", "").build();
 
     let _ = repo(&paths::root().join("foo"))
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -418,13 +418,13 @@ fn publish_in_sub_repo() {
 fn publish_when_ignored() {
     registry::init();
 
-    let p = project().file("baz", "").build();
+    let p = trezoa().file("baz", "").build();
 
     let _ = repo(&paths::root().join("foo"))
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -459,14 +459,14 @@ fn publish_when_ignored() {
 fn ignore_when_crate_ignored() {
     registry::init();
 
-    let p = project().no_manifest().file("bar/baz", "").build();
+    let p = trezoa().no_manifest().file("bar/baz", "").build();
 
     let _ = repo(&paths::root().join("foo"))
         .file(".gitignore", "bar")
         .nocommit_file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -497,13 +497,13 @@ fn ignore_when_crate_ignored() {
 fn new_crate_rejected() {
     registry::init();
 
-    let p = project().file("baz", "").build();
+    let p = trezoa().file("baz", "").build();
 
     let _ = repo(&paths::root().join("foo"))
         .nocommit_file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -528,11 +528,11 @@ fn new_crate_rejected() {
 fn dry_run() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -569,11 +569,11 @@ See [..]
 fn registry_not_in_publish_list() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -604,11 +604,11 @@ The registry `alternative` is not listed in the `publish` value in Cargo.toml.
 fn publish_empty_list() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -635,13 +635,13 @@ The registry `alternative` is not listed in the `publish` value in Cargo.toml.
 fn publish_allowed_registry() {
     registry::alt_init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = repo(&paths::root().join("foo"))
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -675,13 +675,13 @@ fn publish_allowed_registry() {
 fn publish_implicitly_to_only_allowed_registry() {
     registry::alt_init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = repo(&paths::root().join("foo"))
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -715,13 +715,13 @@ fn publish_implicitly_to_only_allowed_registry() {
 fn publish_fail_with_no_registry_specified() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = repo(&paths::root().join("foo"))
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -751,11 +751,11 @@ The registry `crates-io` is not listed in the `publish` value in Cargo.toml.
 fn block_publish_no_registry() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -783,11 +783,11 @@ fn publish_with_crates_io_explicit() {
     // Explicitly setting `crates-io` in the publish list.
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -816,11 +816,11 @@ The registry `alternative` is not listed in the `publish` value in Cargo.toml.
 fn publish_with_select_features() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -849,11 +849,11 @@ fn publish_with_select_features() {
 fn publish_with_all_features() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -882,11 +882,11 @@ fn publish_with_all_features() {
 fn publish_with_no_default_features() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -916,11 +916,11 @@ fn publish_with_no_default_features() {
 fn publish_with_patch() {
     Package::new("bar", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1002,11 +1002,11 @@ fn publish_with_patch() {
 fn publish_checks_for_token_before_verify() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1039,7 +1039,7 @@ fn publish_checks_for_token_before_verify() {
 
 #[cargo_test]
 fn publish_with_bad_source() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -1092,13 +1092,13 @@ fn publish_git_with_version() {
         .file("src/lib.rs", "pub fn f() -> i32 {1}")
         .publish();
 
-    let git_project = git::new("dep1", |project| {
-        project
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep1", "1.0.0"))
             .file("src/lib.rs", "pub fn f() -> i32 {2}")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1214,7 +1214,7 @@ fn publish_git_with_version() {
 fn publish_dev_dep_no_version() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1300,11 +1300,11 @@ fn credentials_ambiguous_filename() {
     let credentials_toml = paths::home().join(".cargo/credentials.toml");
     fs::write(credentials_toml, r#"token = "api-token""#).unwrap();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1334,7 +1334,7 @@ fn index_requires_token() {
     let credentials = paths::home().join(".cargo/credentials");
     fs::remove_file(&credentials).unwrap();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1366,11 +1366,11 @@ fn registry_token_with_source_replacement() {
     // publish with source replacement without --token
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1400,7 +1400,7 @@ See [..]
 #[cargo_test]
 fn publish_with_missing_readme() {
     registry::init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1444,11 +1444,11 @@ fn api_error_json() {
         (403, &r#"{"errors": [{"detail": "you must be logged in"}]}"#)
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1490,11 +1490,11 @@ fn api_error_200() {
         )
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1531,11 +1531,11 @@ fn api_error_code() {
     // Registry returns an error code without a JSON message.
     let t = registry::RegistryBuilder::new().build_api_server(&|_headers| (400, &"go away"));
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1578,11 +1578,11 @@ fn api_curl_error() {
     // Registry has a network error.
     let t = registry::RegistryBuilder::new().build_api_server(&|_headers| panic!("broke!"));
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1625,11 +1625,11 @@ fn api_other_error() {
     // Registry returns an invalid response.
     let t = registry::RegistryBuilder::new().build_api_server(&|_headers| (200, b"\xff"));
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1668,7 +1668,7 @@ Caused by:
 fn in_package_workspace() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1713,7 +1713,7 @@ See [..]
 fn with_duplicate_spec_in_members() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1763,7 +1763,7 @@ fn with_duplicate_spec_in_members() {
 fn in_package_workspace_with_members_with_features_old() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1807,7 +1807,7 @@ See [..]
 fn in_virtual_workspace() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1818,7 +1818,7 @@ fn in_virtual_workspace() {
         .file(
             "foo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1841,7 +1841,7 @@ fn in_virtual_workspace() {
 fn in_virtual_workspace_with_p() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1852,7 +1852,7 @@ fn in_virtual_workspace_with_p() {
         .file(
             "foo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1891,7 +1891,7 @@ See [..]
 fn in_package_workspace_not_found() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1934,7 +1934,7 @@ error: package ID specification `li` did not match any packages
 fn in_package_workspace_found_multiple() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1990,7 +1990,7 @@ error: the `-p` argument must be specified to select a single package to publish
 fn publish_path_dependency_without_workspace() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

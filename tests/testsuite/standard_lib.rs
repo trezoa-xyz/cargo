@@ -6,7 +6,7 @@
 
 use cargo_test_support::registry::{Dependency, Package};
 use cargo_test_support::ProjectBuilder;
-use cargo_test_support::{is_nightly, paths, project, rustc_host, Execs};
+use cargo_test_support::{is_nightly, paths, trezoa, rustc_host, Execs};
 use std::path::{Path, PathBuf};
 
 struct Setup {
@@ -191,7 +191,7 @@ fn basic() {
         None => return,
     };
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             "
@@ -254,7 +254,7 @@ fn simple_lib_std() {
         Some(s) => s,
         None => return,
     };
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("build -v")
         .build_std(&setup)
         .target_host()
@@ -275,7 +275,7 @@ fn simple_bin_std() {
         Some(s) => s,
         None => return,
     };
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("run -v").build_std(&setup).target_host().run();
 }
 
@@ -285,7 +285,7 @@ fn lib_nostd() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -309,7 +309,7 @@ fn check_core() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "#![no_std] fn unused_fn() {}")
         .build();
 
@@ -327,7 +327,7 @@ fn depend_same_as_std() {
         None => return,
     };
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -363,7 +363,7 @@ fn test() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -391,7 +391,7 @@ fn target_proc_macro() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -412,7 +412,7 @@ fn bench() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -436,7 +436,7 @@ fn doc() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -455,7 +455,7 @@ fn check_std() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "
@@ -493,7 +493,7 @@ fn doctest() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -520,7 +520,7 @@ fn no_implicit_alloc() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -550,7 +550,7 @@ fn macro_expanded_shadow() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -574,7 +574,7 @@ fn ignores_incremental() {
         Some(s) => s,
         None => return,
     };
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("build")
         .env("CARGO_INCREMENTAL", "1")
         .build_std(&setup)
@@ -599,7 +599,7 @@ fn cargo_config_injects_compiler_builtins() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -631,7 +631,7 @@ fn different_features() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "
@@ -655,7 +655,7 @@ fn no_roots() {
         Some(s) => s,
         None => return,
     };
-    let p = project().file("tests/t1.rs", "").build();
+    let p = trezoa().file("tests/t1.rs", "").build();
     p.cargo("build")
         .build_std(&setup)
         .target_host()
@@ -670,7 +670,7 @@ fn proc_macro_only() {
         Some(s) => s,
         None => return,
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -697,7 +697,7 @@ fn fetch() {
         Some(s) => s,
         None => return,
     };
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("fetch")
         .build_std(&setup)
         .target_host()

@@ -9,7 +9,7 @@ use std::sync::Arc;
 use std::thread::{self, JoinHandle};
 
 use cargo_test_support::paths;
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 
 fn setup_failed_auth_test() -> (SocketAddr, JoinHandle<()>, Arc<AtomicUsize>) {
     let server = TcpListener::bind("127.0.0.1:0").unwrap();
@@ -72,7 +72,7 @@ fn setup_failed_auth_test() -> (SocketAddr, JoinHandle<()>, Arc<AtomicUsize>) {
         );
     });
 
-    let script = project()
+    let script = trezoa()
         .at("script")
         .file("Cargo.toml", &basic_manifest("script", "0.1.0"))
         .file(
@@ -105,12 +105,12 @@ fn setup_failed_auth_test() -> (SocketAddr, JoinHandle<()>, Arc<AtomicUsize>) {
 #[cargo_test]
 fn http_auth_offered() {
     let (addr, t, connections) = setup_failed_auth_test();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.1"
                     authors = []
@@ -178,12 +178,12 @@ fn https_something_happens() {
         drop(conn.read(&mut [0; 16]));
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.1"
                     authors = []
@@ -239,12 +239,12 @@ fn ssh_something_happens() {
         drop(server.accept().unwrap());
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.1"
                     authors = []
@@ -276,7 +276,7 @@ Caused by:
 
 #[cargo_test]
 fn net_err_suggests_fetch_with_cli() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -347,11 +347,11 @@ fn instead_of_url_printed() {
             "https://foo.bar/",
         )
         .unwrap();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []

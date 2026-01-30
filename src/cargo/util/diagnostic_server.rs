@@ -206,7 +206,7 @@ process requires following these steps:
 4. Run `cargo build` or `cargo test` to verify the fixes worked
 
 More details may be found at
-https://doc.rust-lang.org/edition-guide/editions/transitioning-an-existing-project-to-a-new-edition.html
+https://doc.rust-lang.org/edition-guide/editions/transitioning-an-existing-trezoa-to-a-new-edition.html
 ",
                         message, this_edition=edition, prev_edition=edition.previous().unwrap()
                     ))

@@ -213,7 +213,7 @@ runner = "foo"  # Searches `PATH` for `foo`.
 
 [source.vendored-sources]
 # Directory is relative to the parent where `.cargo/config.toml` is located.
-# For example, `/my/project/.cargo/config.toml` would result in `/my/project/vendor`.
+# For example, `/my/trezoa/.cargo/config.toml` would result in `/my/trezoa/vendor`.
 directory = "vendor"
 ```
 

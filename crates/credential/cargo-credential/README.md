@@ -12,7 +12,7 @@ https://github.com/rust-lang/cargo/tree/master/crates/credential
 
 ## Usage
 
-Create a Cargo project with this as a dependency:
+Create a Cargo trezoa with this as a dependency:
 
 ```toml
 # Add this to your Cargo.toml:

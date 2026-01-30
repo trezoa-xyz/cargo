@@ -1,10 +1,10 @@
 //! Tests for invalid --manifest-path arguments.
 
-use cargo_test_support::{basic_bin_manifest, main_file, project};
+use cargo_test_support::{basic_bin_manifest, main_file, trezoa};
 
 #[track_caller]
 fn assert_not_a_cargo_toml(command: &str, manifest_path_argument: &str) {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -23,7 +23,7 @@ fn assert_not_a_cargo_toml(command: &str, manifest_path_argument: &str) {
 
 #[track_caller]
 fn assert_cargo_toml_doesnt_exist(command: &str, manifest_path_argument: &str) {
-    let p = project().build();
+    let p = trezoa().build();
     let expected_path = manifest_path_argument
         .split('/')
         .collect::<Vec<_>>()
@@ -323,12 +323,12 @@ fn update_dir_to_nonexistent_cargo_toml() {
 
 #[cargo_test]
 fn verify_project_dir_containing_cargo_toml() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
 
-    p.cargo("verify-project --manifest-path foo")
+    p.cargo("verify-trezoa --manifest-path foo")
         .cwd(p.root().parent().unwrap())
         .with_status(1)
         .with_stdout(
@@ -340,12 +340,12 @@ fn verify_project_dir_containing_cargo_toml() {
 
 #[cargo_test]
 fn verify_project_dir_plus_file() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
 
-    p.cargo("verify-project --manifest-path foo/bar")
+    p.cargo("verify-trezoa --manifest-path foo/bar")
         .cwd(p.root().parent().unwrap())
         .with_status(1)
         .with_stdout(
@@ -357,12 +357,12 @@ fn verify_project_dir_plus_file() {
 
 #[cargo_test]
 fn verify_project_dir_plus_path() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
 
-    p.cargo("verify-project --manifest-path foo/bar/baz")
+    p.cargo("verify-trezoa --manifest-path foo/bar/baz")
         .cwd(p.root().parent().unwrap())
         .with_status(1)
         .with_stdout(
@@ -374,8 +374,8 @@ fn verify_project_dir_plus_path() {
 
 #[cargo_test]
 fn verify_project_dir_to_nonexistent_cargo_toml() {
-    let p = project().build();
-    p.cargo("verify-project --manifest-path foo/bar/baz/Cargo.toml")
+    let p = trezoa().build();
+    p.cargo("verify-trezoa --manifest-path foo/bar/baz/Cargo.toml")
         .cwd(p.root().parent().unwrap())
         .with_status(1)
         .with_stdout(

@@ -6,18 +6,18 @@ use cargo::ops::{self, CompileOptions};
 use cargo::util::{config::Config, errors::ManifestError};
 
 use cargo_test_support::install::cargo_home;
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry;
 
 /// Tests inclusion of a `ManifestError` pointing to a member manifest
 /// when that manifest fails to deserialize.
 #[cargo_test]
 fn toml_deserialize_manifest_error() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -32,7 +32,7 @@ fn toml_deserialize_manifest_error() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -62,11 +62,11 @@ fn toml_deserialize_manifest_error() {
 /// when that manifest has an invalid dependency path.
 #[cargo_test]
 fn member_manifest_path_io_error() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -81,7 +81,7 @@ fn member_manifest_path_io_error() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -112,11 +112,11 @@ fn member_manifest_path_io_error() {
 /// Tests dependency version errors provide which package failed via a `ResolveError`.
 #[cargo_test]
 fn member_manifest_version_error() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -131,7 +131,7 @@ fn member_manifest_version_error() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []

@@ -2,13 +2,13 @@
 
 use cargo_test_support::registry::Package;
 use cargo_test_support::{
-    basic_lib_manifest, basic_manifest, paths, project, project_in_home, rustc_host,
+    basic_lib_manifest, basic_manifest, paths, trezoa, trezoa_in_home, rustc_host,
 };
 use std::fs;
 
 #[cargo_test]
 fn env_rustflags_normal_source() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/bin/a.rs", "fn main() {}")
         .file("examples/b.rs", "fn main() {}")
@@ -55,7 +55,7 @@ fn env_rustflags_normal_source() {
 fn env_rustflags_build_script() {
     // RUSTFLAGS should be passed to rustc for build scripts
     // when --target is not specified.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -82,7 +82,7 @@ fn env_rustflags_build_script_dep() {
     // RUSTFLAGS should be passed to rustc for build scripts
     // when --target is not specified.
     // In this test if --cfg foo is not passed the build will fail.
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -98,7 +98,7 @@ fn env_rustflags_build_script_dep() {
         .file("src/lib.rs", "")
         .file("build.rs", "fn main() {}")
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file(
@@ -119,7 +119,7 @@ fn env_rustflags_plugin() {
     // RUSTFLAGS should be passed to rustc for plugins
     // when --target is not specified.
     // In this test if --cfg foo is not passed the build will fail.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -150,7 +150,7 @@ fn env_rustflags_plugin_dep() {
     // RUSTFLAGS should be passed to rustc for plugins
     // when --target is not specified.
     // In this test if --cfg foo is not passed the build will fail.
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -168,7 +168,7 @@ fn env_rustflags_plugin_dep() {
         )
         .file("src/lib.rs", "fn foo() {}")
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_lib_manifest("bar"))
         .file(
@@ -186,7 +186,7 @@ fn env_rustflags_plugin_dep() {
 
 #[cargo_test]
 fn env_rustflags_normal_source_with_target() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/bin/a.rs", "fn main() {}")
         .file("examples/b.rs", "fn main() {}")
@@ -240,7 +240,7 @@ fn env_rustflags_normal_source_with_target() {
 fn env_rustflags_build_script_with_target() {
     // RUSTFLAGS should not be passed to rustc for build scripts
     // when --target is specified.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -270,7 +270,7 @@ fn env_rustflags_build_script_with_target() {
 fn env_rustflags_build_script_with_target_doesnt_apply_to_host_kind() {
     // RUSTFLAGS should *not* be passed to rustc for build scripts when --target is specified as the
     // host triple even if target-applies-to-host-kind is enabled, to match legacy Cargo behavior.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -309,7 +309,7 @@ fn env_rustflags_build_script_dep_with_target() {
     // RUSTFLAGS should not be passed to rustc for build scripts
     // when --target is specified.
     // In this test if --cfg foo is passed the build will fail.
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -325,7 +325,7 @@ fn env_rustflags_build_script_dep_with_target() {
         .file("src/lib.rs", "")
         .file("build.rs", "fn main() {}")
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file(
@@ -350,7 +350,7 @@ fn env_rustflags_plugin_with_target() {
     // RUSTFLAGS should not be passed to rustc for plugins
     // when --target is specified.
     // In this test if --cfg foo is passed the build will fail.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -385,7 +385,7 @@ fn env_rustflags_plugin_dep_with_target() {
     // RUSTFLAGS should not be passed to rustc for plugins
     // when --target is specified.
     // In this test if --cfg foo is passed the build will fail.
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -403,7 +403,7 @@ fn env_rustflags_plugin_dep_with_target() {
         )
         .file("src/lib.rs", "fn foo() {}")
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_lib_manifest("bar"))
         .file(
@@ -425,7 +425,7 @@ fn env_rustflags_plugin_dep_with_target() {
 
 #[cargo_test]
 fn env_rustflags_recompile() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("build").run();
     // Setting RUSTFLAGS forces a recompile
@@ -438,7 +438,7 @@ fn env_rustflags_recompile() {
 
 #[cargo_test]
 fn env_rustflags_recompile2() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("build").env("RUSTFLAGS", "--cfg foo").run();
     // Setting RUSTFLAGS forces a recompile
@@ -451,7 +451,7 @@ fn env_rustflags_recompile2() {
 
 #[cargo_test]
 fn env_rustflags_no_recompile() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("build").env("RUSTFLAGS", "--cfg foo").run();
     p.cargo("build")
@@ -462,7 +462,7 @@ fn env_rustflags_no_recompile() {
 
 #[cargo_test]
 fn build_rustflags_normal_source() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/bin/a.rs", "fn main() {}")
         .file("examples/b.rs", "fn main() {}")
@@ -510,7 +510,7 @@ fn build_rustflags_normal_source() {
 fn build_rustflags_build_script() {
     // RUSTFLAGS should be passed to rustc for build scripts
     // when --target is not specified.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -544,7 +544,7 @@ fn build_rustflags_build_script_dep() {
     // RUSTFLAGS should be passed to rustc for build scripts
     // when --target is not specified.
     // In this test if --cfg foo is not passed the build will fail.
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -567,7 +567,7 @@ fn build_rustflags_build_script_dep() {
             "#,
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file(
@@ -588,7 +588,7 @@ fn build_rustflags_plugin() {
     // RUSTFLAGS should be passed to rustc for plugins
     // when --target is not specified.
     // In this test if --cfg foo is not passed the build will fail.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -626,7 +626,7 @@ fn build_rustflags_plugin_dep() {
     // RUSTFLAGS should be passed to rustc for plugins
     // when --target is not specified.
     // In this test if --cfg foo is not passed the build will fail.
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -651,7 +651,7 @@ fn build_rustflags_plugin_dep() {
             "#,
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_lib_manifest("bar"))
         .file(
@@ -669,7 +669,7 @@ fn build_rustflags_plugin_dep() {
 
 #[cargo_test]
 fn build_rustflags_normal_source_with_target() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/bin/a.rs", "fn main() {}")
         .file("examples/b.rs", "fn main() {}")
@@ -725,7 +725,7 @@ fn build_rustflags_normal_source_with_target() {
 fn build_rustflags_build_script_with_target() {
     // RUSTFLAGS should not be passed to rustc for build scripts
     // when --target is specified.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -760,7 +760,7 @@ fn build_rustflags_build_script_dep_with_target() {
     // RUSTFLAGS should not be passed to rustc for build scripts
     // when --target is specified.
     // In this test if --cfg foo is passed the build will fail.
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -783,7 +783,7 @@ fn build_rustflags_build_script_dep_with_target() {
             "#,
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file(
@@ -805,7 +805,7 @@ fn build_rustflags_plugin_with_target() {
     // RUSTFLAGS should not be passed to rustc for plugins
     // when --target is specified.
     // In this test if --cfg foo is passed the build will fail.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -844,7 +844,7 @@ fn build_rustflags_plugin_dep_with_target() {
     // RUSTFLAGS should not be passed to rustc for plugins
     // when --target is specified.
     // In this test if --cfg foo is passed the build will fail.
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -869,7 +869,7 @@ fn build_rustflags_plugin_dep_with_target() {
             "#,
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_lib_manifest("bar"))
         .file(
@@ -888,7 +888,7 @@ fn build_rustflags_plugin_dep_with_target() {
 
 #[cargo_test]
 fn build_rustflags_recompile() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("build").run();
 
@@ -909,7 +909,7 @@ fn build_rustflags_recompile() {
 
 #[cargo_test]
 fn build_rustflags_recompile2() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("build").env("RUSTFLAGS", "--cfg foo").run();
 
@@ -930,7 +930,7 @@ fn build_rustflags_recompile2() {
 
 #[cargo_test]
 fn build_rustflags_no_recompile() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             ".cargo/config",
@@ -963,16 +963,16 @@ fn build_rustflags_with_home_config() {
     )
     .unwrap();
 
-    // And we need the project to be inside the home directory
-    // so the walking process finds the home project twice.
-    let p = project_in_home("foo").file("src/lib.rs", "").build();
+    // And we need the trezoa to be inside the home directory
+    // so the walking process finds the home trezoa twice.
+    let p = trezoa_in_home("foo").file("src/lib.rs", "").build();
 
     p.cargo("build -v").run();
 }
 
 #[cargo_test]
 fn target_rustflags_normal_source() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/bin/a.rs", "fn main() {}")
         .file("examples/b.rs", "fn main() {}")
@@ -1021,7 +1021,7 @@ fn target_rustflags_normal_source() {
 
 #[cargo_test]
 fn target_rustflags_also_for_build_scripts() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "build.rs",
@@ -1047,7 +1047,7 @@ fn target_rustflags_also_for_build_scripts() {
 #[cargo_test]
 fn target_rustflags_not_for_build_scripts_with_target() {
     let host = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "build.rs",
@@ -1100,7 +1100,7 @@ fn target_rustflags_not_for_build_scripts_with_target() {
 #[cargo_test]
 fn build_rustflags_for_build_scripts() {
     let host = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "build.rs",
@@ -1169,7 +1169,7 @@ fn build_rustflags_for_build_scripts() {
 #[cargo_test]
 fn host_rustflags_for_build_scripts() {
     let host = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "build.rs",
@@ -1203,7 +1203,7 @@ fn host_rustflags_for_build_scripts() {
 // target.{}.rustflags takes precedence over build.rustflags
 #[cargo_test]
 fn target_rustflags_precedence() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/bin/a.rs", "fn main() {}")
         .file("examples/b.rs", "fn main() {}")
@@ -1247,7 +1247,7 @@ fn target_rustflags_precedence() {
 
 #[cargo_test]
 fn cfg_rustflags_normal_source() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "pub fn t() {}")
         .file("src/bin/a.rs", "fn main() {}")
         .file("examples/b.rs", "fn main() {}")
@@ -1331,7 +1331,7 @@ fn cfg_rustflags_normal_source() {
 // target.'cfg(...)'.rustflags takes precedence over build.rustflags
 #[cargo_test]
 fn cfg_rustflags_precedence() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "pub fn t() {}")
         .file("src/bin/a.rs", "fn main() {}")
         .file("examples/b.rs", "fn main() {}")
@@ -1417,7 +1417,7 @@ fn cfg_rustflags_precedence() {
 
 #[cargo_test]
 fn target_rustflags_string_and_array_form1() {
-    let p1 = project()
+    let p1 = trezoa()
         .file("src/lib.rs", "")
         .file(
             ".cargo/config",
@@ -1438,7 +1438,7 @@ fn target_rustflags_string_and_array_form1() {
         )
         .run();
 
-    let p2 = project()
+    let p2 = trezoa()
         .file("src/lib.rs", "")
         .file(
             ".cargo/config",
@@ -1462,7 +1462,7 @@ fn target_rustflags_string_and_array_form1() {
 
 #[cargo_test]
 fn target_rustflags_string_and_array_form2() {
-    let p1 = project()
+    let p1 = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -1486,7 +1486,7 @@ fn target_rustflags_string_and_array_form2() {
         )
         .run();
 
-    let p2 = project()
+    let p2 = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -1513,7 +1513,7 @@ fn target_rustflags_string_and_array_form2() {
 
 #[cargo_test]
 fn two_matching_in_config() {
-    let p1 = project()
+    let p1 = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -1549,7 +1549,7 @@ fn two_matching_in_config() {
 
 #[cargo_test]
 fn env_rustflags_misspelled() {
-    let p = project().file("src/main.rs", "fn main() { }").build();
+    let p = trezoa().file("src/main.rs", "fn main() { }").build();
 
     for cmd in &["check", "build", "run", "test", "bench"] {
         p.cargo(cmd)
@@ -1561,7 +1561,7 @@ fn env_rustflags_misspelled() {
 
 #[cargo_test]
 fn env_rustflags_misspelled_build_script() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1584,7 +1584,7 @@ fn env_rustflags_misspelled_build_script() {
 #[cargo_test]
 fn remap_path_prefix_ignored() {
     // Ensure that --remap-path-prefix does not affect metadata hash.
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("build").run();
     let rlibs = p
         .glob("target/debug/deps/*.rlib")
@@ -1622,7 +1622,7 @@ fn remap_path_prefix_works() {
         .file("src/lib.rs", "pub fn f() -> &'static str { file!() }")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1656,7 +1656,7 @@ fn remap_path_prefix_works() {
 #[cargo_test]
 fn host_config_rustflags_with_target() {
     // regression test for https://github.com/rust-lang/cargo/issues/10206
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("build.rs.rs", "fn main() { assert!(cfg!(foo)); }")
         .file(".cargo/config.toml", "target-applies-to-host = false")

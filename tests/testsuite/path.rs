@@ -2,7 +2,7 @@
 
 use cargo_test_support::paths::{self, CargoPathExt};
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_lib_manifest, basic_manifest, main_file, project};
+use cargo_test_support::{basic_lib_manifest, basic_manifest, main_file, trezoa};
 use cargo_test_support::{sleep_ms, t};
 use std::fs;
 
@@ -11,11 +11,11 @@ use std::fs;
 // for more info, see #3466.
 #[cfg(not(windows))]
 fn cargo_compile_with_nested_deps_shorthand() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -31,7 +31,7 @@ fn cargo_compile_with_nested_deps_shorthand() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "bar"
                 version = "0.5.0"
@@ -105,11 +105,11 @@ fn cargo_compile_with_nested_deps_shorthand() {
 
 #[cargo_test]
 fn cargo_compile_with_root_dev_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -126,7 +126,7 @@ fn cargo_compile_with_root_dev_deps() {
         )
         .file("src/main.rs", &main_file(r#""{}", bar::gimme()"#, &["bar"]))
         .build();
-    let _p2 = project()
+    let _p2 = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
         .file(
@@ -147,11 +147,11 @@ fn cargo_compile_with_root_dev_deps() {
 
 #[cargo_test]
 fn cargo_compile_with_root_dev_deps_with_testing() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -168,7 +168,7 @@ fn cargo_compile_with_root_dev_deps_with_testing() {
         )
         .file("src/main.rs", &main_file(r#""{}", bar::gimme()"#, &["bar"]))
         .build();
-    let _p2 = project()
+    let _p2 = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
         .file(
@@ -195,11 +195,11 @@ fn cargo_compile_with_root_dev_deps_with_testing() {
 
 #[cargo_test]
 fn cargo_compile_with_transitive_dev_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -215,7 +215,7 @@ fn cargo_compile_with_transitive_dev_deps() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "bar"
                 version = "0.5.0"
@@ -256,11 +256,11 @@ fn cargo_compile_with_transitive_dev_deps() {
 
 #[cargo_test]
 fn no_rebuild_dependency() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -304,11 +304,11 @@ fn no_rebuild_dependency() {
 
 #[cargo_test]
 fn deep_dependencies_trigger_rebuild() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -322,7 +322,7 @@ fn deep_dependencies_trigger_rebuild() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "bar"
                 version = "0.5.0"
@@ -391,11 +391,11 @@ fn deep_dependencies_trigger_rebuild() {
 
 #[cargo_test]
 fn no_rebuild_two_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -411,7 +411,7 @@ fn no_rebuild_two_deps() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "bar"
                 version = "0.5.0"
@@ -443,11 +443,11 @@ fn no_rebuild_two_deps() {
 
 #[cargo_test]
 fn nested_deps_recompile() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -488,11 +488,11 @@ fn nested_deps_recompile() {
 
 #[cargo_test]
 fn error_message_for_missing_manifest() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -531,7 +531,7 @@ Caused by:
 
 #[cargo_test]
 fn override_relative() {
-    let bar = project()
+    let bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
         .file("src/lib.rs", "")
@@ -540,7 +540,7 @@ fn override_relative() {
     fs::create_dir(&paths::root().join(".cargo")).unwrap();
     fs::write(&paths::root().join(".cargo/config"), r#"paths = ["bar"]"#).unwrap();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -564,13 +564,13 @@ fn override_relative() {
 
 #[cargo_test]
 fn override_self() {
-    let bar = project()
+    let bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.5.0"))
         .file("src/lib.rs", "")
         .build();
 
-    let p = project();
+    let p = trezoa();
     let root = p.root();
     let p = p
         .file(".cargo/config", &format!("paths = ['{}']", root.display()))
@@ -600,7 +600,7 @@ fn override_self() {
 
 #[cargo_test]
 fn override_path_dep() {
-    let bar = project()
+    let bar = trezoa()
         .at("bar")
         .file(
             "p1/Cargo.toml",
@@ -619,7 +619,7 @@ fn override_path_dep() {
         .file("p2/src/lib.rs", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -653,11 +653,11 @@ fn override_path_dep() {
 
 #[cargo_test]
 fn path_dep_build_cmd() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -673,7 +673,7 @@ fn path_dep_build_cmd() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "bar"
                 version = "0.5.0"
@@ -728,11 +728,11 @@ fn path_dep_build_cmd() {
 
 #[cargo_test]
 fn dev_deps_no_rebuild_lib() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                     name = "foo"
                     version = "0.5.0"
                     authors = []
@@ -778,11 +778,11 @@ fn dev_deps_no_rebuild_lib() {
 
 #[cargo_test]
 fn custom_target_no_rebuild() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -798,7 +798,7 @@ fn custom_target_no_rebuild() {
         .file(
             "b/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.5.0"
                 authors = []
@@ -835,12 +835,12 @@ fn custom_target_no_rebuild() {
 
 #[cargo_test]
 fn override_and_depend() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "a/a1/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a1"
                 version = "0.5.0"
                 authors = []
@@ -854,7 +854,7 @@ fn override_and_depend() {
         .file(
             "b/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.5.0"
                 authors = []
@@ -882,7 +882,7 @@ fn override_and_depend() {
 
 #[cargo_test]
 fn missing_path_dependency() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("a", "0.5.0"))
         .file("src/lib.rs", "")
         .file(
@@ -911,11 +911,11 @@ Caused by:
 fn invalid_path_dep_in_workspace_with_lockfile() {
     Package::new("bar", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "top"
                 version = "0.5.0"
                 authors = []
@@ -930,7 +930,7 @@ fn invalid_path_dep_in_workspace_with_lockfile() {
         .file(
             "foo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -949,7 +949,7 @@ fn invalid_path_dep_in_workspace_with_lockfile() {
     p.change_file(
         "foo/Cargo.toml",
         r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.5.0"
             authors = []
@@ -977,11 +977,11 @@ required by package `foo v0.5.0 ([..])`
 
 #[cargo_test]
 fn workspace_produces_rlib() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "top"
                 version = "0.5.0"
                 authors = []
@@ -1006,7 +1006,7 @@ fn workspace_produces_rlib() {
 #[cargo_test]
 fn deep_path_error() {
     // Test for an error loading a path deep in the dependency graph.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1068,7 +1068,7 @@ Caused by:
 
 #[cargo_test]
 fn catch_tricky_cycle() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

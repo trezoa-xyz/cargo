@@ -34,11 +34,11 @@ pub fn vendor(ws: &Workspace<'_>, opts: &VendorOptions<'_>) -> CargoResult<()> {
 
     if config.shell().verbosity() != Verbosity::Quiet {
         if vendor_config.source.is_empty() {
-            crate::drop_eprintln!(config, "There is no dependency to vendor in this project.");
+            crate::drop_eprintln!(config, "There is no dependency to vendor in this trezoa.");
         } else {
             crate::drop_eprint!(
                 config,
-                "To use vendored sources, add this to your .cargo/config.toml for this project:\n\n"
+                "To use vendored sources, add this to your .cargo/config.toml for this trezoa:\n\n"
             );
             crate::drop_print!(
                 config,

@@ -1,11 +1,11 @@
 //! Tests for proc-macros.
 
 use cargo_test_support::is_nightly;
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 
 #[cargo_test]
 fn probe_cfg_before_crate_type_discovery() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -31,7 +31,7 @@ fn probe_cfg_before_crate_type_discovery() {
             "#,
         )
         .build();
-    let _noop = project()
+    let _noop = trezoa()
         .at("noop")
         .file(
             "Cargo.toml",
@@ -64,7 +64,7 @@ fn probe_cfg_before_crate_type_discovery() {
 
 #[cargo_test]
 fn noop() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -90,7 +90,7 @@ fn noop() {
             "#,
         )
         .build();
-    let _noop = project()
+    let _noop = trezoa()
         .at("noop")
         .file(
             "Cargo.toml",
@@ -124,7 +124,7 @@ fn noop() {
 
 #[cargo_test]
 fn impl_and_derive() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -158,7 +158,7 @@ fn impl_and_derive() {
             "#,
         )
         .build();
-    let _transmogrify = project()
+    let _transmogrify = trezoa()
         .at("transmogrify")
         .file(
             "Cargo.toml",
@@ -210,7 +210,7 @@ fn plugin_and_proc_macro() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -256,7 +256,7 @@ fn plugin_and_proc_macro() {
 
 #[cargo_test]
 fn proc_macro_doctest() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -303,7 +303,7 @@ fn proc_macro_doctest() {
 fn proc_macro_crate_type() {
     // Verify that `crate-type = ["proc-macro"]` is the same as `proc-macro = true`
     // and that everything, including rustdoc, works correctly.
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -367,7 +367,7 @@ fn proc_macro_crate_type() {
 
 #[cargo_test]
 fn proc_macro_crate_type_warning() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -389,7 +389,7 @@ fn proc_macro_crate_type_warning() {
 
 #[cargo_test]
 fn proc_macro_conflicting_warning() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -414,7 +414,7 @@ fn proc_macro_conflicting_warning() {
 
 #[cargo_test]
 fn proc_macro_crate_type_warning_plugin() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -439,7 +439,7 @@ fn proc_macro_crate_type_warning_plugin() {
 
 #[cargo_test]
 fn proc_macro_crate_type_multiple() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -469,7 +469,7 @@ Caused by:
 #[cargo_test]
 fn proc_macro_extern_prelude() {
     // Check that proc_macro is in the extern prelude.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -498,7 +498,7 @@ fn proc_macro_extern_prelude() {
 
 #[cargo_test]
 fn proc_macro_built_once() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

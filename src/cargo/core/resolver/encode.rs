@@ -12,7 +12,7 @@
 //!
 //! The main problem with changing the format of `Cargo.lock` is that it can
 //! cause quite a bad experience for end users who use different versions of
-//! Cargo. If every PR to a project oscillates between the stable channel's
+//! Cargo. If every PR to a trezoa oscillates between the stable channel's
 //! encoding of Cargo.lock and the nightly channel's encoding then that's a
 //! pretty bad experience.
 //!

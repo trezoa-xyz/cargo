@@ -290,8 +290,8 @@ impl RegistryBuilder {
 ///     "#)
 ///     .publish();
 ///
-/// // Create a project that uses package "a".
-/// let p = project()
+/// // Create a trezoa that uses package "a".
+/// let p = trezoa()
 ///     .file("Cargo.toml", r#"
 ///         [package]
 ///         name = "foo"

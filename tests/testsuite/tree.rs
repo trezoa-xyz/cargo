@@ -3,16 +3,16 @@
 use super::features2::switch_to_resolver_2;
 use cargo_test_support::cross_compile::{self, alternate};
 use cargo_test_support::registry::{Dependency, Package};
-use cargo_test_support::{basic_manifest, git, project, rustc_host, Project};
+use cargo_test_support::{basic_manifest, git, trezoa, rustc_host, Trezoa};
 
-fn make_simple_proj() -> Project {
+fn make_simple_proj() -> Trezoa {
     Package::new("c", "1.0.0").publish();
     Package::new("b", "1.0.0").dep("c", "1.0").publish();
     Package::new("a", "1.0.0").dep("b", "1.0").publish();
     Package::new("bdep", "1.0.0").dep("b", "1.0").publish();
     Package::new("devdep", "1.0.0").dep("b", "1.0.0").publish();
 
-    project()
+    trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -74,7 +74,7 @@ bdep v1.0.0
 fn virtual_workspace() {
     // Multiple packages in a virtual workspace.
     Package::new("somedep", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -182,7 +182,7 @@ fn dedupe_edges() {
         .feature_dep("manyfeat", "1.0", &["f3"])
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -222,7 +222,7 @@ fn renamed_deps() {
     Package::new("two", "1.0.0").publish();
     Package::new("bar", "1.0.0").dep("one", "1.0").publish();
     Package::new("bar", "2.0.0").dep("two", "1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -259,7 +259,7 @@ fn source_kinds() {
         p.file("Cargo.toml", &basic_manifest("gitdep", "1.0.0"))
             .file("src/lib.rs", "")
     });
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -298,7 +298,7 @@ fn features() {
     // Exercises a variety of feature behaviors.
     Package::new("optdep_default", "1.0.0").publish();
     Package::new("optdep", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -374,7 +374,7 @@ fn filters_target() {
         .publish();
     Package::new("pm_host", "1.0.0").proc_macro(true).publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -515,7 +515,7 @@ fn dep_kinds() {
         .dev_dep("inner-devdep", "1.0")
         .build_dep("inner-builddep", "1.0")
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -624,7 +624,7 @@ foo v0.1.0 ([..]/foo)
 #[cargo_test]
 fn cyclic_dev_dep() {
     // Cyclical dev-dependency and inverse flag.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -680,7 +680,7 @@ fn invert() {
     Package::new("b2", "1.0.0").dep("d", "1.0").publish();
     Package::new("c", "1.0.0").publish();
     Package::new("d", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -727,7 +727,7 @@ fn invert_with_build_dep() {
     // -i for a common dependency between normal and build deps.
     Package::new("common", "1.0.0").publish();
     Package::new("bdep", "1.0.0").dep("common", "1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -840,7 +840,7 @@ foo v0.1.0 ([..]/foo)
 #[cargo_test]
 fn no_dedupe_cycle() {
     // --no-dedupe with a dependency cycle
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -900,7 +900,7 @@ fn duplicates() {
         .dep("dog", "1.0")
         .dep("cat", "1.0")
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -993,7 +993,7 @@ fn duplicates_with_target() {
     Package::new("a", "1.0.0").publish();
     Package::new("dog", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1071,7 +1071,7 @@ fn format() {
         .file("src/lib.rs", "pub struct Straw;")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1157,7 +1157,7 @@ fn dev_dep_feature() {
     Package::new("bar", "1.0.0")
         .add_dep(Dependency::new("optdep", "1.0").optional(true))
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1230,7 +1230,7 @@ fn host_dep_feature() {
     Package::new("bar", "1.0.0")
         .add_dep(Dependency::new("optdep", "1.0").optional(true))
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1348,7 +1348,7 @@ fn proc_macro_features() {
         .proc_macro(true)
         .feature_dep("somedep", "1.0", &["optdep"])
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1499,7 +1499,7 @@ fn itarget_opt_dep() {
         .add_dep(Dependency::new("optdep", "1.0").optional(true))
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1548,7 +1548,7 @@ fn ambiguous_name() {
     Package::new("dep", "1.0.0").publish();
     Package::new("dep", "2.0.0").publish();
     Package::new("bar", "1.0.0").dep("dep", "2.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1567,7 +1567,7 @@ fn ambiguous_name() {
     p.cargo("tree -p dep")
         .with_stderr_contains(
             "\
-error: There are multiple `dep` packages in your project, and the specification `dep` is ambiguous.
+error: There are multiple `dep` packages in your trezoa, and the specification `dep` is ambiguous.
 Please re-run this command with `-p <spec>` where `<spec>` is one of the following:
   dep@1.0.0
   dep@2.0.0
@@ -1585,7 +1585,7 @@ fn workspace_features_are_local() {
     Package::new("somedep", "1.0.0")
         .add_dep(Dependency::new("optdep", "1.0").optional(true))
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1654,7 +1654,7 @@ b v0.1.0 ([..]/foo/b)
 
 #[cargo_test]
 fn unknown_edge_kind() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", "")
         .file("src/lib.rs", "")
         .build();
@@ -1674,7 +1674,7 @@ fn unknown_edge_kind() {
 
 #[cargo_test]
 fn mixed_no_edge_kinds() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1880,7 +1880,7 @@ foo v0.1.0 ([..]/foo)
 #[cargo_test]
 fn cyclic_features() {
     // Check for stack overflow with cyclic features (oops!).
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1919,7 +1919,7 @@ foo v1.0.0 ([ROOT]/foo)
 #[cargo_test]
 fn dev_dep_cycle_with_feature() {
     // Cycle with features and a dev-dependency.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1988,7 +1988,7 @@ fn dev_dep_cycle_with_feature_nested() {
     // Checks for an issue where a cyclic dev dependency tries to activate a
     // feature on its parent that tries to activate the feature back on the
     // dev-dependency.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

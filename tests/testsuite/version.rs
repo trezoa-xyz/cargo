@@ -1,10 +1,10 @@
 //! Tests for displaying the cargo version.
 
-use cargo_test_support::{cargo_process, project};
+use cargo_test_support::{cargo_process, trezoa};
 
 #[cargo_test]
 fn simple() {
-    let p = project().build();
+    let p = trezoa().build();
 
     p.cargo("version")
         .with_stdout(&format!("cargo {}\n", cargo::version()))
@@ -18,19 +18,19 @@ fn simple() {
 #[cargo_test]
 #[cfg_attr(target_os = "windows", ignore)]
 fn version_works_without_rustc() {
-    let p = project().build();
+    let p = trezoa().build();
     p.cargo("version").env("PATH", "").run();
 }
 
 #[cargo_test]
 fn version_works_with_bad_config() {
-    let p = project().file(".cargo/config", "this is not toml").build();
+    let p = trezoa().file(".cargo/config", "this is not toml").build();
     p.cargo("version").run();
 }
 
 #[cargo_test]
 fn version_works_with_bad_target_dir() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"

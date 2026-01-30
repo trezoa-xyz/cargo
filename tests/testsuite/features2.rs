@@ -5,11 +5,11 @@ use cargo_test_support::install::cargo_home;
 use cargo_test_support::paths::CargoPathExt;
 use cargo_test_support::publish::validate_crate_contents;
 use cargo_test_support::registry::{Dependency, Package};
-use cargo_test_support::{basic_manifest, cargo_process, project, rustc_host, Project};
+use cargo_test_support::{basic_manifest, cargo_process, trezoa, rustc_host, Trezoa};
 use std::fs::File;
 
 /// Switches Cargo.toml to use `resolver = "2"`.
-pub fn switch_to_resolver_2(p: &Project) {
+pub fn switch_to_resolver_2(p: &Trezoa) {
     let mut manifest = p.read_file("Cargo.toml");
     if manifest.contains("resolver =") {
         panic!("did not expect manifest to already contain a resolver setting");
@@ -47,7 +47,7 @@ fn inactivate_targets() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -93,7 +93,7 @@ fn inactive_target_optional() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -204,7 +204,7 @@ fn itarget_proc_macro() {
         .target_dep("hostdep", "1.0", rustc_host())
         .file("src/lib.rs", "extern crate hostdep;")
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -247,7 +247,7 @@ fn decouple_host_deps() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -298,7 +298,7 @@ fn decouple_host_deps_nested() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -377,7 +377,7 @@ fn decouple_dev_deps() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -538,7 +538,7 @@ fn build_script_runtime_features() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -641,7 +641,7 @@ fn build_script_runtime_features() {
 #[cargo_test]
 fn cyclical_dev_dep() {
     // Check how a cyclical dev-dependency will work.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -732,7 +732,7 @@ fn all_feature_opts() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -789,7 +789,7 @@ fn all_feature_opts() {
 #[cargo_test]
 fn required_features_host_dep() {
     // Check that required-features handles build-dependencies correctly.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -882,7 +882,7 @@ fn disabled_shared_host_dep() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -915,7 +915,7 @@ fn disabled_shared_host_dep() {
 #[cargo_test]
 fn required_features_inactive_dep() {
     // required-features with an inactivated dep.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -977,7 +977,7 @@ fn decouple_proc_macro() {
             "#,
         )
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1050,7 +1050,7 @@ fn decouple_proc_macro() {
 #[cargo_test]
 fn proc_macro_ws() {
     // Checks for bug with proc-macro in a workspace with dependency (shouldn't panic).
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1116,7 +1116,7 @@ fn proc_macro_ws() {
 fn has_dev_dep_for_test() {
     // Check for a bug where the decision on whether or not "dev dependencies"
     // should be used did not consider `check --profile=test`.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1216,7 +1216,7 @@ fn build_dep_activated() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1252,7 +1252,7 @@ fn build_dep_activated() {
 #[cargo_test]
 fn resolver_bad_setting() {
     // Unknown setting in `resolver`
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1316,7 +1316,7 @@ fn resolver_original() {
         )
     };
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &manifest("1"))
         .file("src/lib.rs", "")
         .build();
@@ -1334,7 +1334,7 @@ fn resolver_original() {
 #[cargo_test]
 fn resolver_not_both() {
     // Can't specify resolver in both workspace and package.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1365,7 +1365,7 @@ Caused by:
 #[cargo_test]
 fn resolver_ws_member() {
     // Can't specify `resolver` in a ws member.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1401,7 +1401,7 @@ workspace: [..]/foo/Cargo.toml
 #[cargo_test]
 fn resolver_ws_root_and_member() {
     // Check when specified in both ws root and member.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1456,7 +1456,7 @@ fn resolver_enables_new_features() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1595,7 +1595,7 @@ fn install_resolve_behavior() {
 #[cargo_test]
 fn package_includes_resolve_behavior() {
     // `cargo package` will inherit the correct resolve behavior.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1648,7 +1648,7 @@ resolver = "2"
 fn tree_all() {
     // `cargo tree` with the new feature resolver.
     Package::new("log", "0.4.8").feature("serde", &[]).publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1683,7 +1683,7 @@ fn shared_dep_same_but_dependencies() {
     // dependency should link to it with it enabled. Crucially, the `--target`
     // flag should not be specified, otherwise Unit.kind would be different
     // and avoid the collision, and this bug won't manifest.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1796,7 +1796,7 @@ fn test_proc_macro() {
     // and once without), and both copies linked into the unit test. This
     // would cause a type failure when used in an intermediate dependency
     // (the-macro-support).
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1881,7 +1881,7 @@ fn doc_optional() {
     Package::new("enabler", "1.0.0")
         .feature_dep("bar", "1.0", &["spin"])
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1964,7 +1964,7 @@ fn minimal_download() {
     Package::new("itarget_build_dep", "1.0.0").publish();
     Package::new("itarget_build_dep_pm", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2161,7 +2161,7 @@ fn pm_with_int_shared() {
     // with `--workspace`, see https://github.com/rust-lang/cargo/issues/8312.
     //
     // This uses a const-eval hack to do compile-time feature checking.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2285,7 +2285,7 @@ fn doc_proc_macro() {
     // doc unit builder was not carrying the "for host" setting through the
     // dependencies, and the `pm-dep` dependency was causing a panic because
     // it was looking for target features instead of host features.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2342,7 +2342,7 @@ fn edition_2021_default_2() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2415,7 +2415,7 @@ fn all_features_merges_with_features() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

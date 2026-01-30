@@ -3,11 +3,11 @@
 use std::env;
 
 use cargo_test_support::tools::echo_subcommand;
-use cargo_test_support::{basic_bin_manifest, project};
+use cargo_test_support::{basic_bin_manifest, trezoa};
 
 #[cargo_test]
 fn alias_incorrect_config_type() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -31,7 +31,7 @@ expected a list, but found a integer for [..]",
 
 #[cargo_test]
 fn alias_config() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -54,7 +54,7 @@ fn alias_config() {
 
 #[cargo_test]
 fn dependent_alias() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -79,7 +79,7 @@ fn dependent_alias() {
 #[cargo_test]
 fn alias_shadowing_external_subcommand() {
     let echo = echo_subcommand();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -111,7 +111,7 @@ For more information, see issue #10049 <https://github.com/rust-lang/cargo/issue
 #[cargo_test]
 fn default_args_alias() {
     let echo = echo_subcommand();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -167,7 +167,7 @@ error: alias test-1 has unresolvable recursive definition: test-1 -> echo -> ech
 
 #[cargo_test]
 fn corecursive_alias() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -198,7 +198,7 @@ fn corecursive_alias() {
 
 #[cargo_test]
 fn alias_list_test() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -218,7 +218,7 @@ fn alias_list_test() {
 
 #[cargo_test]
 fn alias_with_flags_config() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -238,7 +238,7 @@ fn alias_with_flags_config() {
 
 #[cargo_test]
 fn alias_cannot_shadow_builtin_command() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -263,7 +263,7 @@ fn alias_cannot_shadow_builtin_command() {
 
 #[cargo_test]
 fn alias_override_builtin_alias() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -289,7 +289,7 @@ fn alias_override_builtin_alias() {
 #[cargo_test]
 fn builtin_alias_takes_options() {
     // #6381
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "examples/ex1.rs",
@@ -303,7 +303,7 @@ fn builtin_alias_takes_options() {
 #[cargo_test]
 fn global_options_with_alias() {
     // Check that global options are passed through.
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("-v c")
         .with_stderr(
@@ -318,7 +318,7 @@ fn global_options_with_alias() {
 
 #[cargo_test]
 fn weird_check() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .build();

@@ -1,12 +1,12 @@
 //! Tests for the `cargo pkgid` command.
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry::Package;
 
 #[cargo_test]
 fn simple() {
     Package::new("bar", "0.1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -38,7 +38,7 @@ fn suggestion_bad_pkgid() {
     Package::new("crates-io", "0.1.0").publish();
     Package::new("two-ver", "0.1.0").publish();
     Package::new("two-ver", "0.2.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

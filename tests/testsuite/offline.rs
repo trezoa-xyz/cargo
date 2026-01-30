@@ -1,6 +1,6 @@
 //! Tests for --offline flag.
 
-use cargo_test_support::{basic_manifest, git, main_file, path2url, project, registry::Package};
+use cargo_test_support::{basic_manifest, git, main_file, path2url, trezoa, registry::Package};
 use std::fs;
 
 #[cargo_test]
@@ -8,11 +8,11 @@ fn offline_unused_target_dep() {
     // --offline with a target dependency that is not used and not downloaded.
     Package::new("unused_dep", "1.0.0").publish();
     Package::new("used_dep", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.1.0"
             [dependencies]
@@ -36,11 +36,11 @@ fn offline_unused_target_dep() {
 #[cargo_test]
 fn offline_missing_optional() {
     Package::new("opt_dep", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.1.0"
             [dependencies]
@@ -71,7 +71,7 @@ Caused by:
 
 #[cargo_test]
 fn cargo_compile_path_with_offline() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -100,11 +100,11 @@ fn cargo_compile_with_downloaded_dependency_with_offline() {
         .publish();
 
     // make package downloaded
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.1.0"
 
@@ -116,12 +116,12 @@ fn cargo_compile_with_downloaded_dependency_with_offline() {
         .build();
     p.cargo("build").run();
 
-    let p2 = project()
+    let p2 = trezoa()
         .at("bar")
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "bar"
             version = "0.1.0"
 
@@ -146,12 +146,12 @@ fn cargo_compile_with_downloaded_dependency_with_offline() {
 fn cargo_compile_offline_not_try_update() {
     // When --offline needs to download the registry, provide a reasonable
     // error hint to run without --offline.
-    let p = project()
+    let p = trezoa()
         .at("bar")
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "bar"
             version = "0.1.0"
 
@@ -200,11 +200,11 @@ fn compile_offline_without_maxvers_cached() {
         .publish();
 
     // make package cached
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.1.0"
 
@@ -216,11 +216,11 @@ fn compile_offline_without_maxvers_cached() {
         .build();
     p.cargo("build").run();
 
-    let p2 = project()
+    let p2 = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.1.0"
 
@@ -252,12 +252,12 @@ fn main(){
 
 #[cargo_test]
 fn cargo_compile_forbird_git_httpsrepo_offline() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
 
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.5.0"
             authors = ["chabapok@example.com"]
@@ -294,11 +294,11 @@ fn compile_offline_while_transitive_dep_not_cached() {
 
     Package::new("bar", "0.1.0").dep("baz", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
 
@@ -333,11 +333,11 @@ Caused by:
 
 #[cargo_test]
 fn update_offline_not_cached() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             authors = []
@@ -364,8 +364,8 @@ retry without the offline flag.",
 
 #[cargo_test]
 fn cargo_compile_offline_with_cached_git_dep() {
-    let git_project = git::new("dep1", |project| {
-        project
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
             .file(
                 "src/lib.rs",
@@ -387,13 +387,13 @@ fn cargo_compile_offline_with_cached_git_dep() {
     let rev2 = git::commit(&repo);
 
     // cache to registry rev1 and rev2
-    let prj = project()
+    let prj = trezoa()
         .at("cache_git_dep")
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                [project]
+                [trezoa]
                 name = "cache_git_dep"
                 version = "0.5.0"
 
@@ -413,7 +413,7 @@ fn cargo_compile_offline_with_cached_git_dep() {
         "Cargo.toml",
         &format!(
             r#"
-            [project]
+            [trezoa]
             name = "cache_git_dep"
             version = "0.5.0"
 
@@ -427,12 +427,12 @@ fn cargo_compile_offline_with_cached_git_dep() {
     );
     prj.cargo("build").run();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
 
@@ -470,7 +470,7 @@ fn cargo_compile_offline_with_cached_git_dep() {
         "Cargo.toml",
         &format!(
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.5.0"
 
@@ -500,7 +500,7 @@ fn offline_resolve_optional_fail() {
     // would be best if it just ignored optional (unselected) dependencies.
     Package::new("dep", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -550,7 +550,7 @@ retry without the offline flag.
 #[cargo_test]
 fn offline_with_all_patched() {
     // Offline works if everything is patched.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -576,7 +576,7 @@ fn offline_with_all_patched() {
 #[cargo_test]
 fn update_offline_cached() {
     // Cache a few versions to update against
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     let versions = ["1.2.3", "1.2.5", "1.2.9"];
     for vers in versions.iter() {
         Package::new("present_dep", vers)
@@ -591,7 +591,7 @@ fn update_offline_cached() {
             "Cargo.toml",
             format!(
                 r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -605,11 +605,11 @@ fn update_offline_cached() {
         p.cargo("build").run();
     }
 
-    let p2 = project()
+    let p2 = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.1.0"
 
@@ -690,7 +690,7 @@ retry without the offline flag.
 
 #[cargo_test]
 fn offline_and_frozen_and_no_lock() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("build --frozen --offline")
         .with_status(101)
         .with_stderr("\
@@ -703,7 +703,7 @@ remove the --frozen flag and use --offline instead.
 
 #[cargo_test]
 fn offline_and_locked_and_no_frozen() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("build --locked --offline")
         .with_status(101)
         .with_stderr("\

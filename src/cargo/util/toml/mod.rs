@@ -88,7 +88,7 @@ pub fn read_manifest_from_str(
     };
 
     // Provide a helpful error message for a common user error.
-    if let Some(package) = toml.get("package").or_else(|| toml.get("project")) {
+    if let Some(package) = toml.get("package").or_else(|| toml.get("trezoa")) {
         if let Some(feats) = package.get("cargo-features") {
             let mut feats = feats.clone();
             if let Some(value) = feats.as_value_mut() {
@@ -141,7 +141,7 @@ pub fn read_manifest_from_str(
             }
         }
     }
-    return if manifest.project.is_some() || manifest.package.is_some() {
+    return if manifest.trezoa.is_some() || manifest.package.is_some() {
         let (mut manifest, paths) =
             TomlManifest::to_real_manifest(&manifest, source_id, package_root, config)?;
         add_unused(manifest.warnings_mut());
@@ -420,7 +420,7 @@ impl<P: Clone> Default for DetailedTomlDependency<P> {
 pub struct TomlManifest {
     cargo_features: Option<Vec<String>>,
     package: Option<Box<TomlProject>>,
-    project: Option<Box<TomlProject>>,
+    trezoa: Option<Box<TomlProject>>,
     profile: Option<TomlProfiles>,
     lib: Option<TomlLibTarget>,
     bin: Option<Vec<TomlBinTarget>>,
@@ -1039,7 +1039,7 @@ pub struct TomlWorkspaceField {
     workspace: bool,
 }
 
-/// Represents the `package`/`project` sections of a `Cargo.toml`.
+/// Represents the `package`/`trezoa` sections of a `Cargo.toml`.
 ///
 /// Note that the order of the fields matters, since this is the order they
 /// are serialized to a TOML file. For example, you cannot have values after
@@ -1331,7 +1331,7 @@ impl TomlManifest {
         let mut package = self
             .package
             .as_ref()
-            .or_else(|| self.project.as_ref())
+            .or_else(|| self.trezoa.as_ref())
             .unwrap()
             .clone();
         package.workspace = None;
@@ -1383,7 +1383,7 @@ impl TomlManifest {
         let all = |_d: &TomlDependency| true;
         return Ok(TomlManifest {
             package: Some(package),
-            project: None,
+            trezoa: None,
             profile: self.profile.clone(),
             lib: self.lib.clone(),
             bin: self.bin.clone(),
@@ -1535,10 +1535,10 @@ impl TomlManifest {
         let cargo_features = me.cargo_features.as_ref().unwrap_or(&empty);
         let features = Features::new(cargo_features, config, &mut warnings, source_id.is_path())?;
 
-        let project = me.project.clone().or_else(|| me.package.clone());
-        let project = &mut project.ok_or_else(|| anyhow!("no `package` section found"))?;
+        let trezoa = me.trezoa.clone().or_else(|| me.package.clone());
+        let trezoa = &mut trezoa.ok_or_else(|| anyhow!("no `package` section found"))?;
 
-        let workspace_config = match (me.workspace.as_ref(), project.workspace.as_ref()) {
+        let workspace_config = match (me.workspace.as_ref(), trezoa.workspace.as_ref()) {
             (Some(config), None) => {
                 let mut inheritable = config.package.clone().unwrap_or_default();
                 inheritable.update_ws_path(package_root.to_path_buf());
@@ -1561,7 +1561,7 @@ impl TomlManifest {
             ),
         };
 
-        let package_name = project.name.trim();
+        let package_name = trezoa.name.trim();
         if package_name.is_empty() {
             bail!("package name cannot be an empty string")
         }
@@ -1574,21 +1574,21 @@ impl TomlManifest {
         let inherit =
             || inherit_cell.try_borrow_with(|| get_ws(config, &resolved_path, &workspace_config));
 
-        let version = project
+        let version = trezoa
             .version
             .clone()
             .resolve(&features, "version", || inherit()?.version())?;
 
-        project.version = MaybeWorkspace::Defined(version.clone());
+        trezoa.version = MaybeWorkspace::Defined(version.clone());
 
-        let pkgid = project.to_package_id(source_id, version)?;
+        let pkgid = trezoa.to_package_id(source_id, version)?;
 
-        let edition = if let Some(edition) = project.edition.clone() {
+        let edition = if let Some(edition) = trezoa.edition.clone() {
             let edition: Edition = edition
                 .resolve(&features, "edition", || inherit()?.edition())?
                 .parse()
                 .with_context(|| "failed to parse the `edition` key")?;
-            project.edition = Some(MaybeWorkspace::Defined(edition.to_string()));
+            trezoa.edition = Some(MaybeWorkspace::Defined(edition.to_string()));
             edition
         } else {
             Edition::Edition2015
@@ -1607,7 +1607,7 @@ impl TomlManifest {
             )));
         }
 
-        let rust_version = if let Some(rust_version) = &project.rust_version {
+        let rust_version = if let Some(rust_version) = &trezoa.rust_version {
             let rust_version = rust_version
                 .clone()
                 .resolve(&features, "rust_version", || inherit()?.rust_version())?;
@@ -1634,12 +1634,12 @@ impl TomlManifest {
             None
         };
 
-        if project.metabuild.is_some() {
+        if trezoa.metabuild.is_some() {
             features.require(Feature::metabuild())?;
         }
 
         let resolve_behavior = match (
-            project.resolver.as_ref(),
+            trezoa.resolver.as_ref(),
             me.workspace.as_ref().and_then(|ws| ws.resolver.as_ref()),
         ) {
             (None, None) => None,
@@ -1658,8 +1658,8 @@ impl TomlManifest {
             package_name,
             package_root,
             edition,
-            &project.build,
-            &project.metabuild,
+            &trezoa.build,
+            &trezoa.metabuild,
             &mut warnings,
             &mut errors,
         )?;
@@ -1676,7 +1676,7 @@ impl TomlManifest {
             ));
         }
 
-        if let Some(links) = &project.links {
+        if let Some(links) = &trezoa.links {
             if !targets.iter().any(|t| t.is_custom_build()) {
                 bail!(
                     "package `{}` specifies that it links to `{}` but does not \
@@ -1854,13 +1854,13 @@ impl TomlManifest {
             }
         }
 
-        let exclude = project
+        let exclude = trezoa
             .exclude
             .clone()
             .map(|mw| mw.resolve(&features, "exclude", || inherit()?.exclude()))
             .transpose()?
             .unwrap_or_default();
-        let include = project
+        let include = trezoa
             .include
             .clone()
             .map(|mw| mw.resolve(&features, "include", || inherit()?.include()))
@@ -1873,45 +1873,45 @@ impl TomlManifest {
             pkgid,
             deps,
             me.features.as_ref().unwrap_or(&empty_features),
-            project.links.as_deref(),
+            trezoa.links.as_deref(),
         )?;
 
         let metadata = ManifestMetadata {
-            description: project
+            description: trezoa
                 .description
                 .clone()
                 .map(|mw| mw.resolve(&features, "description", || inherit()?.description()))
                 .transpose()?,
-            homepage: project
+            homepage: trezoa
                 .homepage
                 .clone()
                 .map(|mw| mw.resolve(&features, "homepage", || inherit()?.homepage()))
                 .transpose()?,
-            documentation: project
+            documentation: trezoa
                 .documentation
                 .clone()
                 .map(|mw| mw.resolve(&features, "documentation", || inherit()?.documentation()))
                 .transpose()?,
             readme: readme_for_project(
                 package_root,
-                project
+                trezoa
                     .readme
                     .clone()
                     .map(|mw| mw.resolve(&features, "readme", || inherit()?.readme(package_root)))
                     .transpose()?,
             ),
-            authors: project
+            authors: trezoa
                 .authors
                 .clone()
                 .map(|mw| mw.resolve(&features, "authors", || inherit()?.authors()))
                 .transpose()?
                 .unwrap_or_default(),
-            license: project
+            license: trezoa
                 .license
                 .clone()
                 .map(|mw| mw.resolve(&features, "license", || inherit()?.license()))
                 .transpose()?,
-            license_file: project
+            license_file: trezoa
                 .license_file
                 .clone()
                 .map(|mw| {
@@ -1920,18 +1920,18 @@ impl TomlManifest {
                     })
                 })
                 .transpose()?,
-            repository: project
+            repository: trezoa
                 .repository
                 .clone()
                 .map(|mw| mw.resolve(&features, "repository", || inherit()?.repository()))
                 .transpose()?,
-            keywords: project
+            keywords: trezoa
                 .keywords
                 .clone()
                 .map(|mw| mw.resolve(&features, "keywords", || inherit()?.keywords()))
                 .transpose()?
                 .unwrap_or_default(),
-            categories: project
+            categories: trezoa
                 .categories
                 .clone()
                 .map(|mw| mw.resolve(&features, "categories", || inherit()?.categories()))
@@ -1943,54 +1943,54 @@ impl TomlManifest {
                 .map(|mw| mw.resolve(&features, "badges", || inherit()?.badges()))
                 .transpose()?
                 .unwrap_or_default(),
-            links: project.links.clone(),
+            links: trezoa.links.clone(),
         };
-        project.description = metadata
+        trezoa.description = metadata
             .description
             .clone()
             .map(|description| MaybeWorkspace::Defined(description));
-        project.homepage = metadata
+        trezoa.homepage = metadata
             .homepage
             .clone()
             .map(|homepage| MaybeWorkspace::Defined(homepage));
-        project.documentation = metadata
+        trezoa.documentation = metadata
             .documentation
             .clone()
             .map(|documentation| MaybeWorkspace::Defined(documentation));
-        project.readme = metadata
+        trezoa.readme = metadata
             .readme
             .clone()
             .map(|readme| MaybeWorkspace::Defined(StringOrBool::String(readme)));
-        project.authors = project
+        trezoa.authors = trezoa
             .authors
             .as_ref()
             .map(|_| MaybeWorkspace::Defined(metadata.authors.clone()));
-        project.license = metadata
+        trezoa.license = metadata
             .license
             .clone()
             .map(|license| MaybeWorkspace::Defined(license));
-        project.license_file = metadata
+        trezoa.license_file = metadata
             .license_file
             .clone()
             .map(|license_file| MaybeWorkspace::Defined(license_file));
-        project.repository = metadata
+        trezoa.repository = metadata
             .repository
             .clone()
             .map(|repository| MaybeWorkspace::Defined(repository));
-        project.keywords = project
+        trezoa.keywords = trezoa
             .keywords
             .as_ref()
             .map(|_| MaybeWorkspace::Defined(metadata.keywords.clone()));
-        project.categories = project
+        trezoa.categories = trezoa
             .categories
             .as_ref()
             .map(|_| MaybeWorkspace::Defined(metadata.categories.clone()));
-        project.rust_version = rust_version.clone().map(|rv| MaybeWorkspace::Defined(rv));
-        project.exclude = project
+        trezoa.rust_version = rust_version.clone().map(|rv| MaybeWorkspace::Defined(rv));
+        trezoa.exclude = trezoa
             .exclude
             .as_ref()
             .map(|_| MaybeWorkspace::Defined(exclude.clone()));
-        project.include = project
+        trezoa.include = trezoa
             .include
             .as_ref()
             .map(|_| MaybeWorkspace::Defined(include.clone()));
@@ -2000,13 +2000,13 @@ impl TomlManifest {
             profiles.validate(&features, &mut warnings)?;
         }
 
-        let publish = project.publish.clone().map(|publish| {
+        let publish = trezoa.publish.clone().map(|publish| {
             publish
                 .resolve(&features, "publish", || inherit()?.publish())
                 .unwrap()
         });
 
-        project.publish = publish.clone().map(|p| MaybeWorkspace::Defined(p));
+        trezoa.publish = publish.clone().map(|p| MaybeWorkspace::Defined(p));
 
         let publish = match publish {
             Some(VecStringOrBool::VecString(ref vecstring)) => Some(vecstring.clone()),
@@ -2022,7 +2022,7 @@ impl TomlManifest {
             )
         }
 
-        if let Some(run) = &project.default_run {
+        if let Some(run) = &trezoa.default_run {
             if !targets
                 .iter()
                 .filter(|t| t.is_bin())
@@ -2034,23 +2034,23 @@ impl TomlManifest {
             }
         }
 
-        let default_kind = project
+        let default_kind = trezoa
             .default_target
             .as_ref()
             .map(|t| CompileTarget::new(&*t))
             .transpose()?
             .map(CompileKind::Target);
-        let forced_kind = project
+        let forced_kind = trezoa
             .forced_target
             .as_ref()
             .map(|t| CompileTarget::new(&*t))
             .transpose()?
             .map(CompileKind::Target);
-        let custom_metadata = project.metadata.clone();
+        let custom_metadata = trezoa.metadata.clone();
         let resolved_toml = TomlManifest {
             cargo_features: me.cargo_features.clone(),
-            package: Some(project.clone()),
-            project: None,
+            package: Some(trezoa.clone()),
+            trezoa: None,
             profile: me.profile.clone(),
             lib: me.lib.clone(),
             bin: me.bin.clone(),
@@ -2079,7 +2079,7 @@ impl TomlManifest {
             targets,
             exclude,
             include,
-            project.links.clone(),
+            trezoa.links.clone(),
             metadata,
             custom_metadata,
             profiles,
@@ -2090,13 +2090,13 @@ impl TomlManifest {
             features,
             edition,
             rust_version,
-            project.im_a_teapot,
-            project.default_run.clone(),
+            trezoa.im_a_teapot,
+            trezoa.default_run.clone(),
             Rc::new(resolved_toml),
-            project.metabuild.clone().map(|sov| sov.0),
+            trezoa.metabuild.clone().map(|sov| sov.0),
             resolve_behavior,
         );
-        if project.license_file.is_some() && project.license.is_some() {
+        if trezoa.license_file.is_some() && trezoa.license.is_some() {
             manifest.warnings_mut().add_warning(
                 "only one of `license` or `license-file` is necessary\n\
                  `license` should be used if the package license can be expressed \
@@ -2125,8 +2125,8 @@ impl TomlManifest {
         root: &Path,
         config: &Config,
     ) -> CargoResult<(VirtualManifest, Vec<PathBuf>)> {
-        if me.project.is_some() {
-            bail!("this virtual manifest specifies a [project] section, which is not allowed");
+        if me.trezoa.is_some() {
+            bail!("this virtual manifest specifies a [trezoa] section, which is not allowed");
         }
         if me.package.is_some() {
             bail!("this virtual manifest specifies a [package] section, which is not allowed");

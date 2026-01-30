@@ -4,7 +4,7 @@ use cargo_test_support::paths::CargoPathExt;
 use cargo_test_support::publish::validate_crate_contents;
 use cargo_test_support::registry::{self, Package};
 use cargo_test_support::{
-    basic_manifest, cargo_process, git, path2url, paths, project, symlink_supported, t,
+    basic_manifest, cargo_process, git, path2url, paths, trezoa, symlink_supported, t,
 };
 use flate2::read::GzDecoder;
 use std::fs::{self, read_to_string, File};
@@ -13,11 +13,11 @@ use tar::Archive;
 
 #[cargo_test]
 fn simple() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -66,7 +66,7 @@ src/main.rs
 
 #[cargo_test]
 fn metadata_warning() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("package")
         .with_stderr(
             "\
@@ -81,11 +81,11 @@ See https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for
         )
         .run();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -107,11 +107,11 @@ See https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for
         )
         .run();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -228,7 +228,7 @@ See https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for
 
 #[cargo_test]
 fn package_verification() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("build").run();
     p.cargo("package")
         .with_stderr(
@@ -246,12 +246,12 @@ See https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for
 
 #[cargo_test]
 fn vcs_file_collision() {
-    let p = project().build();
+    let p = trezoa().build();
     let _ = git::repo(&paths::root().join("foo"))
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 description = "foo"
                 version = "0.0.1"
@@ -285,12 +285,12 @@ in package source
 
 #[cargo_test]
 fn orig_file_collision() {
-    let p = project().build();
+    let p = trezoa().build();
     let _ = git::repo(&paths::root().join("foo"))
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 description = "foo"
                 version = "0.0.1"
@@ -324,11 +324,11 @@ in package source
 
 #[cargo_test]
 fn path_dependency_no_version() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -363,11 +363,11 @@ the `path` specification will be removed from the dependency declaration.
 fn git_dependency_no_version() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -403,7 +403,7 @@ fn exclude() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -525,7 +525,7 @@ fn include() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -562,7 +562,7 @@ See https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for
 
 #[cargo_test]
 fn package_lib_with_bin() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "extern crate foo; fn main() {}")
         .file("src/lib.rs", "")
         .build();
@@ -572,12 +572,12 @@ fn package_lib_with_bin() {
 
 #[cargo_test]
 fn package_git_submodule() {
-    let project = git::new("foo", |project| {
-        project
+    let trezoa = git::new("foo", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.1"
                     authors = ["foo@example.com"]
@@ -592,12 +592,12 @@ fn package_git_submodule() {
         library.no_manifest().file("Makefile", "all:")
     });
 
-    let repository = git2::Repository::open(&project.root()).unwrap();
+    let repository = git2::Repository::open(&trezoa.root()).unwrap();
     let url = path2url(library.root()).to_string();
     git::add_submodule(&repository, &url, Path::new("bar"));
     git::commit(&repository);
 
-    let repository = git2::Repository::open(&project.root().join("bar")).unwrap();
+    let repository = git2::Repository::open(&trezoa.root().join("bar")).unwrap();
     repository
         .reset(
             &repository.revparse_single("HEAD").unwrap(),
@@ -606,7 +606,7 @@ fn package_git_submodule() {
         )
         .unwrap();
 
-    project
+    trezoa
         .cargo("package --no-verify -v")
         .with_stderr_contains("[ARCHIVING] bar/Makefile")
         .run();
@@ -627,25 +627,25 @@ fn package_symlink_to_submodule() {
         return;
     }
 
-    let project = git::new("foo", |project| {
-        project.file("src/lib.rs", "pub fn foo() {}")
+    let trezoa = git::new("foo", |trezoa| {
+        trezoa.file("src/lib.rs", "pub fn foo() {}")
     });
 
     let library = git::new("submodule", |library| {
         library.no_manifest().file("Makefile", "all:")
     });
 
-    let repository = git2::Repository::open(&project.root()).unwrap();
+    let repository = git2::Repository::open(&trezoa.root()).unwrap();
     let url = path2url(library.root()).to_string();
     git::add_submodule(&repository, &url, Path::new("submodule"));
     t!(symlink(
-        &project.root().join("submodule"),
-        &project.root().join("submodule-link")
+        &trezoa.root().join("submodule"),
+        &trezoa.root().join("submodule-link")
     ));
     git::add(&repository);
     git::commit(&repository);
 
-    let repository = git2::Repository::open(&project.root().join("submodule")).unwrap();
+    let repository = git2::Repository::open(&trezoa.root().join("submodule")).unwrap();
     repository
         .reset(
             &repository.revparse_single("HEAD").unwrap(),
@@ -654,7 +654,7 @@ fn package_symlink_to_submodule() {
         )
         .unwrap();
 
-    project
+    trezoa
         .cargo("package --no-verify -v")
         .with_stderr_contains("[ARCHIVING] submodule/Makefile")
         .run();
@@ -680,7 +680,7 @@ src/main.rs
 #[cargo_test]
 fn ignore_nested() {
     let cargo_toml = r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             authors = []
@@ -690,10 +690,10 @@ fn ignore_nested() {
     let main_rs = r#"
             fn main() { println!("hello"); }
         "#;
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", cargo_toml)
         .file("src/main.rs", main_rs)
-        // If a project happens to contain a copy of itself, we should
+        // If a trezoa happens to contain a copy of itself, we should
         // ignore it.
         .file("a_dir/foo/Cargo.toml", cargo_toml)
         .file("a_dir/foo/src/main.rs", main_rs)
@@ -737,7 +737,7 @@ src/main.rs
 #[cfg(unix)]
 #[cargo_test]
 fn package_weird_characters() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("hello"); }"#)
         .file("src/:foo", "")
         .build();
@@ -756,7 +756,7 @@ See [..]
 
 #[cargo_test]
 fn repackage_on_source_change() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("hello"); }"#)
         .build();
 
@@ -810,11 +810,11 @@ fn broken_symlink() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -933,7 +933,7 @@ fn package_symlink_to_dir() {
         return;
     }
 
-    project()
+    trezoa()
         .file("src/main.rs", r#"fn main() { println!("hello"); }"#)
         .file("bla/Makefile", "all:")
         .symlink_dir("bla", "foo")
@@ -953,7 +953,7 @@ fn filesystem_loop() {
         return;
     }
 
-    project()
+    trezoa()
         .file("src/main.rs", r#"fn main() { println!("hello"); }"#)
         .symlink_dir("a/b", "a/b/c/d/foo")
         .build()
@@ -966,14 +966,14 @@ fn filesystem_loop() {
 
 #[cargo_test]
 fn do_not_package_if_repository_is_dirty() {
-    let p = project().build();
+    let p = trezoa().build();
 
-    // Create a Git repository containing a minimal Rust project.
+    // Create a Git repository containing a minimal Rust trezoa.
     let _ = git::repo(&paths::root().join("foo"))
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 license = "MIT"
@@ -990,7 +990,7 @@ fn do_not_package_if_repository_is_dirty() {
     p.change_file(
         "Cargo.toml",
         r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             license = "MIT"
@@ -1078,11 +1078,11 @@ fn generated_manifest() {
     Package::new("ghi", "1.0.0").publish();
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1090,7 +1090,7 @@ fn generated_manifest() {
                 license = "MIT"
                 description = "foo"
 
-                [project.metadata]
+                [trezoa.metadata]
                 foo = 'bar'
 
                 [workspace]
@@ -1150,11 +1150,11 @@ version = "1.0"
 
 #[cargo_test]
 fn ignore_workspace_specifier() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
 
@@ -1204,11 +1204,11 @@ authors = []
 fn package_two_kinds_of_deps() {
     Package::new("other", "1.0.0").publish();
     Package::new("other1", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1226,7 +1226,7 @@ fn package_two_kinds_of_deps() {
 
 #[cargo_test]
 fn test_edition() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1253,7 +1253,7 @@ fn test_edition() {
 
 #[cargo_test]
 fn edition_with_metadata() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1275,7 +1275,7 @@ fn edition_with_metadata() {
 
 #[cargo_test]
 fn test_edition_malformed() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1308,7 +1308,7 @@ Caused by:
 
 #[cargo_test]
 fn test_edition_from_the_future() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"[package]
@@ -1340,7 +1340,7 @@ Caused by:
 
 #[cargo_test]
 fn do_not_package_if_src_was_modified() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("hello"); }"#)
         .file("dir/foo.txt", "")
         .file("bar.txt", "")
@@ -1386,11 +1386,11 @@ Caused by:
 
 #[cargo_test]
 fn package_with_select_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1415,11 +1415,11 @@ fn package_with_select_features() {
 
 #[cargo_test]
 fn package_with_all_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1444,11 +1444,11 @@ fn package_with_all_features() {
 
 #[cargo_test]
 fn package_no_default_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1476,7 +1476,7 @@ fn package_no_default_features() {
 
 #[cargo_test]
 fn include_cargo_toml_implicit() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1495,7 +1495,7 @@ fn include_cargo_toml_implicit() {
 }
 
 fn include_exclude_test(include: &str, exclude: &str, files: &[&str], expected: &str) {
-    let mut pb = project().file(
+    let mut pb = trezoa().file(
         "Cargo.toml",
         &format!(
             r#"
@@ -1717,7 +1717,7 @@ fn exclude_dot_files_and_directories_by_default() {
 #[cargo_test]
 fn invalid_license_file_path() {
     // Test warning when license-file points to a non-existent file.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1807,7 +1807,7 @@ subdir/LICENSE
 #[cargo_test]
 fn relative_license_included() {
     // license-file path outside of package will copy into root.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1863,7 +1863,7 @@ src/lib.rs
 #[cargo_test]
 fn relative_license_include_collision() {
     // Can't copy a relative license-file if there is a file with that name already.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1919,7 +1919,7 @@ src/lib.rs
 #[cargo_test]
 #[cfg(not(windows))] // Don't want to create invalid files on Windows.
 fn package_restricted_windows() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1956,7 +1956,7 @@ fn finds_git_in_parent() {
     // Test where `Cargo.toml` is not in the root of the git repo.
     let repo_path = paths::root().join("repo");
     fs::create_dir(&repo_path).unwrap();
-    let p = project()
+    let p = trezoa()
         .at("repo/foo")
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/lib.rs", "")
@@ -2012,11 +2012,11 @@ fn reserved_windows_name() {
         .file("src/aux.rs", "")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -2063,7 +2063,7 @@ fn list_with_path_and_lock() {
     // Init an empty registry because a versionless path dep will search for
     // the package on crates.io.
     registry::init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2146,7 +2146,7 @@ fn long_file_names() {
         }
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2181,11 +2181,11 @@ src/main.rs
 
 #[cargo_test]
 fn reproducible_output() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -2216,7 +2216,7 @@ fn reproducible_output() {
 
 #[cargo_test]
 fn package_with_resolver_and_metadata() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2272,11 +2272,11 @@ src/main.rs
 
 #[cargo_test]
 fn in_workspace() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -2291,7 +2291,7 @@ fn in_workspace() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.0.1"
                 authors = []

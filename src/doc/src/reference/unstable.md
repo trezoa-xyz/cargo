@@ -248,7 +248,7 @@ target = ["x86_64-unknown-linux-gnu", "i686-unknown-linux-gnu"]
 #### New `dir-name` attribute
 
 Some of the paths generated under `target/` have resulted in a de-facto "build
-protocol", where `cargo` is invoked as a part of a larger project build. So, to
+protocol", where `cargo` is invoked as a part of a larger trezoa build. So, to
 preserve the existing behavior, there is also a new attribute `dir-name`, which
 when left unspecified, defaults to the name of the profile. For example:
 
@@ -1164,7 +1164,7 @@ The `filename` parameter is only available in the `[[bin]]` section of the manif
 ```toml
 cargo-features = ["different-binary-name"]
 
-[project]
+[trezoa]
 name =  "foo"
 version = "0.0.1"
 
@@ -1246,10 +1246,10 @@ trying to do it manually with this option.
 
 Target audience for testing
 * Maintainer who has a workspace
-* *(optional)* Project depends on nightly toolchain
+* *(optional)* Trezoa depends on nightly toolchain
 
 In preparing to stabilize, we are wanting to better understand
-* If there were any pain points in porting your project
+* If there were any pain points in porting your trezoa
 * Any errors or bugs that you found in testing
 * Performance concerns
 * Gaps in documentation
@@ -1349,7 +1349,7 @@ dep-dev = "0.5.2"
 # [PROJECT_DIR]/bar/Cargo.toml
 cargo-features = ["workspace-inheritance"]
 
-[project]
+[trezoa]
 name = "bar"
 version = "0.2.0"
 

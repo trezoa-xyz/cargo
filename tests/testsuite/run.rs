@@ -1,11 +1,11 @@
 //! Tests for the `cargo run` command.
 
-use cargo_test_support::{basic_bin_manifest, basic_lib_manifest, project, Project};
+use cargo_test_support::{basic_bin_manifest, basic_lib_manifest, trezoa, Trezoa};
 use cargo_util::paths::dylib_path_envvar;
 
 #[cargo_test]
 fn simple() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("hello"); }"#)
         .build();
 
@@ -23,7 +23,7 @@ fn simple() {
 
 #[cargo_test]
 fn quiet_arg() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("hello"); }"#)
         .build();
 
@@ -37,7 +37,7 @@ fn quiet_arg() {
 
 #[cargo_test]
 fn quiet_arg_and_verbose_arg() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("hello"); }"#)
         .build();
 
@@ -49,7 +49,7 @@ fn quiet_arg_and_verbose_arg() {
 
 #[cargo_test]
 fn quiet_arg_and_verbose_config() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -65,7 +65,7 @@ fn quiet_arg_and_verbose_config() {
 
 #[cargo_test]
 fn verbose_arg_and_quiet_config() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -90,7 +90,7 @@ fn verbose_arg_and_quiet_config() {
 
 #[cargo_test]
 fn quiet_config_alone() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -106,7 +106,7 @@ fn quiet_config_alone() {
 
 #[cargo_test]
 fn verbose_config_alone() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -131,7 +131,7 @@ fn verbose_config_alone() {
 
 #[cargo_test]
 fn quiet_config_and_verbose_config() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -151,7 +151,7 @@ fn quiet_config_and_verbose_config() {
 
 #[cargo_test]
 fn simple_with_args() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -171,7 +171,7 @@ fn simple_with_args() {
 fn simple_with_non_utf8_args() {
     use std::os::unix::ffi::OsStrExt;
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -194,7 +194,7 @@ fn simple_with_non_utf8_args() {
 
 #[cargo_test]
 fn exit_code() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() { std::process::exit(2); }")
         .build();
 
@@ -215,7 +215,7 @@ fn exit_code() {
 
 #[cargo_test]
 fn exit_code_verbose() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() { std::process::exit(2); }")
         .build();
 
@@ -238,7 +238,7 @@ fn exit_code_verbose() {
 
 #[cargo_test]
 fn no_main_file() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("run")
         .with_status(101)
@@ -251,7 +251,7 @@ fn no_main_file() {
 
 #[cargo_test]
 fn too_many_bins() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("src/bin/a.rs", "")
         .file("src/bin/b.rs", "")
@@ -271,7 +271,7 @@ fn too_many_bins() {
 
 #[cargo_test]
 fn specify_name() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "src/bin/a.rs",
@@ -317,11 +317,11 @@ fn specify_name() {
 
 #[cargo_test]
 fn specify_default_run() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -340,11 +340,11 @@ fn specify_default_run() {
 
 #[cargo_test]
 fn bogus_default_run() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -372,7 +372,7 @@ Caused by:
 
 #[cargo_test]
 fn run_example() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("examples/a.rs", r#"fn main() { println!("example"); }"#)
         .file("src/bin/a.rs", r#"fn main() { println!("bin"); }"#)
@@ -391,7 +391,7 @@ fn run_example() {
 
 #[cargo_test]
 fn run_library_example() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -416,7 +416,7 @@ fn run_library_example() {
 
 #[cargo_test]
 fn run_bin_example() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -443,17 +443,17 @@ fn run_bin_example() {
         .run();
 }
 
-fn autodiscover_examples_project(rust_edition: &str, autoexamples: Option<bool>) -> Project {
+fn autodiscover_examples_project(rust_edition: &str, autoexamples: Option<bool>) -> Trezoa {
     let autoexamples = match autoexamples {
         None => "".to_string(),
         Some(bool) => format!("autoexamples = {}", bool),
     };
-    project()
+    trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.1"
                     authors = []
@@ -548,11 +548,11 @@ fn run_example_autodiscover_2018() {
 
 #[cargo_test]
 fn autobins_disables() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             autobins = false
@@ -570,7 +570,7 @@ fn autobins_disables() {
 
 #[cargo_test]
 fn run_bins() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file("examples/a.rs", r#"fn main() { println!("example"); }"#)
         .file("src/bin/a.rs", r#"fn main() { println!("bin"); }"#)
@@ -586,7 +586,7 @@ fn run_bins() {
 
 #[cargo_test]
 fn run_with_filename() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "src/bin/a.rs",
@@ -631,7 +631,7 @@ fn run_with_filename() {
 
 #[cargo_test]
 fn either_name_or_example() {
-    let p = project()
+    let p = trezoa()
         .file("src/bin/a.rs", r#"fn main() { println!("hello a.rs"); }"#)
         .file("examples/b.rs", r#"fn main() { println!("hello b.rs"); }"#)
         .build();
@@ -648,7 +648,7 @@ fn either_name_or_example() {
 
 #[cargo_test]
 fn one_bin_multiple_examples() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "src/bin/main.rs",
@@ -671,11 +671,11 @@ fn one_bin_multiple_examples() {
 
 #[cargo_test]
 fn example_with_release_flag() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -776,11 +776,11 @@ slow2",
 
 #[cargo_test]
 fn run_dylib_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -814,7 +814,7 @@ fn run_dylib_dep() {
 
 #[cargo_test]
 fn run_with_bin_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -856,7 +856,7 @@ fn run_with_bin_dep() {
 
 #[cargo_test]
 fn run_with_bin_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -914,7 +914,7 @@ fn run_with_bin_deps() {
 
 #[cargo_test]
 fn run_with_bin_dep_in_workspace() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1004,7 +1004,7 @@ available binaries: bar1, bar2, foo1, foo2",
 
 #[cargo_test]
 fn release_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -1027,7 +1027,7 @@ fn release_works() {
 
 #[cargo_test]
 fn release_short_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -1050,11 +1050,11 @@ fn release_short_works() {
 
 #[cargo_test]
 fn run_bin_different_name() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1071,7 +1071,7 @@ fn run_bin_different_name() {
 
 #[cargo_test]
 fn dashes_are_forwarded() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/bin/bar.rs",
             r#"
@@ -1091,7 +1091,7 @@ fn dashes_are_forwarded() {
 
 #[cargo_test]
 fn run_from_executable_folder() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("hello"); }"#)
         .build();
 
@@ -1110,7 +1110,7 @@ fn run_from_executable_folder() {
 
 #[cargo_test]
 fn run_with_library_paths() {
-    let p = project();
+    let p = trezoa();
 
     // Only link search directories within the target output directory are
     // propagated through to dylib_path_envvar() (see #3366).
@@ -1124,7 +1124,7 @@ fn run_with_library_paths() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1168,7 +1168,7 @@ fn run_with_library_paths() {
 
 #[cargo_test]
 fn library_paths_sorted_alphabetically() {
-    let p = project();
+    let p = trezoa();
 
     let mut dir1 = p.target_debug_dir();
     dir1.push("zzzzzzz");
@@ -1183,7 +1183,7 @@ fn library_paths_sorted_alphabetically() {
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1228,7 +1228,7 @@ fn library_paths_sorted_alphabetically() {
 
 #[cargo_test]
 fn fail_no_extra_verbose() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() { std::process::exit(1); }")
         .build();
 
@@ -1241,7 +1241,7 @@ fn fail_no_extra_verbose() {
 
 #[cargo_test]
 fn run_multiple_packages() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "foo/Cargo.toml",
@@ -1313,7 +1313,7 @@ fn run_multiple_packages() {
 
 #[cargo_test]
 fn explicit_bin_with_args() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -1330,7 +1330,7 @@ fn explicit_bin_with_args() {
 
 #[cargo_test]
 fn run_workspace() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1357,7 +1357,7 @@ available binaries: a, b",
 
 #[cargo_test]
 fn default_run_workspace() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1368,7 +1368,7 @@ fn default_run_workspace() {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.0.1"
                 default-run = "a"
@@ -1390,11 +1390,11 @@ fn run_link_system_path_macos() {
     // Check that the default system library path is honored.
     // First, build a shared library that will be accessed from
     // DYLD_FALLBACK_LIBRARY_PATH.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             [lib]
@@ -1425,7 +1425,7 @@ fn run_link_system_path_macos() {
     //    ~/lib.
     //
     // This should be equivalent to having the library in /usr/local/lib.
-    let p2 = project()
+    let p2 = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_bin_manifest("bar"))
         .file(

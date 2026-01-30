@@ -2,7 +2,7 @@
 //!
 //! See `cargo_test_support::cross_compile` for more detail.
 
-use cargo_test_support::{basic_bin_manifest, basic_manifest, cross_compile, project};
+use cargo_test_support::{basic_bin_manifest, basic_manifest, cross_compile, trezoa};
 use cargo_test_support::{is_nightly, rustc_host};
 
 #[cargo_test]
@@ -11,7 +11,7 @@ fn simple_cross() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -62,7 +62,7 @@ fn simple_cross_config() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -123,7 +123,7 @@ fn simple_deps() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -138,7 +138,7 @@ fn simple_deps() {
         )
         .file("src/main.rs", "extern crate bar; fn main() { bar::bar(); }")
         .build();
-    let _p2 = project()
+    let _p2 = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file("src/lib.rs", "pub fn bar() {}")
@@ -164,7 +164,7 @@ fn per_crate_target_test(
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -259,7 +259,7 @@ fn workspace_with_multiple_targets() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -363,7 +363,7 @@ fn linker() {
     }
 
     let target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -419,7 +419,7 @@ fn plugin_with_extra_dylib_dep() {
         return;
     }
 
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -442,7 +442,7 @@ fn plugin_with_extra_dylib_dep() {
             "#,
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file(
             "Cargo.toml",
@@ -477,7 +477,7 @@ fn plugin_with_extra_dylib_dep() {
             "#,
         )
         .build();
-    let _baz = project()
+    let _baz = trezoa()
         .at("baz")
         .file(
             "Cargo.toml",
@@ -505,11 +505,11 @@ fn cross_tests() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 authors = []
                 version = "0.0.0"
@@ -568,7 +568,7 @@ fn no_cross_doctests() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -671,7 +671,7 @@ fn simple_cargo_run() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             &format!(
@@ -697,7 +697,7 @@ fn cross_with_a_build_script() {
     }
 
     let target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -760,7 +760,7 @@ fn build_script_needed_for_host_and_target() {
 
     let target = cross_compile::alternate();
     let host = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -868,7 +868,7 @@ fn build_deps_for_the_right_arch() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -911,7 +911,7 @@ fn build_script_only_host() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -961,7 +961,7 @@ fn plugin_build_script_right_arch() {
     if cross_compile::disabled() {
         return;
     }
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1002,7 +1002,7 @@ fn build_script_with_platform_specific_dependencies() {
 
     let target = cross_compile::alternate();
     let host = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1075,7 +1075,7 @@ fn platform_specific_dependencies_do_not_leak() {
 
     let target = cross_compile::alternate();
     let host = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1129,7 +1129,7 @@ fn platform_specific_variables_reflected_in_build_scripts() {
 
     let target = cross_compile::alternate();
     let host = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1217,7 +1217,7 @@ fn cross_test_dylib() {
 
     let target = cross_compile::alternate();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1307,7 +1307,7 @@ fn doctest_xcompile_linker() {
     }
 
     let target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(

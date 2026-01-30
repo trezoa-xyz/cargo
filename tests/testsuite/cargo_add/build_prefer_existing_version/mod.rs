@@ -1,16 +1,16 @@
 use cargo_test_support::compare::assert;
 use cargo_test_support::prelude::*;
-use cargo_test_support::Project;
+use cargo_test_support::Trezoa;
 
 use crate::cargo_add::init_alt_registry;
 
 #[cargo_test]
 fn build_prefer_existing_version() {
     init_alt_registry();
-    let project =
-        Project::from_template("tests/testsuite/cargo_add/build_prefer_existing_version/in");
-    let project_root = project.root();
-    let cwd = &project_root;
+    let trezoa =
+        Trezoa::from_template("tests/testsuite/cargo_add/build_prefer_existing_version/in");
+    let trezoa_root = trezoa.root();
+    let cwd = &trezoa_root;
 
     snapbox::cmd::Command::cargo()
         .arg("add")
@@ -23,6 +23,6 @@ fn build_prefer_existing_version() {
 
     assert().subset_matches(
         "tests/testsuite/cargo_add/build_prefer_existing_version/out",
-        &project_root,
+        &trezoa_root,
     );
 }

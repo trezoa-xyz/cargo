@@ -277,7 +277,7 @@ approach has drawbacks:
 * versions of the linked Cargo library may be different from the Cargo binary
 
 Instead, it is encouraged to use the CLI interface to drive Cargo. The [`cargo
-metadata`] command can be used to obtain information about the current project
+metadata`] command can be used to obtain information about the current trezoa
 (the [`cargo_metadata`] crate provides a Rust interface to this command).
 
 [`cargo metadata`]: ../commands/cargo-metadata.md

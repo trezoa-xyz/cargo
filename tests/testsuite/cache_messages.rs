@@ -2,7 +2,7 @@
 
 use super::messages::raw_rustc_output;
 use cargo_test_support::tools;
-use cargo_test_support::{basic_manifest, is_coarse_mtime, project, registry::Package, sleep_ms};
+use cargo_test_support::{basic_manifest, is_coarse_mtime, trezoa, registry::Package, sleep_ms};
 
 fn as_str(bytes: &[u8]) -> &str {
     std::str::from_utf8(bytes).expect("valid utf-8")
@@ -11,7 +11,7 @@ fn as_str(bytes: &[u8]) -> &str {
 #[cargo_test]
 fn simple() {
     // A simple example that generates two warnings (unused functions).
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "
@@ -44,7 +44,7 @@ fn simple() {
 // same as `simple`, except everything is using the short format
 #[cargo_test]
 fn simple_short() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "
@@ -74,7 +74,7 @@ fn simple_short() {
 #[cargo_test]
 fn color() {
     // Check enabling/disabling color.
-    let p = project().file("src/lib.rs", "fn a() {}").build();
+    let p = trezoa().file("src/lib.rs", "fn a() {}").build();
 
     // Hack for issue in fwdansi 1.1. It is squashing multiple resets
     // into a single reset.
@@ -123,7 +123,7 @@ fn color() {
 #[cargo_test]
 fn cached_as_json() {
     // Check that cached JSON output is the same.
-    let p = project().file("src/lib.rs", "fn a() {}").build();
+    let p = trezoa().file("src/lib.rs", "fn a() {}").build();
 
     // Grab the non-cached output, feature disabled.
     // NOTE: When stabilizing, this will need to be redone.
@@ -156,7 +156,7 @@ fn cached_as_json() {
 #[cargo_test]
 fn clears_cache_after_fix() {
     // Make sure the cache is invalidated when there is no output.
-    let p = project().file("src/lib.rs", "fn asdf() {}").build();
+    let p = trezoa().file("src/lib.rs", "fn asdf() {}").build();
     // Fill the cache.
     p.cargo("check").with_stderr_contains("[..]asdf[..]").run();
     let cpath = p
@@ -200,7 +200,7 @@ fn clears_cache_after_fix() {
 #[cargo_test]
 fn rustdoc() {
     // Create a warning in rustdoc.
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "
@@ -234,7 +234,7 @@ fn rustdoc() {
 #[cargo_test]
 fn fix() {
     // Make sure `fix` is not broken by caching.
-    let p = project().file("src/lib.rs", "pub fn try() {}").build();
+    let p = trezoa().file("src/lib.rs", "pub fn try() {}").build();
 
     p.cargo("fix --edition --allow-no-vcs").run();
 
@@ -248,7 +248,7 @@ fn very_verbose() {
         .file("src/lib.rs", "fn not_used() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -281,7 +281,7 @@ fn doesnt_create_extra_files() {
         .file("src/lib.rs", "fn unused() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -321,7 +321,7 @@ fn doesnt_create_extra_files() {
 #[cargo_test]
 fn replay_non_json() {
     // Handles non-json output.
-    let rustc = project()
+    let rustc = trezoa()
         .at("rustc")
         .file("Cargo.toml", &basic_manifest("rustc_alt", "1.0.0"))
         .file(
@@ -339,7 +339,7 @@ fn replay_non_json() {
         )
         .build();
     rustc.cargo("build").run();
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("check")
         .env("RUSTC", rustc.bin("rustc_alt"))
         .with_stderr(
@@ -370,7 +370,7 @@ fn caching_large_output() {
     // This is an arbitrary amount that is greater than the 100 used in
     // job_queue. This is here to check for deadlocks or any other problems.
     const COUNT: usize = 250;
-    let rustc = project()
+    let rustc = trezoa()
         .at("rustc")
         .file("Cargo.toml", &basic_manifest("rustc_alt", "1.0.0"))
         .file(
@@ -400,7 +400,7 @@ fn caching_large_output() {
     }
 
     rustc.cargo("build").run();
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("check")
         .env("RUSTC", rustc.bin("rustc_alt"))
         .with_stderr(&format!(
@@ -427,7 +427,7 @@ fn caching_large_output() {
 
 #[cargo_test]
 fn rustc_workspace_wrapper() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "pub fn f() { assert!(true); }\n\
@@ -471,7 +471,7 @@ fn rustc_workspace_wrapper() {
 fn wacky_hashless_fingerprint() {
     // On Windows, executables don't have hashes. This checks for a bad
     // assumption that caused bad caching.
-    let p = project()
+    let p = trezoa()
         .file("src/bin/a.rs", "fn main() { let unused = 1; }")
         .file("src/bin/b.rs", "fn main() {}")
         .build();

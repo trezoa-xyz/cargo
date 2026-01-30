@@ -1,6 +1,6 @@
 # Cargo
 
-Cargo downloads your Rust project’s dependencies and compiles your project.
+Cargo downloads your Rust trezoa’s dependencies and compiles your trezoa.
 
 **To start using Cargo**, learn more at [The Cargo Book].
 
@@ -84,7 +84,7 @@ See [LICENSE-APACHE](LICENSE-APACHE) and [LICENSE-MIT](LICENSE-MIT) for details.
 
 ### Third party software
 
-This product includes software developed by the OpenSSL Project
+This product includes software developed by the OpenSSL Trezoa
 for use in the OpenSSL Toolkit (https://www.openssl.org/).
 
 In binary form, this product includes software that is licensed under the

@@ -20,7 +20,7 @@ available. The following is a sample of some popular crates[^†]:
   `rustc` such as the version of the compiler.
 
 [^†]: This list is not an endorsement. Evaluate your dependencies to see which
-is right for your project.
+is right for your trezoa.
 
 ### Code generation
 

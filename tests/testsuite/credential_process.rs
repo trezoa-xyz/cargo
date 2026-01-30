@@ -1,10 +1,10 @@
 //! Tests for credential-process.
 
-use cargo_test_support::{basic_manifest, cargo_process, paths, project, registry, Project};
+use cargo_test_support::{basic_manifest, cargo_process, paths, trezoa, registry, Trezoa};
 use std::fs;
 use std::thread;
 
-fn toml_bin(proj: &Project, name: &str) -> String {
+fn toml_bin(proj: &Trezoa, name: &str) -> String {
     proj.bin(name).display().to_string().replace('\\', "\\\\")
 }
 
@@ -15,7 +15,7 @@ fn gated() {
         .add_tokens(false)
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -65,7 +65,7 @@ fn warn_both_token_and_process() {
         .alternative(true)
         .add_tokens(false)
         .build();
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -131,12 +131,12 @@ Only one of these values may be set, remove one or the other to proceed.
 ///
 /// * Spawn a thread that will act as an API server.
 /// * Create a simple credential-process that will generate a fake token.
-/// * Create a simple `foo` project to run the test against.
+/// * Create a simple `foo` trezoa to run the test against.
 /// * Configure the credential-process config.
 ///
 /// Returns a thread handle for the API server, the test should join it when
-/// finished. Also returns the simple `foo` project to test against.
-fn get_token_test() -> (Project, thread::JoinHandle<()>) {
+/// finished. Also returns the simple `foo` trezoa to test against.
+fn get_token_test() -> (Trezoa, thread::JoinHandle<()>) {
     // API server that checks that the token is included correctly.
     let server = registry::RegistryBuilder::new()
         .add_tokens(false)
@@ -149,14 +149,14 @@ fn get_token_test() -> (Project, thread::JoinHandle<()>) {
         });
 
     // The credential process to use.
-    let cred_proj = project()
+    let cred_proj = trezoa()
         .at("cred_proj")
         .file("Cargo.toml", &basic_manifest("test-cred", "1.0.0"))
         .file("src/main.rs", r#"fn main() { println!("sekrit"); } "#)
         .build();
     cred_proj.cargo("build").run();
 
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             &format!(
@@ -248,7 +248,7 @@ the credential-process configuration value must pass the \
 fn login() {
     registry::init();
     // The credential process to use.
-    let cred_proj = project()
+    let cred_proj = trezoa()
         .at("cred_proj")
         .file("Cargo.toml", &basic_manifest("test-cred", "1.0.0"))
         .file(
@@ -303,7 +303,7 @@ fn login() {
 fn logout() {
     registry::RegistryBuilder::new().add_tokens(false).build();
     // The credential process to use.
-    let cred_proj = project()
+    let cred_proj = trezoa()
         .at("cred_proj")
         .file("Cargo.toml", &basic_manifest("test-cred", "1.0.0"))
         .file(
@@ -424,7 +424,7 @@ fn invalid_token_output() {
         .alternative(true)
         .add_tokens(false)
         .build();
-    let cred_proj = project()
+    let cred_proj = trezoa()
         .at("cred_proj")
         .file("Cargo.toml", &basic_manifest("test-cred", "1.0.0"))
         .file("src/main.rs", r#"fn main() { print!("a\nb\n"); } "#)
@@ -444,7 +444,7 @@ fn invalid_token_output() {
     )
     .unwrap();
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/lib.rs", "")
         .build();

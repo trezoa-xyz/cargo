@@ -2,7 +2,7 @@
 //!
 //! Note: Some tests are located in the resolver-tests package.
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry::Package;
 
 // Ensure that the "-Z minimal-versions" CLI option works and the minimal
@@ -12,7 +12,7 @@ fn minimal_version_cli() {
     Package::new("dep", "1.0.0").publish();
     Package::new("dep", "1.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

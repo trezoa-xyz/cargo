@@ -4,7 +4,7 @@ use std::fs::File;
 
 use cargo_test_support::registry::Package;
 use cargo_test_support::{
-    basic_manifest, cargo_process, git, paths, project, publish::validate_crate_contents,
+    basic_manifest, cargo_process, git, paths, trezoa, publish::validate_crate_contents,
 };
 
 fn pl_manifest(name: &str, version: &str, extra: &str) -> String {
@@ -28,7 +28,7 @@ fn pl_manifest(name: &str, version: &str, extra: &str) -> String {
 
 #[cargo_test]
 fn removed() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -65,7 +65,7 @@ Caused by:
 
 #[cargo_test]
 fn package_lockfile() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &pl_manifest("foo", "0.0.1", ""))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -104,7 +104,7 @@ src/main.rs
 
 #[cargo_test]
 fn package_lockfile_git_repo() {
-    // Create a Git repository containing a minimal Rust project.
+    // Create a Git repository containing a minimal Rust trezoa.
     let g = git::repo(&paths::root().join("foo"))
         .file("Cargo.toml", &pl_manifest("foo", "0.0.1", ""))
         .file("src/main.rs", "fn main() {}")
@@ -142,7 +142,7 @@ src/main.rs
 
 #[cargo_test]
 fn no_lock_file_with_library() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &pl_manifest("foo", "0.0.1", ""))
         .file("src/lib.rs", "")
         .build();
@@ -160,7 +160,7 @@ fn no_lock_file_with_library() {
 
 #[cargo_test]
 fn lock_file_and_workspace() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -192,7 +192,7 @@ fn note_resolve_changes() {
     // `patched` is [patch]ed.
     Package::new("patched", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &pl_manifest(
@@ -241,7 +241,7 @@ fn note_resolve_changes() {
 fn outdated_lock_version_change_does_not_warn() {
     // If the version of the package being packaged changes, but Cargo.lock is
     // not updated, don't bother warning about it.
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &pl_manifest("foo", "0.1.0", ""))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -261,7 +261,7 @@ fn no_warn_workspace_extras() {
     Package::new("dep1", "1.0.0").publish();
     Package::new("dep2", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -309,7 +309,7 @@ fn no_warn_workspace_extras() {
 #[cargo_test]
 fn warn_package_with_yanked() {
     Package::new("bar", "0.1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &pl_manifest(

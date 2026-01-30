@@ -5,7 +5,7 @@ use cargo_test_support::compare::assert_match_exact;
 use cargo_test_support::paths::{self, CargoPathExt};
 use cargo_test_support::registry::Package;
 use cargo_test_support::{
-    basic_bin_manifest, basic_manifest, is_nightly, main_file, project, rustc_host, Project,
+    basic_bin_manifest, basic_manifest, is_nightly, main_file, trezoa, rustc_host, Trezoa,
 };
 use filetime::FileTime;
 use std::fs;
@@ -14,8 +14,8 @@ use std::str;
 
 // Helper for testing dep-info files in the fingerprint dir.
 #[track_caller]
-fn assert_deps(project: &Project, fingerprint: &str, test_cb: impl Fn(&Path, &[(u8, &str)])) {
-    let mut files = project
+fn assert_deps(trezoa: &Trezoa, fingerprint: &str, test_cb: impl Fn(&Path, &[(u8, &str)])) {
+    let mut files = trezoa
         .glob(fingerprint)
         .map(|f| f.expect("unwrap glob result"))
         // Filter out `.json` entries.
@@ -57,8 +57,8 @@ fn assert_deps(project: &Project, fingerprint: &str, test_cb: impl Fn(&Path, &[(
     }
 }
 
-fn assert_deps_contains(project: &Project, fingerprint: &str, expected: &[(u8, &str)]) {
-    assert_deps(project, fingerprint, |info_path, entries| {
+fn assert_deps_contains(trezoa: &Trezoa, fingerprint: &str, expected: &[(u8, &str)]) {
+    assert_deps(trezoa, fingerprint, |info_path, entries| {
         for (e_kind, e_path) in expected {
             let pattern = glob::Pattern::new(e_path).unwrap();
             let count = entries
@@ -77,7 +77,7 @@ fn assert_deps_contains(project: &Project, fingerprint: &str, expected: &[(u8, &
 
 #[cargo_test]
 fn build_dep_info() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -105,7 +105,7 @@ fn build_dep_info() {
 
 #[cargo_test]
 fn build_dep_info_lib() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -130,7 +130,7 @@ fn build_dep_info_lib() {
 
 #[cargo_test]
 fn build_dep_info_rlib() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -154,7 +154,7 @@ fn build_dep_info_rlib() {
 
 #[cargo_test]
 fn build_dep_info_dylib() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -178,7 +178,7 @@ fn build_dep_info_dylib() {
 
 #[cargo_test]
 fn dep_path_inside_target_has_correct_path() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("a"))
         .file("target/debug/blah", "")
         .file(
@@ -214,7 +214,7 @@ fn dep_path_inside_target_has_correct_path() {
 
 #[cargo_test]
 fn no_rewrite_if_no_change() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("build").run();
     let dep_info = p.root().join("target/debug/libfoo.d");
@@ -247,7 +247,7 @@ fn relative_depinfo_paths_ws() {
         .file("src/lib.rs", "pub fn f() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         /*********** Workspace ***********/
         .file(
             "Cargo.toml",
@@ -256,7 +256,7 @@ fn relative_depinfo_paths_ws() {
             members = ["foo"]
             "#,
         )
-        /*********** Main Project ***********/
+        /*********** Main Trezoa ***********/
         .file(
             "foo/Cargo.toml",
             r#"
@@ -385,8 +385,8 @@ fn relative_depinfo_paths_no_ws() {
         .file("src/lib.rs", "pub fn f() {}")
         .publish();
 
-    let p = project()
-        /*********** Main Project ***********/
+    let p = trezoa()
+        /*********** Main Trezoa ***********/
         .file(
             "Cargo.toml",
             r#"
@@ -500,7 +500,7 @@ fn reg_dep_source_not_tracked() {
         .file("src/lib.rs", "pub fn f() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -546,7 +546,7 @@ fn canonical_path() {
         .file("src/lib.rs", "pub fn f() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -590,7 +590,7 @@ fn non_local_build_script() {
         )
         .file("src/lib.rs", "")
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

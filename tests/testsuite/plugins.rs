@@ -1,6 +1,6 @@
 //! Tests for rustc plugins.
 
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 use cargo_test_support::{is_nightly, rustc_host};
 
 #[cargo_test]
@@ -10,7 +10,7 @@ fn plugin_to_the_max() {
         return;
     }
 
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -46,7 +46,7 @@ fn plugin_to_the_max() {
             "#,
         )
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file(
             "Cargo.toml",
@@ -81,7 +81,7 @@ fn plugin_to_the_max() {
             "#,
         )
         .build();
-    let _baz = project()
+    let _baz = trezoa()
         .at("baz")
         .file(
             "Cargo.toml",
@@ -110,7 +110,7 @@ fn plugin_with_dynamic_native_dependency() {
         return;
     }
 
-    let build = project()
+    let build = trezoa()
         .at("builder")
         .file(
             "Cargo.toml",
@@ -128,7 +128,7 @@ fn plugin_with_dynamic_native_dependency() {
         .file("src/lib.rs", "#[no_mangle] pub extern fn foo() {}")
         .build();
 
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -216,7 +216,7 @@ fn plugin_with_dynamic_native_dependency() {
 
 #[cargo_test]
 fn plugin_integration() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -242,7 +242,7 @@ fn plugin_integration() {
 
 #[cargo_test]
 fn doctest_a_plugin() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -280,7 +280,7 @@ fn doctest_a_plugin() {
 fn native_plugin_dependency_with_custom_linker() {
     let target = rustc_host();
 
-    let _foo = project()
+    let _foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -296,7 +296,7 @@ fn native_plugin_dependency_with_custom_linker() {
         .file("src/lib.rs", "")
         .build();
 
-    let bar = project()
+    let bar = trezoa()
         .at("bar")
         .file(
             "Cargo.toml",
@@ -342,7 +342,7 @@ fn panic_abort_plugins() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -390,7 +390,7 @@ fn shared_panic_abort_plugins() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

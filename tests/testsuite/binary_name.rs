@@ -1,15 +1,15 @@
 use cargo_test_support::install::{
     assert_has_installed_exe, assert_has_not_installed_exe, cargo_home,
 };
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 
 #[cargo_test]
 fn gated() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name =  "foo"
                 version = "0.0.1"
 
@@ -37,14 +37,14 @@ fn gated() {
 // 3. Fingerprinting works
 // 4. `cargo clean` command works
 fn binary_name1() {
-    // Create the project.
-    let p = project()
+    // Create the trezoa.
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
                 cargo-features = ["different-binary-name"]
 
-                [project]
+                [trezoa]
                 name =  "foo"
                 version = "0.0.1"
 
@@ -115,14 +115,14 @@ fn binary_name1() {
 // 2. Check `cargo test`
 // 3. Check `cargo install/uninstall`
 fn binary_name2() {
-    // Create the project.
-    let p = project()
+    // Create the trezoa.
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
                 cargo-features = ["different-binary-name"]
 
-                [project]
+                [trezoa]
                 name =  "foo"
                 version = "0.0.1"
 
@@ -198,13 +198,13 @@ fn binary_name2() {
 
 #[cargo_test]
 fn check_env_vars() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
                 cargo-features = ["different-binary-name"]
 
-                [project]
+                [trezoa]
                 name =  "foo"
                 version = "0.0.1"
 
@@ -247,14 +247,14 @@ fn check_env_vars() {
 
 #[cargo_test]
 fn check_msg_format_json() {
-    // Create the project.
-    let p = project()
+    // Create the trezoa.
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
                 cargo-features = ["different-binary-name"]
 
-                [project]
+                [trezoa]
                 name =  "foo"
                 version = "0.0.1"
 

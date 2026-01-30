@@ -252,7 +252,7 @@
 //!   hash.
 //!
 //! * Absolute path names. We strive to maintain a property where if you rename
-//!   a project directory Cargo will continue to preserve all build artifacts
+//!   a trezoa directory Cargo will continue to preserve all build artifacts
 //!   and reuse the cache. This means that we can't ever hash an absolute path
 //!   name. Instead we always hash relative path names and the "root" is passed
 //!   in at runtime dynamically. Some of this is best effort, but the general
@@ -399,7 +399,7 @@ pub fn prepare_target(cx: &mut Context<'_, '_>, unit: &Unit, force: bool) -> Car
 
     // Clear out the old fingerprint file if it exists. This protects when
     // compilation is interrupted leaving a corrupt file. For example, a
-    // project with a lib.rs and integration test (two units):
+    // trezoa with a lib.rs and integration test (two units):
     //
     // 1. Build the library and integration test.
     // 2. Make a change to lib.rs (NOT the integration test).
@@ -1154,7 +1154,7 @@ impl DepFingerprint {
     fn new(cx: &mut Context<'_, '_>, parent: &Unit, dep: &UnitDep) -> CargoResult<DepFingerprint> {
         let fingerprint = calculate(cx, &dep.unit)?;
         // We need to be careful about what we hash here. We have a goal of
-        // supporting renaming a project directory and not rebuilding
+        // supporting renaming a trezoa directory and not rebuilding
         // everything. To do that, however, we need to make sure that the cwd
         // doesn't make its way into any hashes, and one source of that is the
         // `SourceId` for `path` packages.
@@ -1369,7 +1369,7 @@ fn calculate_run_custom_build(cx: &mut Context<'_, '_>, unit: &Unit) -> CargoRes
             const IO_ERR_MESSAGE: &str = "\
 An I/O error happened. Please make sure you can access the file.
 
-By default, if your project contains a build script, cargo scans all files in
+By default, if your trezoa contains a build script, cargo scans all files in
 it to determine whether a rebuild is needed. If you don't expect to access the 
 file, specify `rerun-if-changed` in your build script.
 See https://doc.rust-lang.org/cargo/reference/build-scripts.html#rerun-if-changed for more information.";

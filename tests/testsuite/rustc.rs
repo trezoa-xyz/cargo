@@ -1,6 +1,6 @@
 //! Tests for the `cargo rustc` command.
 
-use cargo_test_support::{basic_bin_manifest, basic_lib_manifest, basic_manifest, project};
+use cargo_test_support::{basic_bin_manifest, basic_lib_manifest, basic_manifest, trezoa};
 
 const CARGO_RUSTC_ERROR: &str =
     "[ERROR] extra arguments to `rustc` can only be passed to one target, consider filtering
@@ -8,7 +8,7 @@ the package by passing, e.g., `--lib` or `--bin NAME` to specify a single target
 
 #[cargo_test]
 fn build_lib_for_foo() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("src/lib.rs", r#" "#)
         .build();
@@ -30,7 +30,7 @@ fn build_lib_for_foo() {
 
 #[cargo_test]
 fn lib() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("src/lib.rs", r#" "#)
         .build();
@@ -53,7 +53,7 @@ fn lib() {
 
 #[cargo_test]
 fn build_main_and_allow_unstable_options() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("src/lib.rs", r#" "#)
         .build();
@@ -84,7 +84,7 @@ fn build_main_and_allow_unstable_options() {
 
 #[cargo_test]
 fn fails_when_trying_to_build_main_and_lib_with_args() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("src/lib.rs", r#" "#)
         .build();
@@ -97,7 +97,7 @@ fn fails_when_trying_to_build_main_and_lib_with_args() {
 
 #[cargo_test]
 fn build_with_args_to_one_of_multiple_binaries() {
-    let p = project()
+    let p = trezoa()
         .file("src/bin/foo.rs", "fn main() {}")
         .file("src/bin/bar.rs", "fn main() {}")
         .file("src/bin/baz.rs", "fn main() {}")
@@ -121,7 +121,7 @@ fn build_with_args_to_one_of_multiple_binaries() {
 
 #[cargo_test]
 fn fails_with_args_to_all_binaries() {
-    let p = project()
+    let p = trezoa()
         .file("src/bin/foo.rs", "fn main() {}")
         .file("src/bin/bar.rs", "fn main() {}")
         .file("src/bin/baz.rs", "fn main() {}")
@@ -136,7 +136,7 @@ fn fails_with_args_to_all_binaries() {
 
 #[cargo_test]
 fn fails_with_crate_type_and_without_unstable_options() {
-    let p = project().file("src/lib.rs", r#" "#).build();
+    let p = trezoa().file("src/lib.rs", r#" "#).build();
 
     p.cargo("rustc --crate-type lib")
         .masquerade_as_nightly_cargo()
@@ -150,7 +150,7 @@ See https://github.com/rust-lang/cargo/issues/10083 for more information about t
 
 #[cargo_test]
 fn fails_with_crate_type_to_multi_binaries() {
-    let p = project()
+    let p = trezoa()
         .file("src/bin/foo.rs", "fn main() {}")
         .file("src/bin/bar.rs", "fn main() {}")
         .file("src/bin/baz.rs", "fn main() {}")
@@ -169,7 +169,7 @@ the package by passing, e.g., `--lib` or `--example` to specify a single target"
 
 #[cargo_test]
 fn fails_with_crate_type_to_multi_examples() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -203,7 +203,7 @@ the package by passing, e.g., `--lib` or `--example` to specify a single target"
 
 #[cargo_test]
 fn fails_with_crate_type_to_binary() {
-    let p = project().file("src/bin/foo.rs", "fn main() {}").build();
+    let p = trezoa().file("src/bin/foo.rs", "fn main() {}").build();
 
     p.cargo("rustc --crate-type lib -Zunstable-options")
         .masquerade_as_nightly_cargo()
@@ -217,7 +217,7 @@ Binaries, tests, and benchmarks are always the `bin` crate type",
 
 #[cargo_test]
 fn build_with_crate_type_for_foo() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("rustc -v --crate-type cdylib -Zunstable-options")
         .masquerade_as_nightly_cargo()
@@ -233,7 +233,7 @@ fn build_with_crate_type_for_foo() {
 
 #[cargo_test]
 fn build_with_crate_type_for_foo_with_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -273,7 +273,7 @@ fn build_with_crate_type_for_foo_with_deps() {
 
 #[cargo_test]
 fn build_with_crate_types_for_foo() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("rustc -v --crate-type lib,cdylib -Zunstable-options")
         .masquerade_as_nightly_cargo()
@@ -289,7 +289,7 @@ fn build_with_crate_types_for_foo() {
 
 #[cargo_test]
 fn build_with_crate_type_to_example() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -322,7 +322,7 @@ fn build_with_crate_type_to_example() {
 
 #[cargo_test]
 fn build_with_crate_types_to_example() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -355,7 +355,7 @@ fn build_with_crate_types_to_example() {
 
 #[cargo_test]
 fn build_with_crate_types_to_one_of_multi_examples() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -392,7 +392,7 @@ fn build_with_crate_types_to_one_of_multi_examples() {
 
 #[cargo_test]
 fn build_with_args_to_one_of_multiple_tests() {
-    let p = project()
+    let p = trezoa()
         .file("tests/foo.rs", r#" "#)
         .file("tests/bar.rs", r#" "#)
         .file("tests/baz.rs", r#" "#)
@@ -416,7 +416,7 @@ fn build_with_args_to_one_of_multiple_tests() {
 
 #[cargo_test]
 fn build_foo_with_bar_dependency() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -431,7 +431,7 @@ fn build_foo_with_bar_dependency() {
         )
         .file("src/main.rs", "extern crate bar; fn main() { bar::baz() }")
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file("src/lib.rs", "pub fn baz() {}")
@@ -452,7 +452,7 @@ fn build_foo_with_bar_dependency() {
 
 #[cargo_test]
 fn build_only_bar_dependency() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -467,7 +467,7 @@ fn build_only_bar_dependency() {
         )
         .file("src/main.rs", "extern crate bar; fn main() { bar::baz() }")
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file("src/lib.rs", "pub fn baz() {}")
@@ -486,7 +486,7 @@ fn build_only_bar_dependency() {
 
 #[cargo_test]
 fn targets_selected_default() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("rustc -v")
         // bin
         .with_stderr_contains(
@@ -508,7 +508,7 @@ fn targets_selected_default() {
 
 #[cargo_test]
 fn targets_selected_all() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("rustc -v --all-targets")
         // bin
         .with_stderr_contains(
@@ -525,7 +525,7 @@ fn targets_selected_all() {
 
 #[cargo_test]
 fn fail_with_multiple_packages() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -544,7 +544,7 @@ fn fail_with_multiple_packages() {
         .file("src/main.rs", "fn main() {}")
         .build();
 
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file(
@@ -557,7 +557,7 @@ fn fail_with_multiple_packages() {
         )
         .build();
 
-    let _baz = project()
+    let _baz = trezoa()
         .at("baz")
         .file("Cargo.toml", &basic_manifest("baz", "0.1.0"))
         .file(
@@ -583,7 +583,7 @@ error: The argument '--package [<SPEC>...]' was provided more than once, \
 
 #[cargo_test]
 fn fail_with_glob() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -603,7 +603,7 @@ fn fail_with_glob() {
 
 #[cargo_test]
 fn rustc_with_other_profile() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -635,7 +635,7 @@ fn rustc_with_other_profile() {
 #[cargo_test]
 fn rustc_fingerprint() {
     // Verify that the fingerprint includes the rustc args.
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .build();
@@ -682,7 +682,7 @@ fn rustc_fingerprint() {
 
 #[cargo_test]
 fn rustc_test_with_implicit_bin() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file(
             "src/main.rs",
@@ -717,7 +717,7 @@ fn rustc_test_with_implicit_bin() {
 
 #[cargo_test]
 fn rustc_with_print_cfg_single_target() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", r#"fn main() {} "#)
         .build();
@@ -738,7 +738,7 @@ fn rustc_with_print_cfg_single_target() {
 
 #[cargo_test]
 fn rustc_with_print_cfg_multiple_targets() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", r#"fn main() {} "#)
         .build();
@@ -765,7 +765,7 @@ fn rustc_with_print_cfg_multiple_targets() {
 
 #[cargo_test]
 fn rustc_with_print_cfg_rustflags_env_var() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", r#"fn main() {} "#)
         .build();
@@ -788,7 +788,7 @@ fn rustc_with_print_cfg_rustflags_env_var() {
 
 #[cargo_test]
 fn rustc_with_print_cfg_config_toml() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file(
             ".cargo/config.toml",

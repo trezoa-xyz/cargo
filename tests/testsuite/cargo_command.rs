@@ -10,7 +10,7 @@ use std::str;
 use cargo_test_support::registry::Package;
 use cargo_test_support::tools::echo_subcommand;
 use cargo_test_support::{
-    basic_bin_manifest, cargo_exe, cargo_process, paths, project, project_in_home,
+    basic_bin_manifest, cargo_exe, cargo_process, paths, trezoa, trezoa_in_home,
 };
 
 fn path() -> Vec<PathBuf> {
@@ -19,7 +19,7 @@ fn path() -> Vec<PathBuf> {
 
 #[cargo_test]
 fn list_commands_with_descriptions() {
-    let p = project().build();
+    let p = trezoa().build();
     p.cargo("--list")
         .with_stdout_contains(
             "    build                Compile a local package and all of its dependencies",
@@ -34,7 +34,7 @@ fn list_commands_with_descriptions() {
 
 #[cargo_test]
 fn list_builtin_aliases_with_descriptions() {
-    let p = project().build();
+    let p = trezoa().build();
     p.cargo("--list")
         .with_stdout_contains("    b                    alias: build")
         .with_stdout_contains("    c                    alias: check")
@@ -45,7 +45,7 @@ fn list_builtin_aliases_with_descriptions() {
 
 #[cargo_test]
 fn list_custom_aliases_with_descriptions() {
-    let p = project_in_home("proj")
+    let p = trezoa_in_home("proj")
         .file(
             &paths::home().join(".cargo").join("config"),
             r#"
@@ -64,7 +64,7 @@ fn list_custom_aliases_with_descriptions() {
 
 #[cargo_test]
 fn list_dedupe() {
-    let p = project()
+    let p = trezoa()
         .executable(Path::new("path-test-1").join("cargo-dupe"), "")
         .executable(Path::new("path-test-2").join("cargo-dupe"), "")
         .build();
@@ -82,7 +82,7 @@ fn list_dedupe() {
 
 #[cargo_test]
 fn list_command_looks_at_path() {
-    let proj = project()
+    let proj = trezoa()
         .executable(Path::new("path-test").join("cargo-1"), "")
         .build();
 
@@ -103,7 +103,7 @@ fn list_command_looks_at_path() {
 
 #[cargo_test]
 fn list_command_handles_known_external_commands() {
-    let p = project()
+    let p = trezoa()
         .executable(Path::new("path-test").join("cargo-fmt"), "")
         .build();
 
@@ -128,7 +128,7 @@ fn list_command_handles_known_external_commands() {
 
 #[cargo_test]
 fn list_command_resolves_symlinks() {
-    let proj = project()
+    let proj = trezoa()
         .symlink(cargo_exe(), Path::new("path-test").join("cargo-2"))
         .build();
 
@@ -313,7 +313,7 @@ fn cargo_subcommand_env() {
         cargo::CARGO_ENV
     );
 
-    let p = project()
+    let p = trezoa()
         .at("cargo-envtest")
         .file("Cargo.toml", &basic_bin_manifest("cargo-envtest"))
         .file("src/main.rs", &src)

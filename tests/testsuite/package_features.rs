@@ -2,14 +2,14 @@
 
 use super::features2::switch_to_resolver_2;
 use cargo_test_support::registry::{Dependency, Package};
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 use std::fmt::Write;
 
 #[cargo_test]
 fn virtual_no_default_features() {
     // --no-default-features in root of virtual workspace.
     Package::new("dep1", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -91,7 +91,7 @@ fn virtual_no_default_features() {
 
 #[cargo_test]
 fn virtual_typo_member_feature() {
-    project()
+    trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -118,7 +118,7 @@ fn virtual_typo_member_feature() {
 #[cargo_test]
 fn virtual_features() {
     // --features in root of virtual workspace.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -162,7 +162,7 @@ fn virtual_features() {
 #[cargo_test]
 fn virtual_with_specific() {
     // -p flags with --features in root of virtual.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -228,7 +228,7 @@ fn virtual_with_specific() {
 #[cargo_test]
 fn other_member_from_current() {
     // -p for another member while in the current directory.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -312,7 +312,7 @@ fn other_member_from_current() {
 
 #[cargo_test]
 fn feature_default_resolver() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -355,7 +355,7 @@ fn feature_default_resolver() {
 #[cargo_test]
 fn virtual_member_slash() {
     // member slash feature syntax
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -450,7 +450,7 @@ fn virtual_member_slash() {
 fn non_member() {
     // -p for a non-member
     Package::new("dep", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -501,7 +501,7 @@ fn non_member() {
 #[cargo_test]
 fn resolver1_member_features() {
     // --features member-name/feature-name with resolver="1"
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -576,7 +576,7 @@ fn non_member_feature() {
         s.push('\n');
         s
     };
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &make_toml("1", false))
         .file("src/lib.rs", "")
         .build();

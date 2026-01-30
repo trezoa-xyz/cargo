@@ -11,7 +11,7 @@ use cargo_test_support::cargo_process;
 use cargo_test_support::git;
 use cargo_test_support::install::{assert_has_installed_exe, cargo_home};
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_manifest, execs, project, slow_cpu_multiplier};
+use cargo_test_support::{basic_manifest, execs, trezoa, slow_cpu_multiplier};
 
 fn pkg(name: &str, vers: &str) {
     Package::new(name, vers)
@@ -21,7 +21,7 @@ fn pkg(name: &str, vers: &str) {
 
 #[cargo_test]
 fn multiple_installs() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file("a/Cargo.toml", &basic_manifest("foo", "0.0.0"))
         .file("a/src/main.rs", "fn main() {}")
@@ -79,7 +79,7 @@ fn concurrent_installs() {
 
 #[cargo_test]
 fn one_install_should_be_bad() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file("a/Cargo.toml", &basic_manifest("foo", "0.0.0"))
         .file("a/src/main.rs", "fn main() {}")
@@ -115,7 +115,7 @@ fn multiple_registry_fetches() {
     }
     pkg.publish();
 
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "a/Cargo.toml",
@@ -175,8 +175,8 @@ fn multiple_registry_fetches() {
 
 #[cargo_test]
 fn git_same_repo_different_tags() {
-    let a = git::new("dep", |project| {
-        project
+    let a = git::new("dep", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep", "0.5.0"))
             .file("src/lib.rs", "pub fn tag1() {}")
     });
@@ -189,7 +189,7 @@ fn git_same_repo_different_tags() {
     git::commit(&repo);
     git::tag(&repo, "tag2");
 
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "a/Cargo.toml",
@@ -249,13 +249,13 @@ fn git_same_repo_different_tags() {
 
 #[cargo_test]
 fn git_same_branch_different_revs() {
-    let a = git::new("dep", |project| {
-        project
+    let a = git::new("dep", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep", "0.5.0"))
             .file("src/lib.rs", "pub fn f1() {}")
     });
 
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "a/Cargo.toml",
@@ -328,7 +328,7 @@ fn git_same_branch_different_revs() {
 
 #[cargo_test]
 fn same_project() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("src/lib.rs", "");
     let p = p.build();
@@ -355,7 +355,7 @@ fn same_project() {
 #[cargo_test]
 #[cfg_attr(target_os = "windows", ignore)]
 fn killing_cargo_releases_the_lock() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -416,7 +416,7 @@ fn killing_cargo_releases_the_lock() {
 
 #[cargo_test]
 fn debug_release_ok() {
-    let p = project().file("src/main.rs", "fn main() {}");
+    let p = trezoa().file("src/main.rs", "fn main() {}");
     let p = p.build();
 
     p.cargo("build").run();
@@ -452,19 +452,19 @@ fn debug_release_ok() {
 
 #[cargo_test]
 fn no_deadlock_with_git_dependencies() {
-    let dep1 = git::new("dep1", |project| {
-        project
+    let dep1 = git::new("dep1", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep1", "0.5.0"))
             .file("src/lib.rs", "")
     });
 
-    let dep2 = git::new("dep2", |project| {
-        project
+    let dep2 = git::new("dep2", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep2", "0.5.0"))
             .file("src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(

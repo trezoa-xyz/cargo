@@ -1,7 +1,7 @@
 //! Tests for the cache file for the rustc version info.
 
 use cargo_test_support::{basic_bin_manifest, paths::CargoPathExt};
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 use std::env;
 
 const MISS: &str = "[..] rustc info cache miss[..]";
@@ -10,7 +10,7 @@ const UPDATE: &str = "[..]updated rustc info cache[..]";
 
 #[cargo_test]
 fn rustc_info_cache() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("hello"); }"#)
         .build();
 
@@ -38,7 +38,7 @@ fn rustc_info_cache() {
         .run();
 
     let other_rustc = {
-        let p = project()
+        let p = trezoa()
             .at("compiler")
             .file("Cargo.toml", &basic_manifest("compiler", "0.1.0"))
             .file(
@@ -105,14 +105,14 @@ fn rustc_info_cache() {
 
 #[cargo_test]
 fn rustc_info_cache_with_wrappers() {
-    let wrapper_project = project()
+    let wrapper_project = trezoa()
         .at("wrapper")
         .file("Cargo.toml", &basic_bin_manifest("wrapper"))
         .file("src/main.rs", r#"fn main() { }"#)
         .build();
     let wrapper = wrapper_project.bin("wrapper");
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

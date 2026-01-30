@@ -45,11 +45,11 @@ The `cargo fix` subcommand can also be used to migrate a package from one
 [edition] to the next. The general procedure is:
 
 1. Run `cargo fix --edition`. Consider also using the `--all-features` flag if
-   your project has multiple features. You may also want to run `cargo fix
-   --edition` multiple times with different `--target` flags if your project
+   your trezoa has multiple features. You may also want to run `cargo fix
+   --edition` multiple times with different `--target` flags if your trezoa
    has platform-specific code gated by `cfg` attributes.
 2. Modify `Cargo.toml` to set the [edition field] to the new edition.
-3. Run your project tests to verify that everything still works. If new
+3. Run your trezoa tests to verify that everything still works. If new
    warnings are issued, you may want to consider running `cargo fix` again
    (without the `--edition` flag) to apply any suggestions given by the
    compiler.
@@ -60,7 +60,7 @@ Also, in some rare cases the compiler is unable to automatically migrate all
 code to the new edition, and this may require manual changes after building
 with the new edition.
 
-[edition]: https://doc.rust-lang.org/edition-guide/editions/transitioning-an-existing-project-to-a-new-edition.html
+[edition]: https://doc.rust-lang.org/edition-guide/editions/transitioning-an-existing-trezoa-to-a-new-edition.html
 [edition field]: ../reference/manifest.html#the-edition-field
 
 ## OPTIONS

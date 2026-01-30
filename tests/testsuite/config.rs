@@ -6,7 +6,7 @@ use cargo::util::interning::InternedString;
 use cargo::util::toml::{self, VecStringOrBool as VSOB};
 use cargo::CargoResult;
 use cargo_test_support::compare;
-use cargo_test_support::{panic_error, paths, project, symlink_supported, t};
+use cargo_test_support::{panic_error, paths, trezoa, symlink_supported, t};
 use serde::Deserialize;
 use std::borrow::Borrow;
 use std::collections::{BTreeMap, HashMap};
@@ -112,7 +112,7 @@ pub fn read_output(config: Config) -> String {
 
 #[cargo_test]
 fn read_env_vars_for_config() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1472,9 +1472,9 @@ target-dir = ''
 
 #[cargo_test]
 fn cargo_target_empty_env() {
-    let project = project().build();
+    let trezoa = trezoa().build();
 
-    project.cargo("build")
+    trezoa.cargo("build")
         .env("CARGO_TARGET_DIR", "")
         .with_stderr("error: the target directory is set to an empty string in the `CARGO_TARGET_DIR` environment variable")
         .with_status(101)

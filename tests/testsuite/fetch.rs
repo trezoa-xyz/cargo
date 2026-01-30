@@ -2,11 +2,11 @@
 
 use cargo_test_support::registry::Package;
 use cargo_test_support::rustc_host;
-use cargo_test_support::{basic_manifest, cross_compile, project};
+use cargo_test_support::{basic_manifest, cross_compile, trezoa};
 
 #[cargo_test]
 fn no_deps() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "mod a; fn main() {}")
         .file("src/a.rs", "")
         .build();
@@ -32,7 +32,7 @@ fn fetch_all_platform_dependencies_when_no_target_is_given() {
 
     let target = cross_compile::alternate();
     let host = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -79,7 +79,7 @@ fn fetch_platform_specific_dependencies() {
 
     let target = cross_compile::alternate();
     let host = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -117,7 +117,7 @@ fn fetch_platform_specific_dependencies() {
 
 #[cargo_test]
 fn fetch_warning() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

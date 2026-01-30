@@ -2,7 +2,7 @@
 
 use super::features2::switch_to_resolver_2;
 use cargo_test_support::registry::{Dependency, Package};
-use cargo_test_support::{project, publish};
+use cargo_test_support::{trezoa, publish};
 
 #[cargo_test]
 fn dependency_with_crate_syntax() {
@@ -12,7 +12,7 @@ fn dependency_with_crate_syntax() {
         .add_dep(Dependency::new("baz", "1.0").optional(true))
         .feature("feat", &["dep:baz"])
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -46,7 +46,7 @@ fn dependency_with_crate_syntax() {
 #[cargo_test]
 fn namespaced_invalid_feature() {
     // Specifies a feature that doesn't exist.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -78,7 +78,7 @@ Caused by:
 #[cargo_test]
 fn namespaced_invalid_dependency() {
     // Specifies a dep:name that doesn't exist.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -109,7 +109,7 @@ Caused by:
 #[cargo_test]
 fn namespaced_non_optional_dependency() {
     // Specifies a dep:name for a dependency that is not optional.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -147,7 +147,7 @@ fn namespaced_implicit_feature() {
     // Backwards-compatible with old syntax.
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -191,7 +191,7 @@ fn namespaced_implicit_feature() {
 fn namespaced_shadowed_dep() {
     // An optional dependency is not listed in the features table, and its
     // implicit feature is overridden.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -227,7 +227,7 @@ Caused by:
 fn namespaced_shadowed_non_optional() {
     // Able to specify a feature with the same name as a required dependency.
     Package::new("baz", "0.1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -251,7 +251,7 @@ fn namespaced_shadowed_non_optional() {
 #[cargo_test]
 fn namespaced_implicit_non_optional() {
     // Includes a non-optional dependency in [features] table.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -285,7 +285,7 @@ fn namespaced_same_name() {
     // Explicitly listing an optional dependency in the [features] table.
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -343,7 +343,7 @@ fn no_implicit_feature() {
     Package::new("regex", "1.0.0").publish();
     Package::new("lazy_static", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -414,7 +414,7 @@ syntax in the features table, so it does not have an implicit feature with that 
 fn crate_syntax_bad_name() {
     // "dep:bar" = []
     Package::new("bar", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -452,7 +452,7 @@ fn crate_syntax_in_dep() {
     Package::new("bar", "1.0.0")
         .add_dep(Dependency::new("baz", "1.0").optional(true))
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -485,7 +485,7 @@ Caused by:
 fn crate_syntax_cli() {
     // --features dep:bar
     Package::new("bar", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -524,7 +524,7 @@ fn crate_syntax_cli() {
 fn crate_required_features() {
     // required-features = ["dep:bar"]
     Package::new("bar", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -559,7 +559,7 @@ fn crate_required_features() {
 fn json_exposed() {
     // Checks that the implicit dep: values are exposed in JSON.
     Package::new("bar", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -634,7 +634,7 @@ fn crate_feature_with_explicit() {
             "#,
         )
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -682,7 +682,7 @@ fn optional_explicit_without_crate() {
     // "feat" syntax when there is no implicit "feat" feature because it is
     // explicitly listed elsewhere.
     Package::new("bar", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -723,7 +723,7 @@ fn tree() {
         .feature("feat1", &["dep:baz"])
         .feature("feat2", &[])
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -811,7 +811,7 @@ bar v1.0.0
 fn tree_no_implicit() {
     // tree without an implicit feature
     Package::new("bar", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -862,7 +862,7 @@ fn publish_no_implicit() {
     Package::new("opt-dep1", "1.0.0").publish();
     Package::new("opt-dep2", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -973,7 +973,7 @@ feat = ["opt-dep1"]
 fn publish() {
     // Publish behavior with explicit dep: syntax.
     Package::new("bar", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

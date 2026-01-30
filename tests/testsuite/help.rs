@@ -1,7 +1,7 @@
 //! Tests for cargo's help output.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_manifest, cargo_exe, cargo_process, paths, process, project};
+use cargo_test_support::{basic_manifest, cargo_exe, cargo_process, paths, process, trezoa};
 use std::fs;
 use std::path::Path;
 use std::str::from_utf8;
@@ -56,7 +56,7 @@ fn z_flags_help() {
 
 fn help_with_man(display_command: &str) {
     // Build a "man" process that just echoes the contents.
-    let p = project()
+    let p = trezoa()
         .at(display_command)
         .file("Cargo.toml", &basic_manifest(display_command, "1.0.0"))
         .file(

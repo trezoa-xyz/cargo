@@ -175,7 +175,7 @@ _ensure_cargo_commands_cache_filled(){
 }
 
 _locate_manifest(){
-	cargo locate-project --message-format plain 2>/dev/null
+	cargo locate-trezoa --message-format plain 2>/dev/null
 }
 
 # Extracts the values of "name" from the array given in $1 and shows them as

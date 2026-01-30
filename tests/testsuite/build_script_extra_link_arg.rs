@@ -5,11 +5,11 @@
 // and other linkers will return an error.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_bin_manifest, basic_lib_manifest, basic_manifest, project};
+use cargo_test_support::{basic_bin_manifest, basic_lib_manifest, basic_manifest, trezoa};
 
 #[cargo_test]
 fn build_script_extra_link_arg_bin() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -33,7 +33,7 @@ fn build_script_extra_link_arg_bin() {
 
 #[cargo_test]
 fn build_script_extra_link_arg_bin_single() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -76,7 +76,7 @@ fn build_script_extra_link_arg_bin_single() {
 
 #[cargo_test]
 fn build_script_extra_link_arg() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -101,7 +101,7 @@ fn build_script_extra_link_arg() {
 #[cargo_test]
 fn link_arg_missing_target() {
     // Errors when a given target doesn't exist.
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "build.rs",
@@ -176,7 +176,7 @@ fn cdylib_link_arg_transitive() {
     // arguments from dependencies were being applied in the parent package.
     // Previously it was silently ignored.
     // See https://github.com/rust-lang/cargo/issues/9562
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -242,7 +242,7 @@ fn link_arg_transitive_not_allowed() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -282,7 +282,7 @@ fn link_arg_transitive_not_allowed() {
 
 #[cargo_test]
 fn link_arg_with_doctest() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -313,7 +313,7 @@ fn link_arg_with_doctest() {
 
 #[cargo_test]
 fn build_script_extra_link_arg_tests() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file("tests/test_foo.rs", "")
@@ -337,7 +337,7 @@ fn build_script_extra_link_arg_tests() {
 
 #[cargo_test]
 fn build_script_extra_link_arg_benches() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file("benches/bench_foo.rs", "")
@@ -361,7 +361,7 @@ fn build_script_extra_link_arg_benches() {
 
 #[cargo_test]
 fn build_script_extra_link_arg_examples() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file("examples/example_foo.rs", "fn main() {}")

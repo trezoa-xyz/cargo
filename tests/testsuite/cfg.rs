@@ -2,11 +2,11 @@
 
 use cargo_test_support::registry::Package;
 use cargo_test_support::rustc_host;
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 
 #[cargo_test]
 fn cfg_easy() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -31,7 +31,7 @@ fn cfg_easy() {
 #[cargo_test]
 fn dont_include() {
     let other_family = if cfg!(unix) { "windows" } else { "unix" };
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -69,7 +69,7 @@ fn works_through_the_registry() {
         .target_dep("baz", "0.1.0", "cfg(windows)")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -111,7 +111,7 @@ fn ignore_version_from_other_platform() {
     Package::new("bar", "0.1.0").publish();
     Package::new("bar", "0.2.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -152,7 +152,7 @@ fn ignore_version_from_other_platform() {
 
 #[cargo_test]
 fn bad_target_spec() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -183,7 +183,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_target_spec2() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -214,7 +214,7 @@ Caused by:
 
 #[cargo_test]
 fn multiple_match_ok() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -250,7 +250,7 @@ fn multiple_match_ok() {
 
 #[cargo_test]
 fn any_ok() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -274,7 +274,7 @@ fn any_ok() {
 #[cargo_test]
 #[cfg(all(target_arch = "x86_64", target_os = "linux", target_env = "gnu"))]
 fn cfg_looks_at_rustflags_for_target() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -311,7 +311,7 @@ fn bad_cfg_discovery() {
     //
     // This is a `rustc` replacement which behaves differently based on an
     // environment variable.
-    let p = project()
+    let p = trezoa()
         .at("compiler")
         .file("Cargo.toml", &basic_manifest("compiler", "0.1.0"))
         .file(
@@ -367,7 +367,7 @@ fn bad_cfg_discovery() {
     p.cargo("build").run();
     let funky_rustc = p.bin("compiler");
 
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("build")
         .env("RUSTC", &funky_rustc)
@@ -446,7 +446,7 @@ fn exclusive_dep_kinds() {
     // Checks for a bug where the same package with different cfg expressions
     // was not being filtered correctly.
     Package::new("bar", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

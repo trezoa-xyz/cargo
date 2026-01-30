@@ -10,7 +10,7 @@ use cargo_test_support::cargo_process;
 use cargo_test_support::git;
 use cargo_test_support::paths;
 use cargo_test_support::registry::{cksum, Package};
-use cargo_test_support::{basic_manifest, project, t, ProjectBuilder};
+use cargo_test_support::{basic_manifest, trezoa, t, ProjectBuilder};
 
 fn setup() {
     let root = paths::root();
@@ -41,7 +41,7 @@ struct Checksum {
 impl VendorPackage {
     fn new(name: &str) -> VendorPackage {
         VendorPackage {
-            p: Some(project().at(&format!("index/{}", name))),
+            p: Some(trezoa().at(&format!("index/{}", name))),
             cksum: Checksum {
                 package: Some(String::new()),
                 files: HashMap::new(),
@@ -84,7 +84,7 @@ fn simple() {
         .file("src/lib.rs", "pub fn bar() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -251,9 +251,9 @@ fn install_without_feature_dep() {
 fn not_there() {
     setup();
 
-    let _ = project().at("index").build();
+    let _ = trezoa().at("index").build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -300,7 +300,7 @@ fn multiple() {
         .file(".cargo-checksum", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -332,7 +332,7 @@ fn multiple() {
 
 #[cargo_test]
 fn crates_io_then_directory() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -389,7 +389,7 @@ fn crates_io_then_directory() {
 
 #[cargo_test]
 fn crates_io_then_bad_checksum() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -448,7 +448,7 @@ fn bad_file_checksum() {
         "fn bar() -> u32 { 0 }"
     ));
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -493,7 +493,7 @@ fn only_dot_files_ok() {
         .file(".bar", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -526,7 +526,7 @@ fn random_files_ok() {
         .file("../test", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -558,7 +558,7 @@ fn git_lock_file_doesnt_change() {
         .disable_checksum()
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -620,7 +620,7 @@ fn git_override_requires_lockfile() {
         .disable_checksum()
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -675,7 +675,7 @@ Caused by:
 
 #[cargo_test]
 fn workspace_different_locations() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "foo/Cargo.toml",

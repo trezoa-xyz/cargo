@@ -1,11 +1,11 @@
 //! Tests for --build-plan feature.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_bin_manifest, basic_manifest, main_file, project};
+use cargo_test_support::{basic_bin_manifest, basic_manifest, main_file, trezoa};
 
 #[cargo_test]
 fn cargo_build_plan_simple() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -43,7 +43,7 @@ fn cargo_build_plan_simple() {
 
 #[cargo_test]
 fn cargo_build_plan_single_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -122,11 +122,11 @@ fn cargo_build_plan_single_dep() {
 
 #[cargo_test]
 fn cargo_build_plan_build_script() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
 
                 name = "foo"
                 version = "0.5.0"
@@ -200,11 +200,11 @@ fn cargo_build_plan_build_script() {
 fn build_plan_with_dev_dep() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []

@@ -1,6 +1,6 @@
 //! Tests for -Zcheck-cfg.
 
-use cargo_test_support::{basic_manifest, is_nightly, project};
+use cargo_test_support::{basic_manifest, is_nightly, trezoa};
 
 macro_rules! x {
     ($tool:tt => $what:tt $(of $who:tt)?) => {{
@@ -36,11 +36,11 @@ fn features() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -65,11 +65,11 @@ fn features_with_deps() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -100,11 +100,11 @@ fn features_with_opt_deps() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -136,11 +136,11 @@ fn features_with_namespaced_features() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -170,7 +170,7 @@ fn well_known_names() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -188,7 +188,7 @@ fn well_known_values() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -206,11 +206,11 @@ fn cli_all_options() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -237,11 +237,11 @@ fn features_with_cargo_check() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -266,7 +266,7 @@ fn well_known_names_with_check() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -284,7 +284,7 @@ fn well_known_values_with_check() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -302,11 +302,11 @@ fn features_test() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -331,11 +331,11 @@ fn features_doctest() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -362,7 +362,7 @@ fn well_known_names_test() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -380,7 +380,7 @@ fn well_known_values_test() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -398,7 +398,7 @@ fn well_known_names_doctest() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/lib.rs", "#[allow(dead_code)] fn foo() {}")
         .build();
@@ -417,7 +417,7 @@ fn well_known_values_doctest() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/lib.rs", "#[allow(dead_code)] fn foo() {}")
         .build();
@@ -436,11 +436,11 @@ fn features_doc() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -466,7 +466,7 @@ fn build_script_feedback() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -497,7 +497,7 @@ fn build_script_doc() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -538,11 +538,11 @@ fn build_script_override() {
     }
     let target = cargo_test_support::rustc_host();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -577,7 +577,7 @@ fn build_script_test() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

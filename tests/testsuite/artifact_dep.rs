@@ -4,14 +4,14 @@
 use cargo_test_support::compare::match_exact;
 use cargo_test_support::registry::Package;
 use cargo_test_support::{
-    basic_bin_manifest, basic_manifest, cross_compile, project, publish, registry, rustc_host,
-    Project,
+    basic_bin_manifest, basic_manifest, cross_compile, trezoa, publish, registry, rustc_host,
+    Trezoa,
 };
 
 #[cargo_test]
 fn check_with_invalid_artifact_dependency() {
     // invalid name
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -43,7 +43,7 @@ Caused by:
         .run();
 
     fn run_cargo_with_and_without_bindeps_feature(
-        p: &Project,
+        p: &Trezoa,
         cmd: &str,
         assert: &dyn Fn(&mut cargo_test_support::Execs),
     ) {
@@ -55,7 +55,7 @@ Caused by:
     }
 
     // lib specified without artifact
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -87,7 +87,7 @@ Caused by:
     });
 
     // target specified without artifact
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -122,7 +122,7 @@ Caused by:
 #[cargo_test]
 fn check_with_invalid_target_triple() {
     // invalid name
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -151,7 +151,7 @@ fn check_with_invalid_target_triple() {
 
 #[cargo_test]
 fn build_without_nightly_aborts_with_error() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -184,7 +184,7 @@ Caused by:
 
 #[cargo_test]
 fn disallow_artifact_and_no_artifact_dep_to_same_package_within_the_same_dep_category() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -215,11 +215,11 @@ fn disallow_artifact_and_no_artifact_dep_to_same_package_within_the_same_dep_cat
 
 #[cargo_test]
 fn features_are_unified_among_lib_and_bin_dep_of_same_target() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -328,11 +328,11 @@ fn features_are_not_unified_among_lib_and_bin_dep_of_different_target() {
         return;
     }
     let target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -431,11 +431,11 @@ fn feature_resolution_works_for_cfg_target_specification() {
         return;
     }
     let target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -505,7 +505,7 @@ fn feature_resolution_works_for_cfg_target_specification() {
 
 #[cargo_test]
 fn build_script_with_bin_artifacts() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -613,7 +613,7 @@ fn build_script_with_bin_artifacts() {
 
 #[cargo_test]
 fn build_script_with_bin_artifact_and_lib_false() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -656,7 +656,7 @@ fn build_script_with_bin_artifact_and_lib_false() {
 
 #[cargo_test]
 fn lib_with_bin_artifact_and_lib_false() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -697,7 +697,7 @@ fn lib_with_bin_artifact_and_lib_false() {
 
 #[cargo_test]
 fn build_script_with_selected_dashed_bin_artifact_and_lib_true() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -793,7 +793,7 @@ fn build_script_with_selected_dashed_bin_artifact_and_lib_true() {
 
 #[cargo_test]
 fn lib_with_selected_dashed_bin_artifact_and_lib_true() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -862,7 +862,7 @@ fn lib_with_selected_dashed_bin_artifact_and_lib_true() {
 
 #[cargo_test]
 fn allow_artifact_and_no_artifact_dep_to_same_package_within_different_dep_categories() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -901,7 +901,7 @@ fn allow_artifact_and_no_artifact_dep_to_same_package_within_different_dep_categ
 
 #[cargo_test]
 fn normal_build_deps_are_picked_up_in_presence_of_an_artifact_build_dep_to_the_same_package() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -938,7 +938,7 @@ fn normal_build_deps_are_picked_up_in_presence_of_an_artifact_build_dep_to_the_s
 
 #[cargo_test]
 fn disallow_using_example_binaries_as_artifacts() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -971,7 +971,7 @@ fn disallow_using_example_binaries_as_artifacts() {
 /// build dependency on the binary of a crate and a normal dependency on the Rust library of the same crate.
 #[cargo_test]
 fn allow_artifact_and_non_artifact_dependency_to_same_crate() {
-    let p = project()
+    let p = trezoa()
             .file(
                 "Cargo.toml",
                 r#"
@@ -1020,7 +1020,7 @@ fn build_script_deps_adopt_specified_target_unconditionally() {
     }
 
     let target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1082,7 +1082,7 @@ fn build_script_deps_adopt_do_not_allow_multiple_targets_under_different_name_an
 
     let alternate = cross_compile::alternate();
     let native = cross_compile::native();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1137,7 +1137,7 @@ fn non_build_script_deps_adopt_specified_target_unconditionally() {
     }
 
     let target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1189,7 +1189,7 @@ fn no_cross_doctests_works_with_artifacts() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1281,7 +1281,7 @@ fn build_script_deps_adopts_target_platform_if_target_equals_target() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1333,7 +1333,7 @@ fn build_script_deps_adopts_target_platform_if_target_equals_target() {
 #[cargo_test]
 #[cfg_attr(target_env = "msvc", ignore)] // TODO(ST): rename bar (dependency) to something else and un-ignore this with RFC-3176
 fn profile_override_basic() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1389,7 +1389,7 @@ fn dependencies_of_dependencies_work_in_artifacts() {
         .file("src/lib.rs", "pub fn baz() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1470,7 +1470,7 @@ fn targets_are_picked_up_from_non_workspace_artifact_deps() {
         .add_dep(dep.artifact("bin", Some(target.to_string())))
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1500,7 +1500,7 @@ fn allow_dep_renames_with_multiple_versions() {
         .file("src/main.rs", r#"fn main() {println!("1.0.0")}"#)
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1546,7 +1546,7 @@ fn allow_dep_renames_with_multiple_versions() {
 
 #[cargo_test]
 fn allow_artifact_and_non_artifact_dependency_to_same_crate_if_these_are_not_the_same_dep_kind() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1593,7 +1593,7 @@ fn allow_artifact_and_non_artifact_dependency_to_same_crate_if_these_are_not_the
 
 #[cargo_test]
 fn prevent_no_lib_warning_with_artifact_dependencies() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1627,7 +1627,7 @@ fn prevent_no_lib_warning_with_artifact_dependencies() {
 
 #[cargo_test]
 fn show_no_lib_warning_with_artifact_dependencies_that_have_no_lib_but_lib_true() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1660,7 +1660,7 @@ fn show_no_lib_warning_with_artifact_dependencies_that_have_no_lib_but_lib_true(
 
 #[cargo_test]
 fn resolver_2_build_dep_without_lib() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1691,7 +1691,7 @@ fn resolver_2_build_dep_without_lib() {
 #[cargo_test]
 fn check_missing_crate_type_in_package_fails() {
     for crate_type in &["cdylib", "staticlib", "bin"] {
-        let p = project()
+        let p = trezoa()
             .file(
                 "Cargo.toml",
                 &format!(
@@ -1723,7 +1723,7 @@ fn check_missing_crate_type_in_package_fails() {
 
 #[cargo_test]
 fn check_target_equals_target_in_non_build_dependency_errors() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1752,7 +1752,7 @@ fn check_target_equals_target_in_non_build_dependency_errors() {
 
 #[cargo_test]
 fn env_vars_and_build_products_for_various_build_targets() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1875,7 +1875,7 @@ fn publish_artifact_dep() {
     Package::new("bar", "1.0.0").publish();
     Package::new("baz", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1991,7 +1991,7 @@ target = "target""#,
 
 #[cargo_test]
 fn doc_lib_true() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2046,7 +2046,7 @@ fn doc_lib_true() {
 
 #[cargo_test]
 fn rustdoc_works_on_libs_with_artifacts_and_lib_false() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2109,7 +2109,7 @@ fn rustdoc_works_on_libs_with_artifacts_and_lib_false() {
 }
 
 fn assert_artifact_executable_output(
-    p: &Project,
+    p: &Trezoa,
     target_name: &str,
     dep_name: &str,
     bin_name: &str,
@@ -2145,7 +2145,7 @@ fn assert_artifact_executable_output(
     }
 }
 
-fn build_script_output_string(p: &Project, package_name: &str) -> String {
+fn build_script_output_string(p: &Trezoa, package_name: &str) -> String {
     let paths = p
         .glob(format!("target/debug/build/{}-*/output", package_name))
         .collect::<Result<Vec<_>, _>>()
@@ -2176,11 +2176,11 @@ fn build_script_features_for_shared_dependency() {
         return;
     }
     let target = cross_compile::alternate();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 resolver = "2"

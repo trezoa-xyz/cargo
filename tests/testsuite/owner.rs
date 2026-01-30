@@ -3,7 +3,7 @@
 use std::fs;
 
 use cargo_test_support::paths::CargoPathExt;
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry::{self, api_path};
 
 fn setup(name: &str, content: Option<&str>) {
@@ -32,11 +32,11 @@ fn simple_list() {
     }"#;
     setup("foo", Some(content));
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -62,11 +62,11 @@ fn simple_add() {
     registry::init();
     setup("foo", None);
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -94,11 +94,11 @@ fn simple_remove() {
     registry::init();
     setup("foo", None);
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []

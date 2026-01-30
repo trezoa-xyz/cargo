@@ -8,7 +8,7 @@ SYNOPSIS
 
 DESCRIPTION
        This command will display a tree of dependencies to the terminal. An
-       example of a simple project that depends on the "rand" package:
+       example of a simple trezoa that depends on the "rand" package:
 
            myproject v0.1.0 (/myproject)
            └── rand v0.7.3

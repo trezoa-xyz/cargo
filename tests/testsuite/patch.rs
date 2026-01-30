@@ -3,7 +3,7 @@
 use cargo_test_support::git;
 use cargo_test_support::paths;
 use cargo_test_support::registry::{self, Package};
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 use std::fs;
 use toml_edit::easy as toml;
 
@@ -18,7 +18,7 @@ fn replace() {
         .dep("bar", "0.1.0")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -71,7 +71,7 @@ fn replace() {
 fn from_config() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -112,7 +112,7 @@ fn from_config() {
 fn from_config_relative() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -153,7 +153,7 @@ fn from_config_relative() {
 fn from_config_precedence() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -197,7 +197,7 @@ fn from_config_precedence() {
 fn nonexistent() {
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -241,7 +241,7 @@ fn patch_git() {
         .file("src/lib.rs", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -290,7 +290,7 @@ fn patch_to_git() {
 
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -333,7 +333,7 @@ fn patch_to_git() {
 fn unused() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -400,7 +400,7 @@ fn unused_with_mismatch_source_being_patched() {
     registry::alt_init();
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -453,7 +453,7 @@ version. [..]
 fn prefer_patch_version() {
     Package::new("bar", "0.1.2").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -502,7 +502,7 @@ fn prefer_patch_version() {
 fn unused_from_config() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -577,7 +577,7 @@ fn unused_git() {
         .file("src/lib.rs", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -635,7 +635,7 @@ version. [..]
 fn add_patch() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -699,7 +699,7 @@ fn add_patch() {
 fn add_patch_from_config() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -755,7 +755,7 @@ fn add_patch_from_config() {
 fn add_ignored_patch() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -842,7 +842,7 @@ version. [..]
 fn add_patch_with_features() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -890,7 +890,7 @@ default-features and features will not take effect because the patch dependency 
 fn add_patch_with_setting_default_features() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -940,7 +940,7 @@ fn no_warn_ws_patch() {
 
     // Don't issue an unused patch warning when the patch isn't used when
     // partially building a workspace.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -982,7 +982,7 @@ fn no_warn_ws_patch() {
 fn new_minor() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1019,7 +1019,7 @@ fn new_minor() {
 fn transitive_new_minor() {
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1070,7 +1070,7 @@ fn transitive_new_minor() {
 fn new_major() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1138,7 +1138,7 @@ fn new_major() {
 fn transitive_new_major() {
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1194,7 +1194,7 @@ fn shared_by_transitive() {
         .file("src/lib.rs", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1247,7 +1247,7 @@ fn remove_patch() {
     Package::new("foo", "0.1.0").publish();
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1308,7 +1308,7 @@ fn remove_patch() {
 fn non_crates_io() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1346,7 +1346,7 @@ Caused by:
 fn replace_with_crates_io() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1383,7 +1383,7 @@ Caused by:
 fn patch_in_virtual() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1426,7 +1426,7 @@ fn patch_depends_on_another_patch() {
         .file("src/lib.rs", "broken code")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1471,7 +1471,7 @@ fn patch_depends_on_another_patch() {
 #[cargo_test]
 fn replace_prerelease() {
     Package::new("baz", "1.1.0-pre.1").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1485,7 +1485,7 @@ fn replace_prerelease() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -1501,7 +1501,7 @@ fn replace_prerelease() {
         .file(
             "baz/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "baz"
                 version = "1.1.0-pre.1"
                 authors = []
@@ -1518,7 +1518,7 @@ fn replace_prerelease() {
 fn patch_older() {
     Package::new("baz", "1.0.2").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1538,7 +1538,7 @@ fn patch_older() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -1551,7 +1551,7 @@ fn patch_older() {
         .file(
             "baz/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "baz"
                 version = "1.0.1"
                 authors = []
@@ -1577,7 +1577,7 @@ fn patch_older() {
 fn cycle() {
     Package::new("a", "1.0.0").publish();
     Package::new("b", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1633,7 +1633,7 @@ package `[..]`
 fn multipatch() {
     Package::new("a", "1.0.0").publish();
     Package::new("a", "2.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1683,7 +1683,7 @@ fn patch_same_version() {
 
     cargo_test_support::registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1732,7 +1732,7 @@ fn two_semver_compatible() {
 
     cargo_test_support::registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1786,7 +1786,7 @@ fn multipatch_select_big() {
 
     cargo_test_support::registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1862,7 +1862,7 @@ fn canonicalize_a_bunch() {
         .file("src/lib.rs", "pub fn f() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1904,7 +1904,7 @@ fn update_unused_new_version() {
 
     // Start with a lock file to 0.1.5, and an "unused" patch because the
     // version is too old.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1923,7 +1923,7 @@ fn update_unused_new_version() {
         .build();
 
     // Patch is too old.
-    let bar = project()
+    let bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.4"))
         .file("src/lib.rs", "")
@@ -1998,7 +1998,7 @@ fn too_many_matches() {
     Package::new("bar", "0.1.0").alternative(true).publish();
     Package::new("bar", "0.1.1").alternative(true).publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2040,7 +2040,7 @@ Caused by:
 #[cargo_test]
 fn no_matches() {
     // A patch to a location that does not contain the named package.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2079,7 +2079,7 @@ Caused by:
 #[cargo_test]
 fn mismatched_version() {
     // A patch to a location that has an old version.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2123,7 +2123,7 @@ fn patch_walks_backwards() {
     // Starting with a locked patch, change the patch so it points to an older version.
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2175,7 +2175,7 @@ fn patch_walks_backwards_restricted() {
     // `version` qualifier. This is unusual, just checking a strange edge case.
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2234,7 +2234,7 @@ fn patched_dep_new_version() {
     Package::new("bar", "0.1.0").dep("baz", "0.1.0").publish();
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2321,7 +2321,7 @@ fn patch_update_doesnt_update_other_sources() {
     Package::new("bar", "0.1.0").publish();
     Package::new("bar", "0.1.0").alternative(true).publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2388,7 +2388,7 @@ fn can_update_with_alt_reg() {
     Package::new("bar", "0.1.0").alternative(true).publish();
     Package::new("bar", "0.1.1").alternative(true).publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2477,7 +2477,7 @@ fn old_git_patch() {
 
     let bar_oid = bar_repo.head().unwrap().target().unwrap();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(

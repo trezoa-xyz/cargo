@@ -27,7 +27,7 @@ in `Cargo.toml`:
 ```toml
 # Sample Cargo.toml
 [package]
-name = "my-project"
+name = "my-trezoa"
 version = "0.1.0"
 
 [dependencies]

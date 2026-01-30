@@ -4,11 +4,11 @@ use std::net::TcpListener;
 use std::process::Command;
 use std::thread;
 
-use cargo_test_support::{cargo_exe, project};
+use cargo_test_support::{cargo_exe, trezoa};
 
 #[cargo_test]
 fn jobserver_exists() {
-    let p = project()
+    let p = trezoa()
         .file(
             "build.rs",
             r#"
@@ -68,7 +68,7 @@ fn makes_jobserver_used() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -180,7 +180,7 @@ fn jobserver_and_j() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "Makefile",

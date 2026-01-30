@@ -3,7 +3,7 @@
 use std::fs;
 
 use cargo_test_support::paths::CargoPathExt;
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry;
 
 fn setup(name: &str, version: &str) {
@@ -17,11 +17,11 @@ fn explicit_version() {
     registry::init();
     setup("foo", "0.0.1");
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -52,11 +52,11 @@ fn inline_version() {
     registry::init();
     setup("foo", "0.0.1");
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -87,11 +87,11 @@ fn version_required() {
     registry::init();
     setup("foo", "0.0.1");
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -113,11 +113,11 @@ fn inline_version_without_name() {
     registry::init();
     setup("foo", "0.0.1");
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -139,11 +139,11 @@ fn inline_and_explicit_version() {
     registry::init();
     setup("foo", "0.0.1");
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []

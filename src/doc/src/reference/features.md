@@ -473,8 +473,8 @@ This can be done by adding [doc comments] at the top of `lib.rs`. As an
 example, see the [regex crate source], which when rendered can be viewed on
 [docs.rs][regex-docs-rs]. If you have other documentation, such as a user
 guide, consider adding the documentation there (for example, see [serde.rs]).
-If you have a binary project, consider documenting the features in the README
-or other documentation for the project (for example, see [sccache]).
+If you have a binary trezoa, consider documenting the features in the README
+or other documentation for the trezoa (for example, see [sccache]).
 
 Clearly documenting the features can set expectations about features that are
 considered "unstable" or otherwise shouldn't be used. For example, if there is
@@ -518,4 +518,4 @@ source and inspect it.
 
 Because features are a form of conditional compilation, they require an exponential number of configurations and test cases to be 100% covered. By default, tests, docs, and other tooling such as [Clippy](https://github.com/rust-lang/rust-clippy) will only run with the default set of features.
 
-We encourage you to consider your strategy and tooling in regards to different feature combinations - Every project will have different requirements in conjunction with time, resources, and the cost-benefit of covering specific scenarios. Common configurations may be with / without default features, specific combinations of features, or all combinations of features.
+We encourage you to consider your strategy and tooling in regards to different feature combinations - Every trezoa will have different requirements in conjunction with time, resources, and the cost-benefit of covering specific scenarios. Common configurations may be with / without default features, specific combinations of features, or all combinations of features.

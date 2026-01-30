@@ -1,10 +1,10 @@
 //! Tests for the `cargo rustdoc` command.
 
-use cargo_test_support::{basic_manifest, cross_compile, project};
+use cargo_test_support::{basic_manifest, cross_compile, trezoa};
 
 #[cargo_test]
 fn rustdoc_simple() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("rustdoc -v")
         .with_stderr(
@@ -22,7 +22,7 @@ fn rustdoc_simple() {
 
 #[cargo_test]
 fn rustdoc_args() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("rustdoc -v -- --cfg=foo")
         .with_stderr(
@@ -42,7 +42,7 @@ fn rustdoc_args() {
 
 #[cargo_test]
 fn rustdoc_binary_args_passed() {
-    let p = project().file("src/main.rs", "").build();
+    let p = trezoa().file("src/main.rs", "").build();
 
     p.cargo("rustdoc -v")
         .arg("--")
@@ -53,7 +53,7 @@ fn rustdoc_binary_args_passed() {
 
 #[cargo_test]
 fn rustdoc_foo_with_bar_dependency() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -68,7 +68,7 @@ fn rustdoc_foo_with_bar_dependency() {
         )
         .file("src/lib.rs", "extern crate bar; pub fn foo() {}")
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file("src/lib.rs", "pub fn baz() {}")
@@ -95,7 +95,7 @@ fn rustdoc_foo_with_bar_dependency() {
 
 #[cargo_test]
 fn rustdoc_only_bar_dependency() {
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -110,7 +110,7 @@ fn rustdoc_only_bar_dependency() {
         )
         .file("src/main.rs", "extern crate bar; fn main() { bar::baz() }")
         .build();
-    let _bar = project()
+    let _bar = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file("src/lib.rs", "pub fn baz() {}")
@@ -134,7 +134,7 @@ fn rustdoc_only_bar_dependency() {
 
 #[cargo_test]
 fn rustdoc_same_name_documents_lib() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("src/lib.rs", r#" "#)
         .build();
@@ -157,7 +157,7 @@ fn rustdoc_same_name_documents_lib() {
 
 #[cargo_test]
 fn features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -180,7 +180,7 @@ fn features() {
 
 #[cargo_test]
 fn proc_macro_crate_type() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -212,7 +212,7 @@ fn rustdoc_target() {
         return;
     }
 
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("rustdoc --verbose --target")
         .arg(cross_compile::alternate())
@@ -233,7 +233,7 @@ fn rustdoc_target() {
 
 #[cargo_test]
 fn fail_with_glob() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

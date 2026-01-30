@@ -3,17 +3,17 @@
 use cargo::util::IntoUrl;
 use cargo_test_support::publish::validate_alt_upload;
 use cargo_test_support::registry::{self, Package};
-use cargo_test_support::{basic_manifest, git, paths, project};
+use cargo_test_support::{basic_manifest, git, paths, trezoa};
 use std::fs;
 
 #[cargo_test]
 fn depend_on_alt_registry() {
     registry::alt_init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -58,11 +58,11 @@ fn depend_on_alt_registry() {
 #[cargo_test]
 fn depend_on_alt_registry_depends_on_same_registry_no_index() {
     registry::alt_init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -100,11 +100,11 @@ fn depend_on_alt_registry_depends_on_same_registry_no_index() {
 #[cargo_test]
 fn depend_on_alt_registry_depends_on_same_registry() {
     registry::alt_init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -142,11 +142,11 @@ fn depend_on_alt_registry_depends_on_same_registry() {
 #[cargo_test]
 fn depend_on_alt_registry_depends_on_crates_io() {
     registry::alt_init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -186,11 +186,11 @@ fn depend_on_alt_registry_depends_on_crates_io() {
 fn registry_and_path_dep_works() {
     registry::alt_init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -220,11 +220,11 @@ fn registry_and_path_dep_works() {
 fn registry_incompatible_with_git() {
     registry::alt_init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -251,11 +251,11 @@ fn cannot_publish_to_crates_io_with_registry_dependency() {
     registry::alt_init();
     let fakeio_path = paths::root().join("fake.io");
     let fakeio_url = fakeio_path.into_url().unwrap();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -308,11 +308,11 @@ fn cannot_publish_to_crates_io_with_registry_dependency() {
 #[cargo_test]
 fn publish_with_registry_dependency() {
     registry::alt_init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -372,11 +372,11 @@ fn publish_with_registry_dependency() {
 #[cargo_test]
 fn alt_registry_and_crates_io_deps() {
     registry::alt_init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -417,7 +417,7 @@ fn alt_registry_and_crates_io_deps() {
 #[cargo_test]
 fn block_publish_due_to_no_token() {
     registry::alt_init();
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     fs::remove_file(paths::home().join(".cargo/credentials")).unwrap();
 
@@ -434,7 +434,7 @@ fn block_publish_due_to_no_token() {
 #[cargo_test]
 fn publish_to_alt_registry() {
     registry::alt_init();
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     // Setup the registry by publishing a package
     Package::new("bar", "0.0.1").alternative(true).publish();
@@ -475,11 +475,11 @@ fn publish_to_alt_registry() {
 #[cargo_test]
 fn publish_with_crates_io_dep() {
     registry::alt_init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = ["me"]
@@ -553,7 +553,7 @@ fn passwords_in_registries_index_url_forbidden() {
     )
     .unwrap();
 
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     p.cargo("publish --registry alternative")
         .with_status(101)
@@ -572,7 +572,7 @@ Caused by:
 fn patch_alt_reg() {
     registry::alt_init();
     Package::new("bar", "0.1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -612,11 +612,11 @@ fn patch_alt_reg() {
 
 #[cargo_test]
 fn bad_registry_name() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -674,7 +674,7 @@ fn no_api() {
     git::commit(&repo);
 
     // First check that a dependency works.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -741,7 +741,7 @@ fn no_api() {
 fn alt_reg_metadata() {
     // Check for "registry" entries in `cargo metadata` with alternative registries.
     registry::alt_init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1048,11 +1048,11 @@ fn unknown_registry() {
     // A known registry refers to an unknown registry.
     // foo -> bar(crates.io) -> baz(alt)
     registry::alt_init();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1223,11 +1223,11 @@ fn registries_index_relative_url() {
 
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1272,11 +1272,11 @@ fn registries_index_relative_path_not_allowed() {
 
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1310,7 +1310,7 @@ Caused by:
 
 #[cargo_test]
 fn both_index_and_registry() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     for cmd in &["publish", "owner", "search", "yank --version 1.0.0"] {
         p.cargo(cmd)
             .arg("--registry=foo")

@@ -1,10 +1,10 @@
 //! Tests for multiple `--target` flags to subcommands
 
-use cargo_test_support::{basic_manifest, cross_compile, project, rustc_host};
+use cargo_test_support::{basic_manifest, cross_compile, trezoa, rustc_host};
 
 #[cargo_test]
 fn double_target_rejected() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -17,7 +17,7 @@ fn double_target_rejected() {
 
 #[cargo_test]
 fn array_of_target_rejected_with_config() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -59,7 +59,7 @@ fn simple_build() {
     }
     let t1 = cross_compile::alternate();
     let t2 = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -83,7 +83,7 @@ fn simple_build_with_config() {
     }
     let t1 = cross_compile::alternate();
     let t2 = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -112,7 +112,7 @@ fn simple_test() {
     }
     let t1 = cross_compile::alternate();
     let t2 = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/lib.rs", "fn main() {}")
         .build();
@@ -130,7 +130,7 @@ fn simple_test() {
 
 #[cargo_test]
 fn simple_run() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -149,7 +149,7 @@ fn simple_doc() {
     }
     let t1 = cross_compile::alternate();
     let t2 = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/lib.rs", "//! empty lib")
         .build();
@@ -173,7 +173,7 @@ fn simple_check() {
     }
     let t1 = cross_compile::alternate();
     let t2 = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -193,7 +193,7 @@ fn same_value_twice() {
         return;
     }
     let t = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -215,7 +215,7 @@ fn same_value_twice_with_config() {
         return;
     }
     let t = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -242,7 +242,7 @@ fn works_with_config_in_both_string_or_list() {
         return;
     }
     let t = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", "fn main() {}")
         .file(
@@ -284,7 +284,7 @@ fn works_with_config_in_both_string_or_list() {
 #[cargo_test]
 fn works_with_env() {
     let t = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "1.0.0"))
         .file("src/main.rs", "fn main() {}")
         .build();

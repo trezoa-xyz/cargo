@@ -247,7 +247,7 @@ impl PackageIdSpec {
             Some(other) => {
                 let mut msg = format!(
                     "There are multiple `{}` packages in \
-                     your project, and the specification \
+                     your trezoa, and the specification \
                      `{}` is ambiguous.\n\
                      Please re-run this command \
                      with `-p <spec>` where `<spec>` is one \

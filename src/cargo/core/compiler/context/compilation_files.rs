@@ -26,8 +26,8 @@ const METADATA_VERSION: u8 = 2;
 /// build. It is also use for symbol mangling.
 ///
 /// For example:
-/// - A project may depend on crate `A` and crate `B`, so the package name must be in the file name.
-/// - Similarly a project may depend on two versions of `A`, so the version must be in the file name.
+/// - A trezoa may depend on crate `A` and crate `B`, so the package name must be in the file name.
+/// - Similarly a trezoa may depend on two versions of `A`, so the version must be in the file name.
 ///
 /// In general this must include all things that need to be distinguished in different parts of
 /// the same build. This is absolutely required or we override things before

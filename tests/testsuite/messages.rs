@@ -2,12 +2,12 @@
 //!
 //! Tests for message caching can be found in `cache_messages`.
 
-use cargo_test_support::{process, project, Project};
+use cargo_test_support::{process, trezoa, Trezoa};
 use cargo_util::ProcessError;
 
 /// Captures the actual diagnostics displayed by rustc. This is done to avoid
 /// relying on the exact message formatting in rustc.
-pub fn raw_rustc_output(project: &Project, path: &str, extra: &[&str]) -> String {
+pub fn raw_rustc_output(trezoa: &Trezoa, path: &str, extra: &[&str]) -> String {
     let mut proc = process("rustc");
     if cfg!(windows) {
         // Sanitize in case the caller wants to do direct string comparison with Cargo's output.
@@ -18,7 +18,7 @@ pub fn raw_rustc_output(project: &Project, path: &str, extra: &[&str]) -> String
     let rustc_output = match proc
         .arg("--crate-type=lib")
         .args(extra)
-        .cwd(project.root())
+        .cwd(trezoa.root())
         .exec_with_output()
     {
         Ok(output) => output.stderr,
@@ -47,7 +47,7 @@ pub fn raw_rustc_output(project: &Project, path: &str, extra: &[&str]) -> String
 
 #[cargo_test]
 fn deduplicate_messages_basic() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -79,7 +79,7 @@ warning: `foo` (lib test) generated 1 warning (1 duplicate)
 #[cargo_test]
 fn deduplicate_messages_mismatched_warnings() {
     // One execution prints 1 warning, the other prints 2 where there is an overlap.
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -122,7 +122,7 @@ warning: `foo` (lib test) generated 2 warnings (1 duplicate)
 
 #[cargo_test]
 fn deduplicate_errors() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"

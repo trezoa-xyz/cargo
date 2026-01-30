@@ -67,7 +67,7 @@ It should be sufficient to only cache the following directories across builds:
 
 
 
-## Vendoring all dependencies of a project
+## Vendoring all dependencies of a trezoa
 
 See the [`cargo vendor`] subcommand.
 

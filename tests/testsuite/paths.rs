@@ -1,14 +1,14 @@
 //! Tests for `paths` overrides.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 
 #[cargo_test]
 fn broken_path_override_warns() {
     Package::new("bar", "0.1.0").publish();
     Package::new("bar", "0.2.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -86,7 +86,7 @@ fn override_to_path_dep() {
     Package::new("bar", "0.1.0").dep("baz", "0.1").publish();
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -125,7 +125,7 @@ fn override_to_path_dep() {
 fn paths_ok_with_optional() {
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -183,7 +183,7 @@ fn paths_ok_with_optional() {
 fn paths_add_optional_bad() {
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

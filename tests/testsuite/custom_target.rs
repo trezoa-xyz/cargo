@@ -1,7 +1,7 @@
 //! Tests for custom json target specifications.
 
 use cargo_test_support::is_nightly;
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 use std::fs;
 
 const MINIMAL_LIB: &str = r#"
@@ -40,7 +40,7 @@ fn custom_target_minimal() {
         // Requires features no_core, lang_items
         return;
     }
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             &"
@@ -72,7 +72,7 @@ fn custom_target_dependency() {
         // Requires features no_core, lang_items, auto_traits
         return;
     }
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -128,7 +128,7 @@ fn custom_bin_target() {
         // Requires features no_core, lang_items
         return;
     }
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             &"
@@ -150,7 +150,7 @@ fn changing_spec_rebuilds() {
         // Requires features no_core, lang_items
         return;
     }
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             &"
@@ -197,7 +197,7 @@ fn changing_spec_relearns_crate_types() {
         // Requires features no_core, lang_items
         return;
     }
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

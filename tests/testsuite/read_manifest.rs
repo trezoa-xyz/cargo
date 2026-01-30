@@ -1,6 +1,6 @@
 //! Tests for the `cargo read-manifest` command.
 
-use cargo_test_support::{basic_bin_manifest, main_file, project};
+use cargo_test_support::{basic_bin_manifest, main_file, trezoa};
 
 fn manifest_output(readme_value: &str) -> String {
     format!(
@@ -70,7 +70,7 @@ pub fn basic_bin_manifest_with_readme(name: &str, readme_filename: &str) -> Stri
 
 #[cargo_test]
 fn cargo_read_manifest_path_to_cargo_toml_relative() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -83,7 +83,7 @@ fn cargo_read_manifest_path_to_cargo_toml_relative() {
 
 #[cargo_test]
 fn cargo_read_manifest_path_to_cargo_toml_absolute() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -97,7 +97,7 @@ fn cargo_read_manifest_path_to_cargo_toml_absolute() {
 
 #[cargo_test]
 fn cargo_read_manifest_path_to_cargo_toml_parent_relative() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -114,7 +114,7 @@ fn cargo_read_manifest_path_to_cargo_toml_parent_relative() {
 
 #[cargo_test]
 fn cargo_read_manifest_path_to_cargo_toml_parent_absolute() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -132,7 +132,7 @@ fn cargo_read_manifest_path_to_cargo_toml_parent_absolute() {
 
 #[cargo_test]
 fn cargo_read_manifest_cwd() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -144,12 +144,12 @@ fn cargo_read_manifest_cwd() {
 
 #[cargo_test]
 fn cargo_read_manifest_with_specified_readme() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &basic_bin_manifest_with_readme("foo", r#""SomeReadme.txt""#),
         )
-        .file("SomeReadme.txt", "Sample Project")
+        .file("SomeReadme.txt", "Sample Trezoa")
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
 
@@ -163,9 +163,9 @@ fn cargo_read_manifest_default_readme() {
     let readme_filenames = ["README.md", "README.txt", "README"];
 
     for readme in readme_filenames.iter() {
-        let p = project()
+        let p = trezoa()
             .file("Cargo.toml", &basic_bin_manifest("foo"))
-            .file(readme, "Sample project")
+            .file(readme, "Sample trezoa")
             .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
             .build();
 
@@ -177,12 +177,12 @@ fn cargo_read_manifest_default_readme() {
 
 #[cargo_test]
 fn cargo_read_manifest_suppress_default_readme() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &basic_bin_manifest_with_readme("foo", "false"),
         )
-        .file("README.txt", "Sample project")
+        .file("README.txt", "Sample trezoa")
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
 
@@ -194,9 +194,9 @@ fn cargo_read_manifest_suppress_default_readme() {
 // If a file named README.md exists, and `readme = true`, the value `README.md` should be defaulted in.
 #[cargo_test]
 fn cargo_read_manifest_defaults_readme_if_true() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest_with_readme("foo", "true"))
-        .file("README.md", "Sample project")
+        .file("README.md", "Sample trezoa")
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
 

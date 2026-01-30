@@ -37,7 +37,7 @@ env:
 
 jobs:
   build_and_test:
-    name: Rust project - latest
+    name: Rust trezoa - latest
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -87,7 +87,7 @@ information.
 ### builds.sr.ht
 
 To test your package on sr.ht, here is a sample `.build.yml` file.
-Be sure to change `<your repo>` and `<your project>` to the repo to clone and
+Be sure to change `<your repo>` and `<your trezoa>` to the repo to clone and
 the directory where it was cloned.
 
 ```yaml
@@ -99,20 +99,20 @@ sources:
 tasks:
   - setup: |
       rustup toolchain install nightly stable
-      cd <your project>/
+      cd <your trezoa>/
       rustup run stable cargo fetch
   - stable: |
       rustup default stable
-      cd <your project>/
+      cd <your trezoa>/
       cargo build --verbose
       cargo test --verbose
   - nightly: |
       rustup default nightly
-      cd <your project>/
+      cd <your trezoa>/
       cargo build --verbose ||:
       cargo test --verbose  ||:
   - docs: |
-      cd <your project>/
+      cd <your trezoa>/
       rustup run stable cargo doc --no-deps
       rustup run nightly cargo doc --no-deps ||:
 ```

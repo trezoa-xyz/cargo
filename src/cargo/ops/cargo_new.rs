@@ -641,7 +641,7 @@ impl IgnoreList {
 /// given vcs system already exists, its content is read and duplicate ignore
 /// file entries are filtered out.
 fn write_ignore_file(base_path: &Path, list: &IgnoreList, vcs: VersionControl) -> CargoResult<()> {
-    // Fossil only supports project-level settings in a dedicated subdirectory.
+    // Fossil only supports trezoa-level settings in a dedicated subdirectory.
     if vcs == VersionControl::Fossil {
         paths::create_dir_all(base_path.join(".fossil-settings"))?;
     }

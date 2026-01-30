@@ -1,7 +1,7 @@
 //! Tests for `include` config field.
 
 use super::config::{assert_error, write_config, write_config_at, ConfigBuilder};
-use cargo_test_support::{no_such_file_err_msg, paths, project};
+use cargo_test_support::{no_such_file_err_msg, paths, trezoa};
 use std::fs;
 
 #[cargo_test]
@@ -61,7 +61,7 @@ fn works_with_cli() {
         rustflags = ['-W', 'unsafe-code']
         ",
     );
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("build -v")
         .with_stderr(
             "\

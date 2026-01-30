@@ -1,15 +1,15 @@
 //! Tests for the metabuild feature (declarative build scripts).
 
 use cargo_test_support::{
-    basic_lib_manifest, basic_manifest, is_coarse_mtime, project, registry::Package, rustc_host,
-    Project,
+    basic_lib_manifest, basic_manifest, is_coarse_mtime, trezoa, registry::Package, rustc_host,
+    Trezoa,
 };
 
 use std::str;
 
 #[cargo_test]
 fn metabuild_gated() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -43,8 +43,8 @@ Caused by:
         .run();
 }
 
-fn basic_project() -> Project {
-    project()
+fn basic_project() -> Trezoa {
+    trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -92,7 +92,7 @@ fn metabuild_basic() {
 
 #[cargo_test]
 fn metabuild_error_both() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -131,7 +131,7 @@ Caused by:
 
 #[cargo_test]
 fn metabuild_missing_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -160,7 +160,7 @@ Caused by:
 
 #[cargo_test]
 fn metabuild_optional_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -196,7 +196,7 @@ fn metabuild_optional_dep() {
 #[cargo_test]
 fn metabuild_lib_name() {
     // Test when setting `name` on [lib].
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -244,7 +244,7 @@ fn metabuild_fresh() {
     }
 
     // Check that rebuild is fresh.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -286,7 +286,7 @@ fn metabuild_fresh() {
 
 #[cargo_test]
 fn metabuild_links() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -323,7 +323,7 @@ fn metabuild_links() {
 
 #[cargo_test]
 fn metabuild_override() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -361,7 +361,7 @@ fn metabuild_override() {
 
 #[cargo_test]
 fn metabuild_workspace() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -400,7 +400,7 @@ fn metabuild_workspace() {
         .file("member2/src/lib.rs", "")
         .build();
 
-    project()
+    trezoa()
         .at("mb1")
         .file("Cargo.toml", &basic_lib_manifest("mb1"))
         .file(
@@ -409,7 +409,7 @@ fn metabuild_workspace() {
         )
         .build();
 
-    project()
+    trezoa()
         .at("mb2")
         .file("Cargo.toml", &basic_lib_manifest("mb2"))
         .file(
@@ -556,7 +556,7 @@ fn metabuild_build_plan() {
 #[cargo_test]
 fn metabuild_two_versions() {
     // Two versions of a metabuild dep with the same name.
-    let p = project()
+    let p = trezoa()
         .at("ws")
         .file(
             "Cargo.toml",
@@ -595,7 +595,7 @@ fn metabuild_two_versions() {
         .file("member2/src/lib.rs", "")
         .build();
 
-    project().at("mb1")
+    trezoa().at("mb1")
         .file("Cargo.toml", r#"
             [package]
             name = "mb"
@@ -607,7 +607,7 @@ fn metabuild_two_versions() {
         )
         .build();
 
-    project().at("mb2")
+    trezoa().at("mb2")
         .file("Cargo.toml", r#"
             [package]
             name = "mb"
@@ -658,7 +658,7 @@ fn metabuild_external_dependency() {
         .build_dep("mb", "1.0.0")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

@@ -1,12 +1,12 @@
 //! Tests for configuration values that point to programs.
 
-use cargo_test_support::{basic_lib_manifest, project, rustc_host, rustc_host_env};
+use cargo_test_support::{basic_lib_manifest, trezoa, rustc_host, rustc_host_env};
 
 #[cargo_test]
 fn pathless_tools() {
     let target = rustc_host();
 
-    let foo = project()
+    let foo = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file(
@@ -43,7 +43,7 @@ fn absolute_tools() {
         r#"/bogus/nonexistent-linker"#
     };
 
-    let foo = project()
+    let foo = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file(
@@ -83,7 +83,7 @@ fn relative_tools() {
 
     // Funky directory structure to test that relative tool paths are made absolute
     // by reference to the `.cargo/..` directory and not to (for example) the CWD.
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file("bar/Cargo.toml", &basic_lib_manifest("bar"))
         .file("bar/src/lib.rs", "")
@@ -119,7 +119,7 @@ fn relative_tools() {
 fn custom_runner() {
     let target = rustc_host();
 
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("tests/test.rs", "")
         .file("benches/bench.rs", "")
@@ -175,7 +175,7 @@ fn custom_runner() {
 // can set a custom runner via `target.'cfg(..)'.runner`
 #[cargo_test]
 fn custom_runner_cfg() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file(
             ".cargo/config",
@@ -203,7 +203,7 @@ fn custom_runner_cfg() {
 fn custom_runner_cfg_precedence() {
     let target = rustc_host();
 
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file(
             ".cargo/config",
@@ -234,7 +234,7 @@ fn custom_runner_cfg_precedence() {
 
 #[cargo_test]
 fn custom_runner_cfg_collision() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file(
             ".cargo/config",
@@ -262,7 +262,7 @@ second match `cfg(not(target_os = \"none\"))` located in [..]/foo/.cargo/config
 
 #[cargo_test]
 fn custom_runner_env() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     let key = format!("CARGO_TARGET_{}_RUNNER", rustc_host_env());
 
@@ -289,7 +289,7 @@ Caused by:
 #[cargo_test]
 fn custom_runner_env_overrides_config() {
     let target = rustc_host();
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file(
             ".cargo/config.toml",
@@ -317,7 +317,7 @@ fn custom_runner_env_overrides_config() {
 fn custom_runner_env_true() {
     // Check for a bug where "true" was interpreted as a boolean instead of
     // the executable.
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     let key = format!("CARGO_TARGET_{}_RUNNER", rustc_host_env());
 
@@ -329,7 +329,7 @@ fn custom_runner_env_true() {
 
 #[cargo_test]
 fn custom_linker_env() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     let key = format!("CARGO_TARGET_{}_LINKER", rustc_host_env());
 
@@ -342,7 +342,7 @@ fn custom_linker_env() {
 
 #[cargo_test]
 fn target_in_environment_contains_lower_case() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     let target = rustc_host();
     let env_key = format!(
@@ -365,7 +365,7 @@ fn target_in_environment_contains_lower_case() {
 #[cargo_test]
 fn cfg_ignored_fields() {
     // Test for some ignored fields in [target.'cfg()'] tables.
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"

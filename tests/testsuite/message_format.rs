@@ -1,10 +1,10 @@
 //! Tests for --message-format flag.
 
-use cargo_test_support::{basic_lib_manifest, basic_manifest, project};
+use cargo_test_support::{basic_lib_manifest, basic_manifest, trezoa};
 
 #[cargo_test]
 fn cannot_specify_two() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -24,7 +24,7 @@ fn cannot_specify_two() {
 
 #[cargo_test]
 fn double_json_works() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/main.rs", "fn main() {}")
         .build();
@@ -45,7 +45,7 @@ fn double_json_works() {
 
 #[cargo_test]
 fn cargo_renders() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -80,7 +80,7 @@ error[..]`main`[..]
 
 #[cargo_test]
 fn cargo_renders_short() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/main.rs", "")
         .build();
@@ -99,7 +99,7 @@ error[..]`main`[..]
 
 #[cargo_test]
 fn cargo_renders_ansi() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file("src/main.rs", "")
         .build();
@@ -112,7 +112,7 @@ fn cargo_renders_ansi() {
 
 #[cargo_test]
 fn cargo_renders_doctests() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file(
             "src/lib.rs",

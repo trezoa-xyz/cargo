@@ -61,8 +61,8 @@ pub fn targets(
     let package = manifest
         .package
         .as_ref()
-        .or_else(|| manifest.project.as_ref())
-        .ok_or_else(|| anyhow::format_err!("manifest has no `package` (or `project`)"))?;
+        .or_else(|| manifest.trezoa.as_ref())
+        .ok_or_else(|| anyhow::format_err!("manifest has no `package` (or `trezoa`)"))?;
 
     targets.extend(clean_bins(
         features,

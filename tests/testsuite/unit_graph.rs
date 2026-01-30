@@ -1,11 +1,11 @@
 //! Tests for --unit-graph option.
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry::Package;
 
 #[cargo_test]
 fn gated() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
     p.cargo("build --unit-graph")
         .with_status(101)
         .with_stderr(
@@ -30,7 +30,7 @@ fn simple() {
         .publish();
     Package::new("c", "1.0.0").feature("featc", &[]).publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

@@ -2,13 +2,13 @@
 
 use super::config::{assert_error, assert_match, read_output, write_config, ConfigBuilder};
 use cargo::util::config::Definition;
-use cargo_test_support::{paths, project};
+use cargo_test_support::{paths, trezoa};
 use std::{collections::HashMap, fs};
 
 #[cargo_test]
 fn config_gated() {
     // Requires -Zunstable-options
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("build --config --config build.jobs=1")
         .with_status(101)

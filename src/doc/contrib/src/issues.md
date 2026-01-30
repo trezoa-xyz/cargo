@@ -61,7 +61,7 @@ category they are related to. The Cargo team typically manages assigning
 labels. The labels use a naming convention with short prefixes and colors to
 indicate the kind of label:
 
-* Yellow, **A**-prefixed labels state which **area** of the project an issue
+* Yellow, **A**-prefixed labels state which **area** of the trezoa an issue
   relates to.
 
 * Light purple, **C**-prefixed labels represent the **category** of an issue.

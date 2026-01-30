@@ -2,7 +2,7 @@
 
 use cargo_test_support::registry::Package;
 use cargo_test_support::{
-    basic_bin_manifest, basic_manifest, git, main_file, project, project_in, rustc_host,
+    basic_bin_manifest, basic_manifest, git, main_file, trezoa, trezoa_in, rustc_host,
 };
 use glob::GlobError;
 use std::env;
@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 
 #[cargo_test]
 fn cargo_clean_simple() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -24,7 +24,7 @@ fn cargo_clean_simple() {
 
 #[cargo_test]
 fn different_dir() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .file("src/bar/a.rs", "")
@@ -39,7 +39,7 @@ fn different_dir() {
 
 #[cargo_test]
 fn clean_multiple_packages() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -90,7 +90,7 @@ fn clean_multiple_packages() {
 
 #[cargo_test]
 fn clean_multiple_packages_in_glob_char_path() {
-    let p = project_in("[d1]")
+    let p = trezoa_in("[d1]")
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file("src/foo.rs", &main_file(r#""i am foo""#, &[]))
         .build();
@@ -125,7 +125,7 @@ fn get_build_artifacts(path: &PathBuf) -> Vec<Result<PathBuf, GlobError>> {
 
 #[cargo_test]
 fn clean_release() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -168,7 +168,7 @@ fn clean_release() {
 
 #[cargo_test]
 fn clean_doc() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -200,7 +200,7 @@ fn clean_doc() {
 
 #[cargo_test]
 fn build_script() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -248,13 +248,13 @@ fn build_script() {
 
 #[cargo_test]
 fn clean_git() {
-    let git = git::new("dep", |project| {
-        project
+    let git = git::new("dep", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep", "0.5.0"))
             .file("src/lib.rs", "")
     });
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -280,7 +280,7 @@ fn clean_git() {
 
 #[cargo_test]
 fn registry() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -305,7 +305,7 @@ fn registry() {
 
 #[cargo_test]
 fn clean_verbose() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -338,7 +338,7 @@ fn clean_verbose() {
 
 #[cargo_test]
 fn clean_remove_rlib_rmeta() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -366,7 +366,7 @@ fn package_cleans_all_the_things() {
     for crate_type in &["rlib", "dylib", "cdylib", "staticlib", "proc-macro"] {
         // Try each crate type individually since the behavior changes when
         // they are combined.
-        let p = project()
+        let p = trezoa()
             .file(
                 "Cargo.toml",
                 &format!(
@@ -387,7 +387,7 @@ fn package_cleans_all_the_things() {
         p.cargo("clean -p foo-bar").run();
         assert_all_clean(&p.build_dir());
     }
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -487,7 +487,7 @@ fn clean_spec_multiple() {
     Package::new("bar", "1.0.0").publish();
     Package::new("bar", "2.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -545,7 +545,7 @@ fn clean_spec_reserved() {
         .file("build.rs", "fn main() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

@@ -7,7 +7,7 @@ use std::process::Command;
 
 use cargo_test_support::git;
 use cargo_test_support::paths;
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry::Package;
 
 use url::Url;
@@ -20,7 +20,7 @@ fn find_index() -> PathBuf {
 fn run_test(path_env: Option<&OsStr>) {
     const N: usize = 50;
 
-    let foo = project()
+    let foo = trezoa()
         .file(
             "Cargo.toml",
             r#"

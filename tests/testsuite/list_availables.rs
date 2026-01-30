@@ -1,7 +1,7 @@
 //! Tests for packages/target filter flags giving suggestions on which
 //! packages/targets are available.
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 
 const EXAMPLE: u8 = 1 << 0;
 const BIN: u8 = 1 << 1;
@@ -10,7 +10,7 @@ const BENCH: u8 = 1 << 3;
 const PACKAGE: u8 = 1 << 4;
 
 fn list_availables_test(command: &str, targets: u8) {
-    let full_project = project()
+    let full_project = trezoa()
         .file("examples/a.rs", "fn main() { }")
         .file("examples/b.rs", "fn main() { }")
         .file("benches/bench1.rs", "")
@@ -102,7 +102,7 @@ Possible packages/workspace members:
             .run();
     }
 
-    let empty_project = project().file("src/lib.rs", "").build();
+    let empty_project = trezoa().file("src/lib.rs", "").build();
 
     if targets & EXAMPLE != 0 {
         empty_project

@@ -1,14 +1,14 @@
 //! Tests for targets with `rust-version`.
 
-use cargo_test_support::{project, registry::Package};
+use cargo_test_support::{trezoa, registry::Package};
 
 #[cargo_test]
 fn rust_version_satisfied() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             authors = []
@@ -26,11 +26,11 @@ fn rust_version_satisfied() {
 
 #[cargo_test]
 fn rust_version_bad_caret() {
-    project()
+    trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             authors = []
@@ -52,11 +52,11 @@ fn rust_version_bad_caret() {
 
 #[cargo_test]
 fn rust_version_bad_pre_release() {
-    project()
+    trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             authors = []
@@ -78,11 +78,11 @@ fn rust_version_bad_pre_release() {
 
 #[cargo_test]
 fn rust_version_bad_nonsense() {
-    project()
+    trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             authors = []
@@ -104,11 +104,11 @@ fn rust_version_bad_nonsense() {
 
 #[cargo_test]
 fn rust_version_too_high() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             authors = []
@@ -137,7 +137,7 @@ fn rust_version_dependency_fails() {
         .file("src/lib.rs", "fn other_stuff() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -167,11 +167,11 @@ fn rust_version_dependency_fails() {
 
 #[cargo_test]
 fn rust_version_older_than_edition() {
-    project()
+    trezoa()
         .file(
             "Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             authors = []

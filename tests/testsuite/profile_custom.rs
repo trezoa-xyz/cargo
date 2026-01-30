@@ -1,11 +1,11 @@
 //! Tests for named profiles.
 
 use cargo_test_support::paths::CargoPathExt;
-use cargo_test_support::{basic_lib_manifest, project};
+use cargo_test_support::{basic_lib_manifest, trezoa};
 
 #[cargo_test]
 fn inherits_on_release() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -33,7 +33,7 @@ fn inherits_on_release() {
 
 #[cargo_test]
 fn missing_inherits() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -62,7 +62,7 @@ fn missing_inherits() {
 
 #[cargo_test]
 fn invalid_profile_name() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -96,7 +96,7 @@ Caused by:
 #[cargo_test]
 #[ignore] // dir-name is currently disabled
 fn invalid_dir_name() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -128,7 +128,7 @@ Caused by:
 
 #[cargo_test]
 fn dir_name_disabled() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -161,7 +161,7 @@ Caused by:
 
 #[cargo_test]
 fn invalid_inherits() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -189,7 +189,7 @@ fn invalid_inherits() {
 
 #[cargo_test]
 fn non_existent_inherits() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -218,7 +218,7 @@ fn non_existent_inherits() {
 
 #[cargo_test]
 fn self_inherits() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -247,7 +247,7 @@ fn self_inherits() {
 
 #[cargo_test]
 fn inherits_loop() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -280,7 +280,7 @@ fn inherits_loop() {
 
 #[cargo_test]
 fn overrides_with_custom() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -350,7 +350,7 @@ fn overrides_with_custom() {
 
 #[cargo_test]
 fn conflicting_usage() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -464,7 +464,7 @@ Remove one flag or the other to continue.
 
 #[cargo_test]
 fn clean_custom_dirname() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -547,7 +547,7 @@ fn clean_custom_dirname() {
 
 #[cargo_test]
 fn unknown_profile() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -572,7 +572,7 @@ fn unknown_profile() {
 
 #[cargo_test]
 fn reserved_profile_names() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -669,7 +669,7 @@ Caused by:
 #[cargo_test]
 fn legacy_commands_support_custom() {
     // These commands have had `--profile` before custom named profiles.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -702,7 +702,7 @@ fn legacy_commands_support_custom() {
 fn legacy_rustc() {
     // `cargo rustc` historically has supported dev/test/bench/check
     // other profiles are covered in check::rustc_check
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

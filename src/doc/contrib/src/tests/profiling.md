@@ -28,13 +28,13 @@ the primary parts that affect this are:
 * Running the resolver.
 * Querying the index.
 * Checking git dependencies.
-* Scanning the local project.
+* Scanning the local trezoa.
 * Building the unit dependency graph.
 
 One way to test this is to use [hyperfine]. This is a tool that can be used to
 measure the difference between different commands and settings. Usually this
 is done by measuring the time it takes for `cargo build` to finish in a large
-project where the build is fresh (no actual compilation is performed). Just
+trezoa where the build is fresh (no actual compilation is performed). Just
 run `cargo build` once before using hyperfine.
 
 [hyperfine]: https://github.com/sharkdp/hyperfine

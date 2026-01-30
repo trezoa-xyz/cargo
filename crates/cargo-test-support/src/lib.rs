@@ -183,38 +183,38 @@ impl SymlinkBuilder {
     }
 }
 
-/// A cargo project to run tests against.
+/// A cargo trezoa to run tests against.
 ///
-/// See [`ProjectBuilder`] or [`Project::from_template`] to get started.
-pub struct Project {
+/// See [`ProjectBuilder`] or [`Trezoa::from_template`] to get started.
+pub struct Trezoa {
     root: PathBuf,
 }
 
-/// Create a project to run tests against
+/// Create a trezoa to run tests against
 ///
-/// The project can be constructed programmatically or from the filesystem with [`Project::from_template`]
+/// The trezoa can be constructed programmatically or from the filesystem with [`Trezoa::from_template`]
 #[must_use]
 pub struct ProjectBuilder {
-    root: Project,
+    root: Trezoa,
     files: Vec<FileBuilder>,
     symlinks: Vec<SymlinkBuilder>,
     no_manifest: bool,
 }
 
 impl ProjectBuilder {
-    /// Root of the project, ex: `/path/to/cargo/target/cit/t0/foo`
+    /// Root of the trezoa, ex: `/path/to/cargo/target/cit/t0/foo`
     pub fn root(&self) -> PathBuf {
         self.root.root()
     }
 
-    /// Project's debug dir, ex: `/path/to/cargo/target/cit/t0/foo/target/debug`
+    /// Trezoa's debug dir, ex: `/path/to/cargo/target/cit/t0/foo/target/debug`
     pub fn target_debug_dir(&self) -> PathBuf {
         self.root.target_debug_dir()
     }
 
     pub fn new(root: PathBuf) -> ProjectBuilder {
         ProjectBuilder {
-            root: Project { root },
+            root: Trezoa { root },
             files: vec![],
             symlinks: vec![],
             no_manifest: false,
@@ -222,19 +222,19 @@ impl ProjectBuilder {
     }
 
     pub fn at<P: AsRef<Path>>(mut self, path: P) -> Self {
-        self.root = Project {
+        self.root = Trezoa {
             root: paths::root().join(path),
         };
         self
     }
 
-    /// Adds a file to the project.
+    /// Adds a file to the trezoa.
     pub fn file<B: AsRef<Path>>(mut self, path: B, body: &str) -> Self {
         self._file(path.as_ref(), body, false);
         self
     }
 
-    /// Adds an executable file to the project.
+    /// Adds an executable file to the trezoa.
     pub fn executable<B: AsRef<Path>>(mut self, path: B, body: &str) -> Self {
         self._file(path.as_ref(), body, true);
         self
@@ -248,7 +248,7 @@ impl ProjectBuilder {
         ));
     }
 
-    /// Adds a symlink to a file to the project.
+    /// Adds a symlink to a file to the trezoa.
     pub fn symlink<T: AsRef<Path>>(mut self, dst: T, src: T) -> Self {
         self.symlinks.push(SymlinkBuilder::new(
             self.root.root().join(dst),
@@ -271,8 +271,8 @@ impl ProjectBuilder {
         self
     }
 
-    /// Creates the project.
-    pub fn build(mut self) -> Project {
+    /// Creates the trezoa.
+    pub fn build(mut self) -> Trezoa {
         // First, clean the directory if it already exists
         self.rm_root();
 
@@ -294,7 +294,7 @@ impl ProjectBuilder {
         for file in self.files.iter_mut() {
             file.mk();
             if is_coarse_mtime() {
-                // Place the entire project 1 second in the past to ensure
+                // Place the entire trezoa 1 second in the past to ensure
                 // that if cargo is called multiple times, the 2nd call will
                 // see targets as "fresh". Without this, if cargo finishes in
                 // under 1 second, the second call will see the mtime of
@@ -316,26 +316,26 @@ impl ProjectBuilder {
     }
 }
 
-impl Project {
-    /// Copy the test project from a fixed state
+impl Trezoa {
+    /// Copy the test trezoa from a fixed state
     pub fn from_template(template_path: impl AsRef<std::path::Path>) -> Self {
         let root = paths::root();
-        let project_root = root.join("case");
-        snapbox::path::copy_template(template_path.as_ref(), &project_root).unwrap();
-        Self { root: project_root }
+        let trezoa_root = root.join("case");
+        snapbox::path::copy_template(template_path.as_ref(), &trezoa_root).unwrap();
+        Self { root: trezoa_root }
     }
 
-    /// Root of the project, ex: `/path/to/cargo/target/cit/t0/foo`
+    /// Root of the trezoa, ex: `/path/to/cargo/target/cit/t0/foo`
     pub fn root(&self) -> PathBuf {
         self.root.clone()
     }
 
-    /// Project's target dir, ex: `/path/to/cargo/target/cit/t0/foo/target`
+    /// Trezoa's target dir, ex: `/path/to/cargo/target/cit/t0/foo/target`
     pub fn build_dir(&self) -> PathBuf {
         self.root().join("target")
     }
 
-    /// Project's debug dir, ex: `/path/to/cargo/target/cit/t0/foo/target/debug`
+    /// Trezoa's debug dir, ex: `/path/to/cargo/target/cit/t0/foo/target/debug`
     pub fn target_debug_dir(&self) -> PathBuf {
         self.build_dir().join("debug")
     }
@@ -381,7 +381,7 @@ impl Project {
     }
 
     /// Returns an iterator of paths matching the glob pattern, which is
-    /// relative to the project root.
+    /// relative to the trezoa root.
     pub fn glob<P: AsRef<Path>>(&self, pattern: P) -> glob::Paths {
         let pattern = self.root().join(pattern);
         glob::glob(pattern.to_str().expect("failed to convert pattern to str"))
@@ -393,7 +393,7 @@ impl Project {
         FileBuilder::new(self.root().join(path), body, false).mk()
     }
 
-    /// Creates a `ProcessBuilder` to run a program in the project
+    /// Creates a `ProcessBuilder` to run a program in the trezoa
     /// and wrap it in an Execs to assert on the execution.
     /// Example:
     ///         p.process(&p.bin("foo"))
@@ -443,7 +443,7 @@ impl Project {
         self.read_file("Cargo.lock")
     }
 
-    /// Returns the contents of a path in the project root
+    /// Returns the contents of a path in the trezoa root
     pub fn read_file(&self, path: &str) -> String {
         let full = self.root().join(path);
         fs::read_to_string(&full)
@@ -480,18 +480,18 @@ impl Project {
     }
 }
 
-// Generates a project layout
-pub fn project() -> ProjectBuilder {
+// Generates a trezoa layout
+pub fn trezoa() -> ProjectBuilder {
     ProjectBuilder::new(paths::root().join("foo"))
 }
 
-// Generates a project layout in given directory
-pub fn project_in(dir: &str) -> ProjectBuilder {
+// Generates a trezoa layout in given directory
+pub fn trezoa_in(dir: &str) -> ProjectBuilder {
     ProjectBuilder::new(paths::root().join(dir).join("foo"))
 }
 
-// Generates a project layout inside our fake home dir
-pub fn project_in_home(name: &str) -> ProjectBuilder {
+// Generates a trezoa layout inside our fake home dir
+pub fn trezoa_in_home(name: &str) -> ProjectBuilder {
     ProjectBuilder::new(paths::home().join(name))
 }
 

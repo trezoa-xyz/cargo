@@ -371,7 +371,7 @@ links = "foo"
 #### The `exclude` and `include` fields
 
 The `exclude` and `include` fields can be used to explicitly specify which
-files are included when packaging a project to be [published][publishing],
+files are included when packaging a trezoa to be [published][publishing],
 and certain kinds of change tracking (described below).
 The patterns specified in the `exclude` field identify a set of files that are
 not included, and the patterns in `include` specify files that are explicitly
@@ -587,7 +587,7 @@ more detail.
 <script>
 (function() {
     var fragments = {
-        "#the-project-layout": "../guide/project-layout.html",
+        "#the-trezoa-layout": "../guide/trezoa-layout.html",
         "#examples": "cargo-targets.html#examples",
         "#tests": "cargo-targets.html#tests",
         "#integration-tests": "cargo-targets.html#integration-tests",

@@ -1,6 +1,6 @@
 //! Tests for target filter flags with glob patterns.
 
-use cargo_test_support::{project, Project};
+use cargo_test_support::{trezoa, Trezoa};
 
 #[cargo_test]
 fn build_example() {
@@ -524,8 +524,8 @@ fn rustc_test() {
         .run();
 }
 
-fn full_project() -> Project {
-    project()
+fn full_project() -> Trezoa {
+    trezoa()
         .file("examples/example1.rs", "fn main() { }")
         .file("examples/example2.rs", "fn main() { }")
         .file("benches/bench1.rs", "")

@@ -14,9 +14,9 @@ pub fn cli() -> App {
 
 pub fn exec(config: &mut Config, args: &ArgMatches) -> CliResult {
     let opts = args.new_options(config)?;
-    let project_kind = ops::init(&opts, config)?;
+    let trezoa_kind = ops::init(&opts, config)?;
     config
         .shell()
-        .status("Created", format!("{} package", project_kind))?;
+        .status("Created", format!("{} package", trezoa_kind))?;
     Ok(())
 }

@@ -1,10 +1,10 @@
 //! Tests for `[env]` config.
 
-use cargo_test_support::{basic_bin_manifest, project};
+use cargo_test_support::{basic_bin_manifest, trezoa};
 
 #[cargo_test]
 fn env_basic() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file(
             "src/main.rs",
@@ -33,7 +33,7 @@ fn env_basic() {
 
 #[cargo_test]
 fn env_invalid() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file(
             "src/main.rs",
@@ -59,7 +59,7 @@ fn env_invalid() {
 
 #[cargo_test]
 fn env_force() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo"))
         .file(
             "src/main.rs",
@@ -95,7 +95,7 @@ fn env_force() {
 
 #[cargo_test]
 fn env_relative() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("foo2"))
         .file(
             "src/main.rs",
@@ -129,7 +129,7 @@ fn env_relative() {
 
 #[cargo_test]
 fn env_no_override() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_bin_manifest("unchanged"))
         .file(
             "src/main.rs",

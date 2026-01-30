@@ -57,9 +57,9 @@ available at <https://rust-lang.org>.
 ### Manifest Commands
 
 {{man "cargo-generate-lockfile" 1}}\
-&nbsp;&nbsp;&nbsp;&nbsp;Generate `Cargo.lock` for a project.
+&nbsp;&nbsp;&nbsp;&nbsp;Generate `Cargo.lock` for a trezoa.
 
-{{man "cargo-locate-project" 1}}\
+{{man "cargo-locate-trezoa" 1}}\
 &nbsp;&nbsp;&nbsp;&nbsp;Print a JSON representation of a `Cargo.toml` file's location.
 
 {{man "cargo-metadata" 1}}\
@@ -77,7 +77,7 @@ available at <https://rust-lang.org>.
 {{man "cargo-vendor" 1}}\
 &nbsp;&nbsp;&nbsp;&nbsp;Vendor all dependencies locally.
 
-{{man "cargo-verify-project" 1}}\
+{{man "cargo-verify-trezoa" 1}}\
 &nbsp;&nbsp;&nbsp;&nbsp;Check correctness of crate manifest.
 
 ### Package Commands

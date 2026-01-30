@@ -1,14 +1,14 @@
 //! Tests for --out-dir flag.
 
 use cargo_test_support::sleep_ms;
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 use std::env;
 use std::fs;
 use std::path::Path;
 
 #[cargo_test]
 fn binary_with_debug() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("Hello, World!") }"#)
         .build();
 
@@ -27,11 +27,11 @@ fn binary_with_debug() {
 
 #[cargo_test]
 fn static_library_with_debug() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -63,11 +63,11 @@ fn static_library_with_debug() {
 
 #[cargo_test]
 fn dynamic_library_with_debug() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -100,11 +100,11 @@ fn dynamic_library_with_debug() {
 
 #[cargo_test]
 fn rlib_with_debug() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -135,11 +135,11 @@ fn rlib_with_debug() {
 
 #[cargo_test]
 fn include_only_the_binary_from_the_current_package() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -180,7 +180,7 @@ fn include_only_the_binary_from_the_current_package() {
 
 #[cargo_test]
 fn out_dir_is_a_file() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("Hello, World!") }"#)
         .file("out", "")
         .build();
@@ -194,7 +194,7 @@ fn out_dir_is_a_file() {
 
 #[cargo_test]
 fn replaces_artifacts() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("foo") }"#)
         .build();
 
@@ -224,7 +224,7 @@ fn replaces_artifacts() {
 
 #[cargo_test]
 fn avoid_build_scripts() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -257,7 +257,7 @@ fn avoid_build_scripts() {
 
 #[cargo_test]
 fn cargo_build_out_dir() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", r#"fn main() { println!("Hello, World!") }"#)
         .file(
             ".cargo/config",

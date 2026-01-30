@@ -1,12 +1,12 @@
 //! Tests for the `cargo generate-lockfile` command.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_manifest, paths, project, ProjectBuilder};
+use cargo_test_support::{basic_manifest, paths, trezoa, ProjectBuilder};
 use std::fs;
 
 #[cargo_test]
 fn adding_and_removing_packages() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("bar/Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file("bar/src/lib.rs", "")
@@ -60,7 +60,7 @@ fn adding_and_removing_packages() {
 fn no_index_update() {
     Package::new("serde", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -89,7 +89,7 @@ fn no_index_update() {
 
 #[cargo_test]
 fn preserve_metadata() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("bar/Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file("bar/src/lib.rs", "")
@@ -119,7 +119,7 @@ foo = "bar"
 
 #[cargo_test]
 fn preserve_line_endings_issue_2076() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file("bar/Cargo.toml", &basic_manifest("bar", "0.0.1"))
         .file("bar/src/lib.rs", "")
@@ -147,7 +147,7 @@ fn preserve_line_endings_issue_2076() {
 
 #[cargo_test]
 fn cargo_update_generate_lockfile() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
 
     let lockfile = p.root().join("Cargo.lock");
     assert!(!lockfile.is_file());

@@ -6,14 +6,14 @@ use std::net::TcpListener;
 use std::process::{Child, Stdio};
 use std::thread;
 
-use cargo_test_support::{project, slow_cpu_multiplier};
+use cargo_test_support::{trezoa, slow_cpu_multiplier};
 
 #[cargo_test]
 fn ctrl_c_kills_everyone() {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let addr = listener.local_addr().unwrap();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

@@ -1,12 +1,12 @@
 //! Tests for inheriting Cargo.toml fields with field.workspace = true
 use cargo_test_support::registry::{Dependency, Package};
 use cargo_test_support::{
-    basic_lib_manifest, basic_manifest, git, path2url, paths, project, publish, registry,
+    basic_lib_manifest, basic_manifest, git, path2url, paths, trezoa, publish, registry,
 };
 
 #[cargo_test]
 fn permit_additional_workspace_fields() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -67,7 +67,7 @@ fn permit_additional_workspace_fields() {
 
 #[cargo_test]
 fn deny_optional_dependencies() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -112,7 +112,7 @@ Caused by:
 fn inherit_own_workspace_fields() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(
@@ -239,13 +239,13 @@ repository = "https://gitlab.com/rust-lang/rust"
 
 #[cargo_test]
 fn inherit_own_dependencies() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
             cargo-features = ["workspace-inheritance"]
 
-            [project]
+            [trezoa]
             name = "bar"
             version = "0.2.0"
             authors = []
@@ -381,13 +381,13 @@ version = "0.8"
 
 #[cargo_test]
 fn inherit_own_detailed_dependencies() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
             cargo-features = ["workspace-inheritance"]
 
-            [project]
+            [trezoa]
             name = "bar"
             version = "0.2.0"
             authors = []
@@ -489,7 +489,7 @@ features = ["testing"]
 fn inherit_from_own_undefined_field() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(
@@ -540,13 +540,13 @@ fn inherited_dependencies_union_features() {
     Package::new("fancy_dep", "0.2.4").publish();
     Package::new("dancy_dep", "0.6.8").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
             cargo-features = ["workspace-inheritance"]
 
-            [project]
+            [trezoa]
             name = "bar"
             version = "0.2.0"
             authors = []
@@ -590,7 +590,7 @@ fn inherited_dependencies_union_features() {
 fn inherit_workspace_fields() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(
@@ -735,7 +735,7 @@ repository = "https://gitlab.com/rust-lang/rust"
 
 #[cargo_test]
 fn inherit_dependencies() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -752,7 +752,7 @@ fn inherit_dependencies() {
             r#"
             cargo-features = ["workspace-inheritance"]
 
-            [project]
+            [trezoa]
             workspace = ".."
             name = "bar"
             version = "0.2.0"
@@ -880,7 +880,7 @@ version = "0.8"
 
 #[cargo_test]
 fn inherit_target_dependencies() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -895,7 +895,7 @@ fn inherit_target_dependencies() {
             r#"
             cargo-features = ["workspace-inheritance"]
 
-            [project]
+            [trezoa]
             workspace = ".."
             name = "bar"
             version = "0.2.0"
@@ -933,7 +933,7 @@ fn inherit_target_dependencies() {
 fn inherit_dependency_override_optional() {
     Package::new("dep", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -948,7 +948,7 @@ fn inherit_dependency_override_optional() {
             r#"
             cargo-features = ["workspace-inheritance"]
 
-            [project]
+            [trezoa]
             workspace = ".."
             name = "bar"
             version = "0.2.0"
@@ -983,13 +983,13 @@ fn inherit_dependency_features() {
     Package::new("fancy_dep", "0.2.4").publish();
     Package::new("dancy_dep", "0.6.8").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
             cargo-features = ["workspace-inheritance"]
 
-            [project]
+            [trezoa]
             name = "bar"
             version = "0.2.0"
             authors = []
@@ -1028,8 +1028,8 @@ fn inherit_dependency_features() {
 
 #[cargo_test]
 fn inherit_detailed_dependencies() {
-    let git_project = git::new("detailed", |project| {
-        project
+    let git_project = git::new("detailed", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_lib_manifest("detailed"))
             .file(
                 "src/detailed.rs",
@@ -1047,7 +1047,7 @@ fn inherit_detailed_dependencies() {
     let head = repo.find_commit(head).unwrap();
     repo.branch("branchy", &head, true).unwrap();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1065,7 +1065,7 @@ fn inherit_detailed_dependencies() {
             r#"
             cargo-features = ["workspace-inheritance"]
 
-            [project]
+            [trezoa]
             workspace = ".."
             name = "bar"
             version = "0.2.0"
@@ -1095,7 +1095,7 @@ fn inherit_detailed_dependencies() {
 
 #[cargo_test]
 fn inherit_path_dependencies() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1110,7 +1110,7 @@ fn inherit_path_dependencies() {
             r#"
             cargo-features = ["workspace-inheritance"]
 
-            [project]
+            [trezoa]
             workspace = ".."
             name = "bar"
             version = "0.2.0"
@@ -1143,7 +1143,7 @@ fn inherit_path_dependencies() {
 fn error_workspace_false() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(
@@ -1187,7 +1187,7 @@ Caused by:
 fn error_workspace_dependency_looked_for_workspace_itself() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(
@@ -1232,7 +1232,7 @@ Caused by:
 fn error_malformed_workspace_root() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(
@@ -1285,7 +1285,7 @@ Caused by:
 fn error_no_root_workspace() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(
@@ -1325,7 +1325,7 @@ Caused by:
 
 #[cargo_test]
 fn error_inherit_unspecified_dependency() {
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(
@@ -1375,7 +1375,7 @@ Caused by:
 fn workspace_inheritance_not_enabled() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(
@@ -1419,7 +1419,7 @@ Caused by:
 fn nightly_required() {
     registry::init();
 
-    let p = project().build();
+    let p = trezoa().build();
 
     let _ = git::repo(&paths::root().join("foo"))
         .file(

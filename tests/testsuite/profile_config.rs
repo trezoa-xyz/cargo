@@ -2,11 +2,11 @@
 
 use cargo_test_support::paths::CargoPathExt;
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_lib_manifest, paths, project};
+use cargo_test_support::{basic_lib_manifest, paths, trezoa};
 
 #[cargo_test]
 fn profile_config_validate_warnings() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file(
@@ -46,7 +46,7 @@ fn profile_config_validate_warnings() {
 #[cargo_test]
 fn profile_config_error_paths() {
     // Errors in config show where the error is located.
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file(
@@ -80,7 +80,7 @@ Caused by:
 
 #[cargo_test]
 fn profile_config_validate_errors() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file(
@@ -107,7 +107,7 @@ Caused by:
 
 #[cargo_test]
 fn profile_config_syntax_errors() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file(
@@ -134,7 +134,7 @@ Caused by:
 
 #[cargo_test]
 fn profile_config_override_spec_multiple() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -176,7 +176,7 @@ found package specs: bar, bar@0.5.0",
 #[cargo_test]
 fn profile_config_all_options() {
     // Ensure all profile options are supported.
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() {}")
         .file(
             ".cargo/config",
@@ -219,7 +219,7 @@ fn profile_config_all_options() {
 #[cargo_test]
 fn profile_config_override_precedence() {
     // Config values take precedence over manifest values.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -263,7 +263,7 @@ fn profile_config_override_precedence() {
 
 #[cargo_test]
 fn profile_config_no_warn_unknown_override() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file(
@@ -282,7 +282,7 @@ fn profile_config_no_warn_unknown_override() {
 
 #[cargo_test]
 fn profile_config_mixed_types() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_lib_manifest("foo"))
         .file("src/lib.rs", "")
         .file(
@@ -401,7 +401,7 @@ fn named_config_profile() {
 #[cargo_test]
 fn named_env_profile() {
     // Environment variables used to define a named profile.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -425,7 +425,7 @@ fn test_with_dev_profile() {
     // The `test` profile inherits from `dev` for both local crates and
     // dependencies.
     Package::new("somedep", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

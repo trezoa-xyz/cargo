@@ -5,15 +5,15 @@ use cargo_test_support::install::{
 };
 use cargo_test_support::is_nightly;
 use cargo_test_support::paths::CargoPathExt;
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 
 #[cargo_test]
 fn build_bin_default_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -64,11 +64,11 @@ Consider enabling them by passing, e.g., `--features=\"a\"`
 
 #[cargo_test]
 fn build_bin_arg_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -90,11 +90,11 @@ fn build_bin_arg_features() {
 
 #[cargo_test]
 fn build_bin_multiple_required_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -135,11 +135,11 @@ fn build_bin_multiple_required_features() {
 
 #[cargo_test]
 fn build_example_default_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -172,11 +172,11 @@ Consider enabling them by passing, e.g., `--features=\"a\"`
 
 #[cargo_test]
 fn build_example_arg_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -198,11 +198,11 @@ fn build_example_arg_features() {
 
 #[cargo_test]
 fn build_example_multiple_required_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -268,11 +268,11 @@ Consider enabling them by passing, e.g., `--features=\"a\"`
 
 #[cargo_test]
 fn test_default_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -326,11 +326,11 @@ Consider enabling them by passing, e.g., `--features=\"a\"`
 
 #[cargo_test]
 fn test_arg_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -359,11 +359,11 @@ fn test_arg_features() {
 
 #[cargo_test]
 fn test_multiple_required_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -421,11 +421,11 @@ fn bench_default_features() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -494,11 +494,11 @@ fn bench_arg_features() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -542,11 +542,11 @@ fn bench_multiple_required_features() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -619,11 +619,11 @@ fn bench_multiple_required_features() {
 
 #[cargo_test]
 fn install_default_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -703,11 +703,11 @@ Caused by:
 
 #[cargo_test]
 fn install_arg_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -730,11 +730,11 @@ fn install_arg_features() {
 
 #[cargo_test]
 fn install_multiple_required_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -848,11 +848,11 @@ fn install_multiple_required_features() {
 
 #[cargo_test]
 fn dep_feature_in_toml() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -894,7 +894,7 @@ fn dep_feature_in_toml() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.0.1"
                 authors = []
@@ -949,11 +949,11 @@ fn dep_feature_in_toml() {
 
 #[cargo_test]
 fn dep_feature_in_cmd_line() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1005,7 +1005,7 @@ fn dep_feature_in_cmd_line() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.0.1"
                 authors = []
@@ -1107,11 +1107,11 @@ Consider enabling them by passing, e.g., `--features=\"bar/a\"`
 
 #[cargo_test]
 fn test_skips_compiling_bin_with_missing_required_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1173,11 +1173,11 @@ error[E0463]: can't find crate for `bar`",
 
 #[cargo_test]
 fn run_default() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1210,11 +1210,11 @@ Consider enabling them by passing, e.g., `--features=\"a\"`
 
 #[cargo_test]
 fn run_default_multiple_required_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1259,7 +1259,7 @@ available binaries: foo1, foo2, foo3",
 #[cargo_test]
 fn renamed_required_features() {
     // Test that required-features uses renamed package feature names.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

@@ -193,7 +193,7 @@ similar to the <code>test</code> profile.</li>
 
 <dt class="option-term" id="option-cargo-rustc---ignore-rust-version"><a class="option-trezoaanchor" href="#option-cargo-rustc---ignore-rust-version"></a><code>--ignore-rust-version</code></dt>
 <dd class="option-desc">Build the target even if the selected Rust compiler is older than the
-required Rust version as configured in the project's <code>rust-version</code> field.</dd>
+required Rust version as configured in the trezoa's <code>rust-version</code> field.</dd>
 
 
 

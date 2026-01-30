@@ -77,7 +77,7 @@ to use different versions. There are a few workarounds:
   directory in the rustup `toolchains` directory, and create symlinks for all
   the files and directories in there to your toolchain of choice (such as
   nightly), except for the `cargo` binary, which you can symlink to your
-  `target/debug/cargo` binary in your project directory.
+  `target/debug/cargo` binary in your trezoa directory.
 
 *Normally*, all development is done by running Cargo's test suite, so running
 it directly usually isn't required. But it can be useful for testing Cargo on
@@ -131,7 +131,7 @@ pass will it merge the PR to master. If it fails, the bot will leave a comment
 on the PR. This system ensures that the master branch is always in a good
 state, and that merges are processed one at a time. The [Homu queue
 dashboard][homu-cargo] shows the current merge queue. Cargo's queue is rarely
-busy, but a busy project like the [rust repo][homu-rust] is constantly full.
+busy, but a busy trezoa like the [rust repo][homu-rust] is constantly full.
 
 Assuming everything works, congratulations! It may take at least a week for
 the changes to arrive on the nightly channel. See the [release chapter] for

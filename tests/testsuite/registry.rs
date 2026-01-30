@@ -5,7 +5,7 @@ use cargo_test_support::paths::{self, CargoPathExt};
 use cargo_test_support::registry::{
     self, registry_path, serve_registry, Dependency, Package, RegistryServer,
 };
-use cargo_test_support::{basic_manifest, project, Execs, Project};
+use cargo_test_support::{basic_manifest, trezoa, Execs, Trezoa};
 use cargo_test_support::{cargo_process, registry::registry_url};
 use cargo_test_support::{git, install::cargo_home, t};
 use cargo_util::paths::remove_dir_all;
@@ -14,13 +14,13 @@ use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
 use std::process::Stdio;
 
-fn cargo_http(p: &Project, s: &str) -> Execs {
+fn cargo_http(p: &Trezoa, s: &str) -> Execs {
     let mut e = p.cargo(s);
     e.arg("-Zhttp-registry").masquerade_as_nightly_cargo();
     e
 }
 
-fn cargo_stable(p: &Project, s: &str) -> Execs {
+fn cargo_stable(p: &Trezoa, s: &str) -> Execs {
     p.cargo(s)
 }
 
@@ -59,12 +59,12 @@ fn simple_git() {
     simple(cargo_stable);
 }
 
-fn simple(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn simple(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -118,12 +118,12 @@ fn deps_git() {
     deps(cargo_stable);
 }
 
-fn deps(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn deps(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -167,14 +167,14 @@ fn nonexistent_git() {
     nonexistent(cargo_stable);
 }
 
-fn nonexistent(cargo: fn(&Project, &str) -> Execs) {
+fn nonexistent(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("init", "0.0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -210,14 +210,14 @@ fn wrong_case_git() {
     wrong_case(cargo_stable);
 }
 
-fn wrong_case(cargo: fn(&Project, &str) -> Execs) {
+fn wrong_case(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("init", "0.0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -256,14 +256,14 @@ fn mis_hyphenated_git() {
     mis_hyphenated(cargo_stable);
 }
 
-fn mis_hyphenated(cargo: fn(&Project, &str) -> Execs) {
+fn mis_hyphenated(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("mis-hyphenated", "0.0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -302,12 +302,12 @@ fn wrong_version_git() {
     wrong_version(cargo_stable);
 }
 
-fn wrong_version(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn wrong_version(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -361,12 +361,12 @@ fn bad_cksum_git() {
     bad_cksum(cargo_stable);
 }
 
-fn bad_cksum(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn bad_cksum(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -409,14 +409,14 @@ fn update_registry_git() {
     update_registry(cargo_stable);
 }
 
-fn update_registry(cargo: fn(&Project, &str) -> Execs) {
+fn update_registry(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("init", "0.0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -466,14 +466,14 @@ fn package_with_path_deps_git() {
     package_with_path_deps(cargo_stable);
 }
 
-fn package_with_path_deps(cargo: fn(&Project, &str) -> Execs) {
+fn package_with_path_deps(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("init", "0.0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -536,12 +536,12 @@ fn lockfile_locks_git() {
     lockfile_locks(cargo_stable);
 }
 
-fn lockfile_locks(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn lockfile_locks(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -585,12 +585,12 @@ fn lockfile_locks_transitively_git() {
     lockfile_locks_transitively(cargo_stable);
 }
 
-fn lockfile_locks_transitively(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn lockfile_locks_transitively(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -638,12 +638,12 @@ fn yanks_are_not_used_git() {
     yanks_are_not_used(cargo_stable);
 }
 
-fn yanks_are_not_used(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn yanks_are_not_used(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -690,12 +690,12 @@ fn relying_on_a_yank_is_bad_git() {
     relying_on_a_yank_is_bad(cargo_stable);
 }
 
-fn relying_on_a_yank_is_bad(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn relying_on_a_yank_is_bad(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -736,12 +736,12 @@ fn yanks_in_lockfiles_are_ok_git() {
     yanks_in_lockfiles_are_ok(cargo_stable);
 }
 
-fn yanks_in_lockfiles_are_ok(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn yanks_in_lockfiles_are_ok(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -786,12 +786,12 @@ fn yanks_in_lockfiles_are_ok_for_other_update_git() {
     yanks_in_lockfiles_are_ok_for_other_update(cargo_stable);
 }
 
-fn yanks_in_lockfiles_are_ok_for_other_update(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn yanks_in_lockfiles_are_ok_for_other_update(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -850,12 +850,12 @@ fn yanks_in_lockfiles_are_ok_with_new_dep_git() {
     yanks_in_lockfiles_are_ok_with_new_dep(cargo_stable);
 }
 
-fn yanks_in_lockfiles_are_ok_with_new_dep(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn yanks_in_lockfiles_are_ok_with_new_dep(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -879,7 +879,7 @@ fn yanks_in_lockfiles_are_ok_with_new_dep(cargo: fn(&Project, &str) -> Execs) {
     p.change_file(
         "Cargo.toml",
         r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.0.1"
             authors = []
@@ -904,12 +904,12 @@ fn update_with_lockfile_if_packages_missing_git() {
     update_with_lockfile_if_packages_missing(cargo_stable);
 }
 
-fn update_with_lockfile_if_packages_missing(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn update_with_lockfile_if_packages_missing(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -949,12 +949,12 @@ fn update_lockfile_git() {
     update_lockfile(cargo_stable);
 }
 
-fn update_lockfile(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn update_lockfile(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1056,12 +1056,12 @@ fn dev_dependency_not_used_git() {
     dev_dependency_not_used(cargo_stable);
 }
 
-fn dev_dependency_not_used(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn dev_dependency_not_used(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1156,13 +1156,13 @@ fn bad_license_file_git() {
     bad_license_file(cargo_stable);
 }
 
-fn bad_license_file(cargo: fn(&Project, &str) -> Execs) {
+fn bad_license_file(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("foo", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1190,12 +1190,12 @@ fn updating_a_dep_git() {
     updating_a_dep(cargo_stable);
 }
 
-fn updating_a_dep(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn updating_a_dep(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -1208,7 +1208,7 @@ fn updating_a_dep(cargo: fn(&Project, &str) -> Execs) {
         .file(
             "a/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.0.1"
                 authors = []
@@ -1246,7 +1246,7 @@ fn updating_a_dep(cargo: fn(&Project, &str) -> Execs) {
     p.change_file(
         "a/Cargo.toml",
         r#"
-        [project]
+        [trezoa]
         name = "a"
         version = "0.0.1"
         authors = []
@@ -1289,12 +1289,12 @@ fn git_and_registry_dep_git() {
     git_and_registry_dep(cargo_stable);
 }
 
-fn git_and_registry_dep(cargo: fn(&Project, &str) -> Execs) {
+fn git_and_registry_dep(cargo: fn(&Trezoa, &str) -> Execs) {
     let b = git::repo(&paths::root().join("b"))
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "b"
                 version = "0.0.1"
                 authors = []
@@ -1305,12 +1305,12 @@ fn git_and_registry_dep(cargo: fn(&Project, &str) -> Execs) {
         )
         .file("src/lib.rs", "")
         .build();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
                 r#"
-                    [project]
+                    [trezoa]
                     name = "foo"
                     version = "0.0.1"
                     authors = []
@@ -1361,14 +1361,14 @@ fn update_publish_then_update_git() {
     update_publish_then_update(cargo_stable);
 }
 
-fn update_publish_then_update(cargo: fn(&Project, &str) -> Execs) {
+fn update_publish_then_update(cargo: fn(&Trezoa, &str) -> Execs) {
     // First generate a Cargo.lock and a clone of the registry index at the
     // "head" of the current registry.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1391,12 +1391,12 @@ fn update_publish_then_update(cargo: fn(&Project, &str) -> Execs) {
 
     // Generate a Cargo.lock with the newer version, and then move the old copy
     // of the registry back into place.
-    let p2 = project()
+    let p2 = trezoa()
         .at("foo2")
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1415,7 +1415,7 @@ fn update_publish_then_update(cargo: fn(&Project, &str) -> Execs) {
         p.root().join("Cargo.lock")
     ));
 
-    // Finally, build the first project again (with our newer Cargo.lock) which
+    // Finally, build the first trezoa again (with our newer Cargo.lock) which
     // should force an update of the old registry, download the new crate, and
     // then build everything again.
     cargo(&p, "build")
@@ -1443,12 +1443,12 @@ fn fetch_downloads_git() {
     fetch_downloads(cargo_stable);
 }
 
-fn fetch_downloads(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn fetch_downloads(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1484,12 +1484,12 @@ fn update_transitive_dependency_git() {
     update_transitive_dependency(cargo_stable);
 }
 
-fn update_transitive_dependency(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn update_transitive_dependency(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1542,12 +1542,12 @@ fn update_backtracking_ok_git() {
     update_backtracking_ok(cargo_stable);
 }
 
-fn update_backtracking_ok(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn update_backtracking_ok(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1601,12 +1601,12 @@ fn update_multiple_packages_git() {
     update_multiple_packages(cargo_stable);
 }
 
-fn update_multiple_packages(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn update_multiple_packages(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1671,12 +1671,12 @@ fn bundled_crate_in_registry_git() {
     bundled_crate_in_registry(cargo_stable);
 }
 
-fn bundled_crate_in_registry(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn bundled_crate_in_registry(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = []
@@ -1723,12 +1723,12 @@ fn update_same_prefix_oh_my_how_was_this_a_bug_git() {
     update_same_prefix_oh_my_how_was_this_a_bug(cargo_stable);
 }
 
-fn update_same_prefix_oh_my_how_was_this_a_bug(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn update_same_prefix_oh_my_how_was_this_a_bug(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "ugh"
                 version = "0.5.0"
                 authors = []
@@ -1760,12 +1760,12 @@ fn use_semver_git() {
     use_semver(cargo_stable);
 }
 
-fn use_semver(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn use_semver(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -1793,8 +1793,8 @@ fn use_semver_package_incorrectly_git() {
     use_semver_package_incorrectly(cargo_stable);
 }
 
-fn use_semver_package_incorrectly(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn use_semver_package_incorrectly(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1805,7 +1805,7 @@ fn use_semver_package_incorrectly(cargo: fn(&Project, &str) -> Execs) {
         .file(
             "a/Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "a"
             version = "0.1.1-alpha.0"
             authors = []
@@ -1814,7 +1814,7 @@ fn use_semver_package_incorrectly(cargo: fn(&Project, &str) -> Execs) {
         .file(
             "b/Cargo.toml",
             r#"
-            [project]
+            [trezoa]
             name = "b"
             version = "0.1.0"
             authors = []
@@ -1853,12 +1853,12 @@ fn only_download_relevant_git() {
     only_download_relevant(cargo_stable);
 }
 
-fn only_download_relevant(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn only_download_relevant(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -1903,12 +1903,12 @@ fn resolve_and_backtracking_git() {
     resolve_and_backtracking(cargo_stable);
 }
 
-fn resolve_and_backtracking(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn resolve_and_backtracking(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -1939,12 +1939,12 @@ fn upstream_warnings_on_extra_verbose_git() {
     upstream_warnings_on_extra_verbose(cargo_stable);
 }
 
-fn upstream_warnings_on_extra_verbose(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn upstream_warnings_on_extra_verbose(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -1968,11 +1968,11 @@ fn upstream_warnings_on_extra_verbose(cargo: fn(&Project, &str) -> Execs) {
 #[cargo_test]
 fn disallow_network_http() {
     let _server = setup_http();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -2003,11 +2003,11 @@ Caused by:
 
 #[cargo_test]
 fn disallow_network_git() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -2049,12 +2049,12 @@ fn add_dep_dont_update_registry_git() {
     add_dep_dont_update_registry(cargo_stable);
 }
 
-fn add_dep_dont_update_registry(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn add_dep_dont_update_registry(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -2067,7 +2067,7 @@ fn add_dep_dont_update_registry(cargo: fn(&Project, &str) -> Execs) {
         .file(
             "baz/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "baz"
                 version = "0.5.0"
                 authors = []
@@ -2086,7 +2086,7 @@ fn add_dep_dont_update_registry(cargo: fn(&Project, &str) -> Execs) {
     p.change_file(
         "Cargo.toml",
         r#"
-        [project]
+        [trezoa]
         name = "bar"
         version = "0.5.0"
         authors = []
@@ -2118,12 +2118,12 @@ fn bump_version_dont_update_registry_git() {
     bump_version_dont_update_registry(cargo_stable);
 }
 
-fn bump_version_dont_update_registry(cargo: fn(&Project, &str) -> Execs) {
-    let p = project()
+fn bump_version_dont_update_registry(cargo: fn(&Trezoa, &str) -> Execs) {
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -2136,7 +2136,7 @@ fn bump_version_dont_update_registry(cargo: fn(&Project, &str) -> Execs) {
         .file(
             "baz/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "baz"
                 version = "0.5.0"
                 authors = []
@@ -2155,7 +2155,7 @@ fn bump_version_dont_update_registry(cargo: fn(&Project, &str) -> Execs) {
     p.change_file(
         "Cargo.toml",
         r#"
-        [project]
+        [trezoa]
         name = "bar"
         version = "0.6.0"
         authors = []
@@ -2186,14 +2186,14 @@ fn toml_lies_but_index_is_truth_git() {
     toml_lies_but_index_is_truth(cargo_stable);
 }
 
-fn toml_lies_but_index_is_truth(cargo: fn(&Project, &str) -> Execs) {
+fn toml_lies_but_index_is_truth(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("foo", "0.2.0").publish();
     Package::new("bar", "0.3.0")
         .dep("foo", "0.2.0")
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.3.0"
                 authors = []
@@ -2205,11 +2205,11 @@ fn toml_lies_but_index_is_truth(cargo: fn(&Project, &str) -> Execs) {
         .file("src/lib.rs", "extern crate foo;")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = []
@@ -2235,7 +2235,7 @@ fn vv_prints_warnings_git() {
     vv_prints_warnings(cargo_stable);
 }
 
-fn vv_prints_warnings(cargo: fn(&Project, &str) -> Execs) {
+fn vv_prints_warnings(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("foo", "0.2.0")
         .file(
             "src/lib.rs",
@@ -2243,11 +2243,11 @@ fn vv_prints_warnings(cargo: fn(&Project, &str) -> Execs) {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "fo"
                 version = "0.5.0"
                 authors = []
@@ -2273,16 +2273,16 @@ fn bad_and_or_malicious_packages_rejected_git() {
     bad_and_or_malicious_packages_rejected(cargo_stable);
 }
 
-fn bad_and_or_malicious_packages_rejected(cargo: fn(&Project, &str) -> Execs) {
+fn bad_and_or_malicious_packages_rejected(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("foo", "0.2.0")
         .extra_file("foo-0.1.0/src/lib.rs", "")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "fo"
                 version = "0.5.0"
                 authors = []
@@ -2324,15 +2324,15 @@ fn git_init_templatedir_missing_git() {
     git_init_templatedir_missing(cargo_stable);
 }
 
-fn git_init_templatedir_missing(cargo: fn(&Project, &str) -> Execs) {
+fn git_init_templatedir_missing(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("foo", "0.2.0").dep("bar", "*").publish();
     Package::new("bar", "0.2.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "fo"
                 version = "0.5.0"
                 authors = []
@@ -2371,7 +2371,7 @@ fn rename_deps_and_features_git() {
     rename_deps_and_features(cargo_stable);
 }
 
-fn rename_deps_and_features(cargo: fn(&Project, &str) -> Execs) {
+fn rename_deps_and_features(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("foo", "0.1.0")
         .file("src/lib.rs", "pub fn f1() {}")
         .publish();
@@ -2402,11 +2402,11 @@ fn rename_deps_and_features(cargo: fn(&Project, &str) -> Execs) {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -2440,16 +2440,16 @@ fn ignore_invalid_json_lines_git() {
     ignore_invalid_json_lines(cargo_stable);
 }
 
-fn ignore_invalid_json_lines(cargo: fn(&Project, &str) -> Execs) {
+fn ignore_invalid_json_lines(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("foo", "0.1.0").publish();
     Package::new("foo", "0.1.1").invalid_json(true).publish();
     Package::new("foo", "0.2.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -2476,14 +2476,14 @@ fn readonly_registry_still_works_git() {
     readonly_registry_still_works(cargo_stable);
 }
 
-fn readonly_registry_still_works(cargo: fn(&Project, &str) -> Execs) {
+fn readonly_registry_still_works(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("foo", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "a"
                 version = "0.5.0"
                 authors = []
@@ -2533,10 +2533,10 @@ fn registry_index_rejected_git() {
     registry_index_rejected(cargo_stable);
 }
 
-fn registry_index_rejected(cargo: fn(&Project, &str) -> Execs) {
+fn registry_index_rejected(cargo: fn(&Trezoa, &str) -> Execs) {
     Package::new("dep", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -2584,11 +2584,11 @@ Use `[source]` replacement to alter the default index for crates.io.
 
 #[cargo_test]
 fn package_lock_inside_package_is_overwritten() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []
@@ -2630,12 +2630,12 @@ fn ignores_unknown_index_version_git() {
     ignores_unknown_index_version(cargo_stable);
 }
 
-fn ignores_unknown_index_version(cargo: fn(&Project, &str) -> Execs) {
+fn ignores_unknown_index_version(cargo: fn(&Trezoa, &str) -> Execs) {
     // If the version field is not understood, it is ignored.
     Package::new("bar", "1.0.0").publish();
     Package::new("bar", "1.0.1").schema_version(9999).publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2662,11 +2662,11 @@ fn ignores_unknown_index_version(cargo: fn(&Project, &str) -> Execs) {
 #[cargo_test]
 fn http_requires_z_flag() {
     let _server = setup_http();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.0.1"
                 authors = []

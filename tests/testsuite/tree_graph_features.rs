@@ -1,6 +1,6 @@
 //! Tests for the `cargo tree` command with -e features option.
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry::{Dependency, Package};
 
 #[cargo_test]
@@ -32,7 +32,7 @@ fn dep_feature_various() {
         .add_dep(Dependency::new("serde_derive", "1.0").optional(true))
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -91,7 +91,7 @@ foo v0.1.0 ([..]/foo)
 #[cargo_test]
 fn graph_features_ws_interdependent() {
     // A workspace with interdependent crates.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -178,7 +178,7 @@ fn slash_feature_name() {
         .publish();
     Package::new("opt2", "1.0.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -303,7 +303,7 @@ fn features_enables_inactive_target() {
                 .target("cfg(whatever)"),
         )
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

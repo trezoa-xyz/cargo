@@ -1,11 +1,11 @@
 //! Tests for `cargo-features` definitions.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{is_nightly, project, registry};
+use cargo_test_support::{is_nightly, trezoa, registry};
 
 #[cargo_test]
 fn feature_required() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -82,7 +82,7 @@ fn feature_required_dependency() {
         )
         .file("src/lib.rs", "")
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -159,7 +159,7 @@ Caused by:
 
 #[cargo_test]
 fn unknown_feature() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -188,7 +188,7 @@ Caused by:
 
 #[cargo_test]
 fn stable_feature_warns() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -223,7 +223,7 @@ fn allow_features() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -286,7 +286,7 @@ fn allow_features_to_rustc() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -329,7 +329,7 @@ fn allow_features_in_cfg() {
         return;
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -405,7 +405,7 @@ Caused by:
 
 #[cargo_test]
 fn nightly_feature_requires_nightly() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -449,7 +449,7 @@ Caused by:
 
 #[cargo_test]
 fn nightly_feature_requires_nightly_in_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -516,7 +516,7 @@ Caused by:
 
 #[cargo_test]
 fn cant_publish() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -560,7 +560,7 @@ Caused by:
 
 #[cargo_test]
 fn z_flags_rejected() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -606,7 +606,7 @@ fn z_flags_rejected() {
 fn publish_allowed() {
     registry::init();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -627,7 +627,7 @@ fn publish_allowed() {
 
 #[cargo_test]
 fn wrong_position() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -656,7 +656,7 @@ Caused by:
 
 #[cargo_test]
 fn z_stabilized() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("check -Z cache-messages")
         .masquerade_as_nightly_cargo()

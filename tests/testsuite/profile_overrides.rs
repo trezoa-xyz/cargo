@@ -1,11 +1,11 @@
 //! Tests for profile overrides (build-override and per-package overrides).
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_lib_manifest, basic_manifest, project};
+use cargo_test_support::{basic_lib_manifest, basic_manifest, trezoa};
 
 #[cargo_test]
 fn profile_override_basic() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -42,7 +42,7 @@ fn profile_override_basic() {
 
 #[cargo_test]
 fn profile_override_warnings() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -102,7 +102,7 @@ fn profile_override_bad_settings() {
         ("package = {}", "package-specific profiles cannot be nested"),
     ];
     for &(snippet, expected) in bad_values.iter() {
-        let p = project()
+        let p = trezoa()
             .file(
                 "Cargo.toml",
                 &format!(
@@ -135,7 +135,7 @@ fn profile_override_bad_settings() {
 #[cargo_test]
 fn profile_override_hierarchy() {
     // Test that the precedence rules are correct for different types.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -197,7 +197,7 @@ fn profile_override_hierarchy() {
         .build();
 
     // dep (outside of workspace)
-    let _dep = project()
+    let _dep = trezoa()
         .at("dep")
         .file("Cargo.toml", &basic_lib_manifest("dep"))
         .file("src/lib.rs", "")
@@ -234,7 +234,7 @@ fn profile_override_hierarchy() {
 
 #[cargo_test]
 fn profile_override_spec_multiple() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -269,7 +269,7 @@ found package specs: bar, bar@0.5.0",
 
 #[cargo_test]
 fn profile_override_spec() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -311,13 +311,13 @@ fn profile_override_spec() {
         .file("m2/src/lib.rs", "extern crate dep;")
         .build();
 
-    project()
+    trezoa()
         .at("dep1")
         .file("Cargo.toml", &basic_manifest("dep", "1.0.0"))
         .file("src/lib.rs", "")
         .build();
 
-    project()
+    trezoa()
         .at("dep2")
         .file("Cargo.toml", &basic_manifest("dep", "2.0.0"))
         .file("src/lib.rs", "")
@@ -332,7 +332,7 @@ fn profile_override_spec() {
 #[cargo_test]
 fn override_proc_macro() {
     Package::new("shared", "1.0.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -397,7 +397,7 @@ fn override_proc_macro() {
 #[cargo_test]
 fn no_warning_ws() {
     // https://github.com/rust-lang/cargo/issues/7378, avoid warnings in a workspace.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -473,7 +473,7 @@ fn build_override_shared() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

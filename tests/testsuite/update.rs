@@ -1,12 +1,12 @@
 //! Tests for the `cargo update` command.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 
 #[cargo_test]
 fn minor_update_two_places() {
     Package::new("log", "0.1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -60,7 +60,7 @@ fn transitive_minor_update() {
     Package::new("log", "0.1.0").publish();
     Package::new("serde", "0.1.0").dep("log", "0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -119,7 +119,7 @@ fn conservative() {
     Package::new("log", "0.1.0").publish();
     Package::new("serde", "0.1.0").dep("log", "0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -168,7 +168,7 @@ fn conservative() {
 #[cargo_test]
 fn update_via_new_dep() {
     Package::new("log", "0.1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -208,7 +208,7 @@ fn update_via_new_dep() {
 #[cargo_test]
 fn update_via_new_member() {
     Package::new("log", "0.1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -250,7 +250,7 @@ fn update_via_new_member() {
 #[cargo_test]
 fn add_dep_deep_new_requirement() {
     Package::new("log", "0.1.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -280,7 +280,7 @@ fn add_dep_deep_new_requirement() {
 fn everything_real_deep() {
     Package::new("log", "0.1.0").publish();
     Package::new("foo", "0.1.0").dep("log", "0.1").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -308,7 +308,7 @@ fn everything_real_deep() {
 
 #[cargo_test]
 fn change_package_version() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -348,7 +348,7 @@ fn update_precise() {
     Package::new("serde", "0.1.0").publish();
     Package::new("serde", "0.2.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -401,7 +401,7 @@ fn update_precise_first_run() {
     Package::new("serde", "0.2.0").publish();
     Package::new("serde", "0.2.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -578,7 +578,7 @@ fn update_precise_first_run() {
 
 #[cargo_test]
 fn preserve_top_comment() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("update").run();
 
@@ -606,7 +606,7 @@ fn dry_run_update() {
     Package::new("log", "0.1.0").publish();
     Package::new("serde", "0.1.0").dep("log", "0.1").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -658,7 +658,7 @@ fn dry_run_update() {
 
 #[cargo_test]
 fn workspace_only() {
-    let p = project().file("src/main.rs", "fn main() {}").build();
+    let p = trezoa().file("src/main.rs", "fn main() {}").build();
     p.cargo("generate-lockfile").run();
     let lock1 = p.read_lockfile();
 
@@ -685,7 +685,7 @@ fn workspace_only() {
 fn precise_with_build_metadata() {
     // +foo syntax shouldn't be necessary with --precise
     Package::new("bar", "0.1.0+extra-stuff.0").publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

@@ -323,7 +323,7 @@ fn report_maybe_diesel(config: &Config, resolve: &Resolve) -> CargoResult<()> {
     if resolve.iter().any(is_broken_diesel) && resolve.iter().any(is_broken_diesel_migration) {
         config.shell().note(
             "\
-This project appears to use both diesel and diesel_migrations. These packages have
+This trezoa appears to use both diesel and diesel_migrations. These packages have
 a known issue where the build may fail due to the version 2 resolver preventing
 feature unification between those two packages. Please update to at least diesel 1.4.8
 to prevent this issue from happening.

@@ -1,17 +1,17 @@
 //! Tests for workspaces.
 
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_lib_manifest, basic_manifest, git, project, sleep_ms};
+use cargo_test_support::{basic_lib_manifest, basic_manifest, git, trezoa, sleep_ms};
 use std::env;
 use std::fs;
 
 #[cargo_test]
 fn simple_explicit() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -24,7 +24,7 @@ fn simple_explicit() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -48,11 +48,11 @@ fn simple_explicit() {
 
 #[cargo_test]
 fn simple_explicit_default_members() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -66,7 +66,7 @@ fn simple_explicit_default_members() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -83,11 +83,11 @@ fn simple_explicit_default_members() {
 
 #[cargo_test]
 fn non_virtual_default_members_build_other_member() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -121,11 +121,11 @@ fn non_virtual_default_members_build_other_member() {
 
 #[cargo_test]
 fn inferred_root() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -153,11 +153,11 @@ fn inferred_root() {
 
 #[cargo_test]
 fn inferred_path_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -188,11 +188,11 @@ fn inferred_path_dep() {
 
 #[cargo_test]
 fn transitive_path_dep() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -207,7 +207,7 @@ fn transitive_path_dep() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -245,11 +245,11 @@ fn transitive_path_dep() {
 
 #[cargo_test]
 fn parent_pointer_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "foo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -264,7 +264,7 @@ fn parent_pointer_works() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -283,11 +283,11 @@ fn parent_pointer_works() {
 
 #[cargo_test]
 fn same_names_in_workspace() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -300,7 +300,7 @@ fn same_names_in_workspace() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -324,11 +324,11 @@ error: two packages named `foo` in this workspace:
 
 #[cargo_test]
 fn parent_doesnt_point_to_child() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -359,11 +359,11 @@ this may be fixable [..]
 
 #[cargo_test]
 fn invalid_parent_pointer() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -388,11 +388,11 @@ Caused by:
 
 #[cargo_test]
 fn invalid_members() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -422,11 +422,11 @@ Caused by:
 
 #[cargo_test]
 fn bare_workspace_ok() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -442,11 +442,11 @@ fn bare_workspace_ok() {
 
 #[cargo_test]
 fn two_roots() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -459,7 +459,7 @@ fn two_roots() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -485,11 +485,11 @@ error: multiple workspace roots found in the same workspace:
 
 #[cargo_test]
 fn workspace_isnt_root() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -509,11 +509,11 @@ fn workspace_isnt_root() {
 
 #[cargo_test]
 fn dangling_member() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -526,7 +526,7 @@ fn dangling_member() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -537,7 +537,7 @@ fn dangling_member() {
         .file(
             "baz/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "baz"
                 version = "0.1.0"
                 authors = []
@@ -561,11 +561,11 @@ actual: [..]
 
 #[cargo_test]
 fn cycle() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -576,7 +576,7 @@ fn cycle() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -596,11 +596,11 @@ fn cycle() {
 
 #[cargo_test]
 fn share_dependencies() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -616,7 +616,7 @@ fn share_dependencies() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -647,11 +647,11 @@ fn share_dependencies() {
 
 #[cargo_test]
 fn fetch_fetches_all() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -664,7 +664,7 @@ fn fetch_fetches_all() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -691,11 +691,11 @@ fn fetch_fetches_all() {
 
 #[cargo_test]
 fn lock_works_for_everyone() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -711,7 +711,7 @@ fn lock_works_for_everyone() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -761,7 +761,7 @@ fn lock_works_for_everyone() {
 
 #[cargo_test]
 fn virtual_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -780,7 +780,7 @@ fn virtual_works() {
 
 #[cargo_test]
 fn explicit_package_argument_works_with_virtual_manifest() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -799,7 +799,7 @@ fn explicit_package_argument_works_with_virtual_manifest() {
 
 #[cargo_test]
 fn virtual_misconfigure() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -828,7 +828,7 @@ manifest located at: [..]
 
 #[cargo_test]
 fn virtual_build_all_implied() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -844,7 +844,7 @@ fn virtual_build_all_implied() {
 
 #[cargo_test]
 fn virtual_default_members() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -865,7 +865,7 @@ fn virtual_default_members() {
 
 #[cargo_test]
 fn virtual_default_member_is_not_a_member() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -890,7 +890,7 @@ but is not a member.
 
 #[cargo_test]
 fn virtual_default_members_build_other_member() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -915,7 +915,7 @@ fn virtual_default_members_build_other_member() {
 
 #[cargo_test]
 fn virtual_build_no_members() {
-    let p = project().file(
+    let p = trezoa().file(
         "Cargo.toml",
         r#"
             [workspace]
@@ -935,11 +935,11 @@ and the workspace has no members.
 
 #[cargo_test]
 fn include_virtual() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -969,11 +969,11 @@ error: multiple workspace roots found in the same workspace:
 
 #[cargo_test]
 fn members_include_path_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -989,7 +989,7 @@ fn members_include_path_deps() {
         .file(
             "p1/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "p1"
                 version = "0.1.0"
                 authors = []
@@ -1018,11 +1018,11 @@ fn members_include_path_deps() {
 
 #[cargo_test]
 fn new_warns_you_this_will_not_work() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -1053,7 +1053,7 @@ root: [..]
 
 #[cargo_test]
 fn new_warning_with_corrupt_ws() {
-    let p = project().file("Cargo.toml", "asdf").build();
+    let p = trezoa().file("Cargo.toml", "asdf").build();
     p.cargo("new bar")
         .with_stderr(
             "\
@@ -1079,11 +1079,11 @@ Caused by:
 
 #[cargo_test]
 fn lock_doesnt_change_depending_on_crate() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -1099,7 +1099,7 @@ fn lock_doesnt_change_depending_on_crate() {
         .file(
             "baz/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "baz"
                 version = "0.1.0"
                 authors = []
@@ -1127,7 +1127,7 @@ fn lock_doesnt_change_depending_on_crate() {
 
 #[cargo_test]
 fn rebuild_please() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1182,8 +1182,8 @@ fn rebuild_please() {
 
 #[cargo_test]
 fn workspace_in_git() {
-    let git_project = git::new("dep1", |project| {
-        project
+    let git_project = git::new("dep1", |trezoa| {
+        trezoa
             .file(
                 "Cargo.toml",
                 r#"
@@ -1194,7 +1194,7 @@ fn workspace_in_git() {
             .file("foo/Cargo.toml", &basic_manifest("foo", "0.1.0"))
             .file("foo/src/lib.rs", "")
     });
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1222,7 +1222,7 @@ fn workspace_in_git() {
 
 #[cargo_test]
 fn lockfile_can_specify_nonexistent_members() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1252,7 +1252,7 @@ fn lockfile_can_specify_nonexistent_members() {
 
 #[cargo_test]
 fn you_cannot_generate_lockfile_for_empty_workspaces() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1271,11 +1271,11 @@ fn you_cannot_generate_lockfile_for_empty_workspaces() {
 
 #[cargo_test]
 fn workspace_with_transitive_dev_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.5.0"
                 authors = ["mbrubeck@example.com"]
@@ -1290,7 +1290,7 @@ fn workspace_with_transitive_dev_deps() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.5.0"
                 authors = ["mbrubeck@example.com"]
@@ -1322,7 +1322,7 @@ fn workspace_with_transitive_dev_deps() {
 
 #[cargo_test]
 fn error_if_parent_cargo_toml_is_invalid() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", "Totally not a TOML file")
         .file("bar/Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file("bar/src/main.rs", "fn main() {}");
@@ -1337,11 +1337,11 @@ fn error_if_parent_cargo_toml_is_invalid() {
 
 #[cargo_test]
 fn relative_path_for_member_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "foo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -1354,7 +1354,7 @@ fn relative_path_for_member_works() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -1370,11 +1370,11 @@ fn relative_path_for_member_works() {
 
 #[cargo_test]
 fn relative_path_for_root_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -1399,12 +1399,12 @@ fn relative_path_for_root_works() {
 
 #[cargo_test]
 fn path_dep_outside_workspace_is_not_member() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "ws/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "ws"
                 version = "0.1.0"
                 authors = []
@@ -1425,12 +1425,12 @@ fn path_dep_outside_workspace_is_not_member() {
 
 #[cargo_test]
 fn test_in_and_out_of_workspace() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "ws/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "ws"
                 version = "0.1.0"
                 authors = []
@@ -1446,7 +1446,7 @@ fn test_in_and_out_of_workspace() {
         .file(
             "foo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -1462,7 +1462,7 @@ fn test_in_and_out_of_workspace() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 workspace = "../ws"
                 name = "bar"
                 version = "0.1.0"
@@ -1490,11 +1490,11 @@ fn test_in_and_out_of_workspace() {
 
 #[cargo_test]
 fn test_path_dependency_under_member() {
-    let p = project()
+    let p = trezoa()
         .file(
             "ws/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "ws"
                 version = "0.1.0"
                 authors = []
@@ -1509,7 +1509,7 @@ fn test_path_dependency_under_member() {
         .file(
             "foo/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 workspace = "../ws"
                 name = "foo"
                 version = "0.1.0"
@@ -1540,11 +1540,11 @@ fn test_path_dependency_under_member() {
 
 #[cargo_test]
 fn excluded_simple() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "ws"
                 version = "0.1.0"
                 authors = []
@@ -1566,11 +1566,11 @@ fn excluded_simple() {
 
 #[cargo_test]
 fn exclude_members_preferred() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "ws"
                 version = "0.1.0"
                 authors = []
@@ -1597,11 +1597,11 @@ fn exclude_members_preferred() {
 
 #[cargo_test]
 fn exclude_but_also_depend() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "ws"
                 version = "0.1.0"
                 authors = []
@@ -1630,7 +1630,7 @@ fn exclude_but_also_depend() {
 
 #[cargo_test]
 fn excluded_default_members_still_must_be_members() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1657,7 +1657,7 @@ but is not a member.
 
 #[cargo_test]
 fn excluded_default_members_crate_glob() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1693,7 +1693,7 @@ fn excluded_default_members_crate_glob() {
 
 #[cargo_test]
 fn excluded_default_members_not_crate_glob() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1720,11 +1720,11 @@ fn excluded_default_members_not_crate_glob() {
 
 #[cargo_test]
 fn glob_syntax() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -1738,7 +1738,7 @@ fn glob_syntax() {
         .file(
             "crates/bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -1749,7 +1749,7 @@ fn glob_syntax() {
         .file(
             "crates/baz/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "baz"
                 version = "0.1.0"
                 authors = []
@@ -1760,7 +1760,7 @@ fn glob_syntax() {
         .file(
             "crates/qux/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "qux"
                 version = "0.1.0"
                 authors = []
@@ -1794,9 +1794,9 @@ fn glob_syntax() {
 /*FIXME: This fails because of how workspace.exclude and workspace.members are working.
 #[cargo_test]
 fn glob_syntax_2() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", r#"
-            [project]
+            [trezoa]
             name = "foo"
             version = "0.1.0"
             authors = []
@@ -1807,7 +1807,7 @@ fn glob_syntax_2() {
         "#)
         .file("src/main.rs", "fn main() {}")
         .file("crates/bar/Cargo.toml", r#"
-            [project]
+            [trezoa]
             name = "bar"
             version = "0.1.0"
             authors = []
@@ -1815,7 +1815,7 @@ fn glob_syntax_2() {
         "#)
         .file("crates/bar/src/main.rs", "fn main() {}")
         .file("crates/baz/Cargo.toml", r#"
-            [project]
+            [trezoa]
             name = "baz"
             version = "0.1.0"
             authors = []
@@ -1823,7 +1823,7 @@ fn glob_syntax_2() {
         "#)
         .file("crates/baz/src/main.rs", "fn main() {}")
         .file("crates/qux/Cargo.toml", r#"
-            [project]
+            [trezoa]
             name = "qux"
             version = "0.1.0"
             authors = []
@@ -1856,11 +1856,11 @@ fn glob_syntax_2() {
 
 #[cargo_test]
 fn glob_syntax_invalid_members() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -1899,7 +1899,7 @@ Caused by:
 /// will be enough.
 #[cargo_test]
 fn dep_used_with_separate_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1910,7 +1910,7 @@ fn dep_used_with_separate_features() {
         .file(
             "feat_lib/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "feat_lib"
                 version = "0.1.0"
                 authors = []
@@ -1923,7 +1923,7 @@ fn dep_used_with_separate_features() {
         .file(
             "caller1/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "caller1"
                 version = "0.1.0"
                 authors = []
@@ -1937,7 +1937,7 @@ fn dep_used_with_separate_features() {
         .file(
             "caller2/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "caller2"
                 version = "0.1.0"
                 authors = []
@@ -1998,8 +1998,8 @@ fn dep_used_with_separate_features() {
 
 #[cargo_test]
 fn dont_recurse_out_of_cargo_home() {
-    let git_project = git::new("dep", |project| {
-        project
+    let git_project = git::new("dep", |trezoa| {
+        trezoa
             .file("Cargo.toml", &basic_manifest("dep", "0.1.0"))
             .file("src/lib.rs", "")
             .file(
@@ -2025,7 +2025,7 @@ fn dont_recurse_out_of_cargo_home() {
                 "#,
             )
     });
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -2054,7 +2054,7 @@ fn dont_recurse_out_of_cargo_home() {
 /*
 #[cargo_test]
 fn include_and_exclude() {
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", r#"
             [workspace]
             members = ["foo"]
@@ -2076,7 +2076,7 @@ fn include_and_exclude() {
 
 #[cargo_test]
 fn cargo_home_at_root_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2099,7 +2099,7 @@ fn cargo_home_at_root_works() {
 
 #[cargo_test]
 fn relative_rustc() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/main.rs",
             r#"
@@ -2125,7 +2125,7 @@ fn relative_rustc() {
 
     Package::new("a", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .at("lib")
         .file(
             "Cargo.toml",
@@ -2149,7 +2149,7 @@ fn relative_rustc() {
 
 #[cargo_test]
 fn ws_rustc_err() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2187,7 +2187,7 @@ fn ws_err_unused() {
         "[target]",
         "[badges]",
     ] {
-        let p = project()
+        let p = trezoa()
             .file(
                 "Cargo.toml",
                 &format!(
@@ -2225,7 +2225,7 @@ fn ws_warn_unused() {
         ("[replace]\n\"bar:0.1.0\" = { path = \"bar\" }", "replace"),
         ("[patch.crates-io]\nbar = { path = \"bar\" }", "patch"),
     ] {
-        let p = project()
+        let p = trezoa()
             .file(
                 "Cargo.toml",
                 r#"
@@ -2264,7 +2264,7 @@ workspace: [..]/foo/Cargo.toml
 #[cargo_test]
 fn ws_warn_path() {
     // Warnings include path to manifest.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2292,7 +2292,7 @@ fn ws_warn_path() {
 #[cargo_test]
 fn invalid_missing() {
     // Make sure errors are not suppressed with -q.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -2332,11 +2332,11 @@ Caused by:
 #[cargo_test]
 fn member_dep_missing() {
     // Make sure errors are not suppressed with -q.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
 
@@ -2348,7 +2348,7 @@ fn member_dep_missing() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
 
@@ -2387,11 +2387,11 @@ fn simple_primary_package_env_var() {
         }}
     "#;
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -2404,7 +2404,7 @@ fn simple_primary_package_env_var() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -2434,7 +2434,7 @@ fn virtual_primary_package_env_var() {
         }}
     "#;
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

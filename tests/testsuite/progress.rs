@@ -1,11 +1,11 @@
 //! Tests for progress bar.
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry::Package;
 
 #[cargo_test]
 fn bad_progress_config_unknown_when() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -32,7 +32,7 @@ Caused by:
 
 #[cargo_test]
 fn bad_progress_config_missing_width() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -55,7 +55,7 @@ fn bad_progress_config_missing_width() {
 
 #[cargo_test]
 fn bad_progress_config_missing_when() {
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -85,7 +85,7 @@ fn always_shows_progress() {
         deps.push_str(&format!("dep{} = \"1.0\"\n", i));
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"
@@ -126,7 +126,7 @@ fn never_progress() {
         deps.push_str(&format!("dep{} = \"1.0\"\n", i));
     }
 
-    let p = project()
+    let p = trezoa()
         .file(
             ".cargo/config",
             r#"

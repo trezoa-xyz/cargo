@@ -3,7 +3,7 @@
 use super::features2::switch_to_resolver_2;
 use cargo_test_support::paths::CargoPathExt;
 use cargo_test_support::registry::{Dependency, Package};
-use cargo_test_support::{project, publish};
+use cargo_test_support::{trezoa, publish};
 use std::fmt::Write;
 
 // Helper to create lib.rs files that check features.
@@ -26,7 +26,7 @@ fn simple() {
         .feature("feat", &[])
         .file("src/lib.rs", &require(&["feat"], &[]))
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -84,7 +84,7 @@ fn deferred() {
     Package::new("bar_activator", "1.0.0")
         .feature_dep("dep", "1.0", &["bar"])
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -123,7 +123,7 @@ fn not_optional_dep() {
     // Attempt to use dep_name?/feat where dep_name is not optional.
     Package::new("dep", "1.0.0").feature("feat", &[]).publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -161,7 +161,7 @@ fn optional_cli_syntax() {
         .file("src/lib.rs", &require(&["feat"], &[]))
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -230,7 +230,7 @@ fn required_features() {
     // required-features doesn't allow ?
     Package::new("bar", "1.0.0").feature("feat", &[]).publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -310,7 +310,7 @@ fn weak_with_host_decouple() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -370,7 +370,7 @@ fn weak_namespaced() {
         .feature("feat", &[])
         .file("src/lib.rs", &require(&["feat"], &[]))
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -441,7 +441,7 @@ fn tree() {
         .feature("feat", &[])
         .file("src/lib.rs", &require(&["feat"], &[]))
         .publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -525,7 +525,7 @@ bar v1.0.0
 fn publish() {
     // Publish behavior with /? syntax.
     Package::new("bar", "1.0.0").feature("feat", &[]).publish();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

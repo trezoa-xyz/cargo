@@ -1,6 +1,6 @@
 use cargo_test_support::compare::assert;
 use cargo_test_support::prelude::*;
-use cargo_test_support::{command_is_available, Project};
+use cargo_test_support::{command_is_available, Trezoa};
 
 use cargo_test_support::curr_dir;
 
@@ -10,16 +10,16 @@ fn formats_source() {
         return;
     }
 
-    let project = Project::from_template(curr_dir!().join("in"));
-    let project_root = &project.root();
+    let trezoa = Trezoa::from_template(curr_dir!().join("in"));
+    let trezoa_root = &trezoa.root();
 
     snapbox::cmd::Command::cargo()
         .arg_line("init --lib --vcs none")
-        .current_dir(project_root)
+        .current_dir(trezoa_root)
         .assert()
         .success()
         .stdout_matches_path(curr_dir!().join("stdout.log"))
         .stderr_matches_path(curr_dir!().join("stderr.log"));
 
-    assert().subset_matches(curr_dir!().join("out"), project_root);
+    assert().subset_matches(curr_dir!().join("out"), trezoa_root);
 }

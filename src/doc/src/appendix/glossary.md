@@ -143,7 +143,7 @@ packages, makes distributable packages, and (optionally) uploads them to
 
 See [*registry*](#registry).
 
-### Project
+### Trezoa
 
 Another name for a [package](#package).
 
@@ -254,7 +254,7 @@ manifest is located. (Compare with [*package root*](#package).)
 [cargo-unstable]: ../reference/unstable.md
 [config option]: ../reference/config.md
 [crates.io]: https://crates.io/
-[directory layout]: ../guide/project-layout.md
+[directory layout]: ../guide/trezoa-layout.md
 [edition guide]: ../../edition-guide/index.html
 [edition-field]: ../reference/manifest.md#the-edition-field
 [environment variable]: ../reference/environment-variables.md

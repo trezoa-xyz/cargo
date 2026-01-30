@@ -6,11 +6,11 @@ use cargo_test_support::git;
 use cargo_test_support::paths::{self, CargoPathExt};
 use cargo_test_support::registry::{Dependency, Package};
 use cargo_test_support::tools;
-use cargo_test_support::{basic_manifest, is_nightly, project};
+use cargo_test_support::{basic_manifest, is_nightly, trezoa};
 
 #[cargo_test]
 fn do_not_fix_broken_builds() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -36,7 +36,7 @@ fn do_not_fix_broken_builds() {
 
 #[cargo_test]
 fn fix_broken_if_requested() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -56,7 +56,7 @@ fn fix_broken_if_requested() {
 #[cargo_test]
 fn broken_fixes_backed_out() {
     // This works as follows:
-    // - Create a `rustc` shim (the "foo" project) which will pretend that the
+    // - Create a `rustc` shim (the "foo" trezoa) which will pretend that the
     //   verification step fails.
     // - There is an empty build script so `foo` has `OUT_DIR` to track the steps.
     // - The first "check", `foo` creates a file in OUT_DIR, and it completes
@@ -68,7 +68,7 @@ fn broken_fixes_backed_out() {
     // - cargo fix discovers that the fix failed, and it backs out the changes.
     // - The third "check" is done to display the original diagnostics of the
     //   original code.
-    let p = project()
+    let p = trezoa()
         .file(
             "foo/Cargo.toml",
             r#"
@@ -180,7 +180,7 @@ fn broken_fixes_backed_out() {
 
 #[cargo_test]
 fn fix_path_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -234,7 +234,7 @@ fn fix_path_deps() {
 
 #[cargo_test]
 fn do_not_fix_non_relevant_deps() {
-    let p = project()
+    let p = trezoa()
         .no_manifest()
         .file(
             "foo/Cargo.toml",
@@ -272,7 +272,7 @@ fn do_not_fix_non_relevant_deps() {
 
 #[cargo_test]
 fn prepare_for_2018() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -313,7 +313,7 @@ fn prepare_for_2018() {
 
 #[cargo_test]
 fn local_paths() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -348,7 +348,7 @@ fn local_paths() {
 
 #[cargo_test]
 fn upgrade_extern_crate() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -398,7 +398,7 @@ fn upgrade_extern_crate() {
 
 #[cargo_test]
 fn specify_rustflags() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -431,7 +431,7 @@ fn specify_rustflags() {
 
 #[cargo_test]
 fn no_changes_necessary() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     let stderr = "\
 [CHECKING] foo v0.0.1 ([..])
@@ -445,7 +445,7 @@ fn no_changes_necessary() {
 
 #[cargo_test]
 fn fixes_extra_mut() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -471,7 +471,7 @@ fn fixes_extra_mut() {
 
 #[cargo_test]
 fn fixes_two_missing_ampersands() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -498,7 +498,7 @@ fn fixes_two_missing_ampersands() {
 
 #[cargo_test]
 fn tricky() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -524,7 +524,7 @@ fn tricky() {
 
 #[cargo_test]
 fn preserve_line_endings() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "fn add(a: &u32) -> u32 { a + 1 }\r\n\
@@ -541,7 +541,7 @@ fn preserve_line_endings() {
 
 #[cargo_test]
 fn fix_deny_warnings() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "#![deny(warnings)]
@@ -557,7 +557,7 @@ fn fix_deny_warnings() {
 
 #[cargo_test]
 fn fix_deny_warnings_but_not_others() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "
@@ -585,7 +585,7 @@ fn fix_deny_warnings_but_not_others() {
 
 #[cargo_test]
 fn fix_two_files() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "
@@ -620,7 +620,7 @@ fn fix_two_files() {
 
 #[cargo_test]
 fn fixes_missing_ampersand() {
-    let p = project()
+    let p = trezoa()
         .file("src/main.rs", "fn main() { let mut x = 3; drop(x); }")
         .file(
             "src/lib.rs",
@@ -664,7 +664,7 @@ fn fixes_missing_ampersand() {
 
 #[cargo_test]
 fn fix_features() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -695,7 +695,7 @@ fn fix_features() {
 
 #[cargo_test]
 fn shows_warnings() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             "#[deprecated] fn bar() {} pub fn foo() { let _ = bar(); }",
@@ -709,7 +709,7 @@ fn shows_warnings() {
 
 #[cargo_test]
 fn warns_if_no_vcs_detected() {
-    let p = project().file("src/lib.rs", "pub fn foo() {}").build();
+    let p = trezoa().file("src/lib.rs", "pub fn foo() {}").build();
 
     p.cargo("fix")
         .with_status(101)
@@ -791,7 +791,7 @@ fn does_not_warn_about_dirty_ignored_files() {
 
 #[cargo_test]
 fn fix_all_targets_by_default() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "pub fn foo() { let mut x = 3; drop(x); }")
         .file("tests/foo.rs", "pub fn foo() { let mut x = 3; drop(x); }")
         .build();
@@ -816,7 +816,7 @@ fn prepare_for_unstable() {
     };
     let latest_stable = Edition::LATEST_STABLE;
     let prev = latest_stable.previous().unwrap();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -849,7 +849,7 @@ process requires following these steps:
 4. Run `cargo build` or `cargo test` to verify the fixes worked
 
 More details may be found at
-https://doc.rust-lang.org/edition-guide/editions/transitioning-an-existing-project-to-a-new-edition.html
+https://doc.rust-lang.org/edition-guide/editions/transitioning-an-existing-trezoa-to-a-new-edition.html
 
 [FINISHED] [..]
 ", next=next, latest_stable=latest_stable, prev=prev))
@@ -879,7 +879,7 @@ fn prepare_for_latest_stable() {
     // This is the stable counterpart of prepare_for_unstable.
     let latest_stable = Edition::LATEST_STABLE;
     let previous = latest_stable.previous().unwrap();
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -923,7 +923,7 @@ fn prepare_for_already_on_latest_unstable() {
             return;
         }
     };
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -961,7 +961,7 @@ fn prepare_for_already_on_latest_stable() {
         return;
     }
     let latest_stable = Edition::LATEST_STABLE;
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -990,7 +990,7 @@ fn prepare_for_already_on_latest_stable() {
 
 #[cargo_test]
 fn fix_overlapping() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -1024,7 +1024,7 @@ fn fix_overlapping() {
 
 #[cargo_test]
 fn fix_idioms() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1059,14 +1059,14 @@ fn fix_idioms() {
 
 #[cargo_test]
 fn idioms_2015_ok() {
-    let p = project().file("src/lib.rs", "").build();
+    let p = trezoa().file("src/lib.rs", "").build();
 
     p.cargo("fix --edition-idioms --allow-no-vcs").run();
 }
 
 #[cargo_test]
 fn shows_warnings_on_second_run_without_changes() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -1091,7 +1091,7 @@ fn shows_warnings_on_second_run_without_changes() {
 
 #[cargo_test]
 fn shows_warnings_on_second_run_without_changes_on_multiple_targets() {
-    let p = project()
+    let p = trezoa()
         .file(
             "src/lib.rs",
             r#"
@@ -1170,7 +1170,7 @@ fn shows_warnings_on_second_run_without_changes_on_multiple_targets() {
 
 #[cargo_test]
 fn doesnt_rebuild_dependencies() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1215,7 +1215,7 @@ fn doesnt_rebuild_dependencies() {
 
 #[cargo_test]
 fn does_not_crash_with_rustc_wrapper() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1238,7 +1238,7 @@ fn does_not_crash_with_rustc_wrapper() {
 
 #[cargo_test]
 fn uses_workspace_wrapper_and_primary_wrapper_override() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1258,7 +1258,7 @@ fn uses_workspace_wrapper_and_primary_wrapper_override() {
 
 #[cargo_test]
 fn only_warn_for_relevant_crates() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1305,7 +1305,7 @@ fn only_warn_for_relevant_crates() {
 
 #[cargo_test]
 fn fix_to_broken_code() {
-    let p = project()
+    let p = trezoa()
         .file(
             "foo/Cargo.toml",
             r#"
@@ -1385,7 +1385,7 @@ fn fix_to_broken_code() {
 
 #[cargo_test]
 fn fix_with_common() {
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "")
         .file(
             "tests/t1.rs",
@@ -1406,8 +1406,8 @@ fn fix_with_common() {
 #[cargo_test]
 fn fix_in_existing_repo_weird_ignore() {
     // Check that ignore doesn't ignore the repo itself.
-    let p = git::new("foo", |project| {
-        project
+    let p = git::new("foo", |trezoa| {
+        trezoa
             .file("src/lib.rs", "")
             .file(".gitignore", "foo\ninner\n")
             .file("inner/file", "")
@@ -1415,7 +1415,7 @@ fn fix_in_existing_repo_weird_ignore() {
 
     p.cargo("fix").run();
     // This is questionable about whether it is the right behavior. It should
-    // probably be checking if any source file for the current project is
+    // probably be checking if any source file for the current trezoa is
     // ignored.
     p.cargo("fix")
         .cwd("inner")
@@ -1428,7 +1428,7 @@ fn fix_in_existing_repo_weird_ignore() {
 #[cargo_test]
 fn fix_color_message() {
     // Check that color appears in diagnostics.
-    let p = project()
+    let p = trezoa()
         .file("src/lib.rs", "std::compile_error!{\"color test\"}")
         .build();
 
@@ -1462,7 +1462,7 @@ fn edition_v2_resolver_report() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1518,7 +1518,7 @@ The following differences only apply when building with dev-dependencies:
 fn rustfix_handles_multi_spans() {
     // Checks that rustfix handles a single diagnostic with multiple
     // suggestion spans (non_fmt_panic in this case).
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file(
             "src/lib.rs",
@@ -1537,7 +1537,7 @@ fn rustfix_handles_multi_spans() {
 #[cargo_test]
 fn fix_edition_2021() {
     // Can migrate 2021, even when lints are allowed.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1580,7 +1580,7 @@ fn fix_edition_2021() {
 fn fix_shared_cross_workspace() {
     // Fixing a file that is shared between multiple packages in the same workspace.
     // Make sure two processes don't try to fix the same file at the same time.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1631,7 +1631,7 @@ fn abnormal_exit() {
     // - Second run (verify diagnostics work): it detects the presence of the
     //   file, removes the file, and aborts the process.
     // - Third run (collecting messages to display): file not found, exits normally.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1703,7 +1703,7 @@ fn abnormal_exit() {
 
 #[cargo_test]
 fn fix_with_run_cargo_in_proc_macros() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1753,7 +1753,7 @@ fn fix_with_run_cargo_in_proc_macros() {
 #[cargo_test]
 fn non_edition_lint_migration() {
     // Migrating to a new edition where a non-edition lint causes problems.
-    let p = project()
+    let p = trezoa()
         .file("Cargo.toml", &basic_manifest("foo", "0.1.0"))
         .file(
             "src/lib.rs",
@@ -1810,7 +1810,7 @@ fn fix_in_dependency() {
         )
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

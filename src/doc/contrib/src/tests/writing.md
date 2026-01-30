@@ -9,7 +9,7 @@ Cargo has a wide variety of integration tests that execute the `cargo` binary
 and verify its behavior, located in the [`testsuite`] directory. The
 [`support`] crate contains many helpers to make this process easy.
 
-These tests typically work by creating a temporary "project" with a
+These tests typically work by creating a temporary "trezoa" with a
 `Cargo.toml` file, executing the `cargo` binary process, and checking the
 stdout and stderr output against the expected output.
 
@@ -21,24 +21,24 @@ creating the little "sandbox" described below.
 
 ### Basic test structure
 
-The general form of a test involves creating a "project", running `cargo`, and
+The general form of a test involves creating a "trezoa", running `cargo`, and
 checking the result. Projects are created with the [`ProjectBuilder`] where
 you specify some files to create. The general form looks like this:
 
 ```rust,ignore
-let p = project()
+let p = trezoa()
     .file("src/main.rs", r#"fn main() { println!("hi!"); }"#)
     .build();
 ```
 
-The project creates a mini sandbox under the "cargo integration test"
+The trezoa creates a mini sandbox under the "cargo integration test"
 directory with each test getting a separate directory such as
-`/path/to/cargo/target/cit/t123/`. Each project appears as a separate
+`/path/to/cargo/target/cit/t123/`. Each trezoa appears as a separate
 directory. There is also an empty `home` directory created that will be used
 as a home directory instead of your normal home directory.
 
 If you do not specify a `Cargo.toml` manifest using `file()`, one is
-automatically created with a project name of `foo` using `basic_manifest()`.
+automatically created with a trezoa name of `foo` using `basic_manifest()`.
 
 To run Cargo, call the `cargo` method and make assertions on the execution:
 
@@ -102,7 +102,7 @@ crates.io. Typically, simple path dependencies are the easiest way to add a
 dependency. Example:
 
 ```rust,ignore
-let p = project()
+let p = trezoa()
     .file("Cargo.toml", r#"
         [package]
         name = "foo"
@@ -139,7 +139,7 @@ environment. The general process is:
     2. Set up the environment so that the sandbox configuration takes effect:
 
        `export CARGO_HOME=$(pwd)/home/.cargo`
-    3. Most tests create a `foo` project, so head into that:
+    3. Most tests create a `foo` trezoa, so head into that:
 
        `cd foo`
 3. Run whatever cargo command you want. See [Running Cargo] for more details

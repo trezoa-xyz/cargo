@@ -2,12 +2,12 @@
 
 use std::env;
 
-use cargo_test_support::project;
+use cargo_test_support::trezoa;
 use cargo_test_support::registry::Package;
 
 #[cargo_test]
 fn profile_overrides() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -45,7 +45,7 @@ fn profile_overrides() {
 
 #[cargo_test]
 fn opt_level_override_0() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -79,7 +79,7 @@ fn opt_level_override_0() {
 
 #[cargo_test]
 fn debug_override_1() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -111,7 +111,7 @@ fn debug_override_1() {
 }
 
 fn check_opt_level_override(profile_level: &str, rustc_level: &str) {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -164,7 +164,7 @@ fn opt_level_overrides() {
 
 #[cargo_test]
 fn top_level_overrides_deps() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -237,11 +237,11 @@ fn top_level_overrides_deps() {
 
 #[cargo_test]
 fn profile_in_non_root_manifest_triggers_a_warning() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "foo"
                 version = "0.1.0"
                 authors = []
@@ -257,7 +257,7 @@ fn profile_in_non_root_manifest_triggers_a_warning() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -286,7 +286,7 @@ workspace: [..]
 
 #[cargo_test]
 fn profile_in_virtual_manifest_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -302,7 +302,7 @@ fn profile_in_virtual_manifest_works() {
         .file(
             "bar/Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "bar"
                 version = "0.1.0"
                 authors = []
@@ -325,7 +325,7 @@ fn profile_in_virtual_manifest_works() {
 
 #[cargo_test]
 fn profile_panic_test_bench() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -355,7 +355,7 @@ fn profile_panic_test_bench() {
 
 #[cargo_test]
 fn profile_doc_deprecated() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -380,7 +380,7 @@ fn panic_unwind_does_not_build_twice() {
     // Check for a bug where `lib` was built twice, once with panic set and
     // once without. Since "unwind" is the default, they are the same and
     // should only be built once.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -418,7 +418,7 @@ fn panic_unwind_does_not_build_twice() {
 #[cargo_test]
 fn debug_0_report() {
     // The finished line handles 0 correctly.
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -446,11 +446,11 @@ fn debug_0_report() {
 
 #[cargo_test]
 fn thin_lto_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
-                [project]
+                [trezoa]
                 name = "top"
                 version = "0.5.0"
                 authors = []
@@ -475,7 +475,7 @@ fn thin_lto_works() {
 
 #[cargo_test]
 fn strip_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -503,7 +503,7 @@ fn strip_works() {
 
 #[cargo_test]
 fn strip_passes_unknown_option_to_rustc() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -532,7 +532,7 @@ error: incorrect value `unknown` for [..] `strip` [..] was expected
 
 #[cargo_test]
 fn strip_accepts_true_to_strip_symbols() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -560,7 +560,7 @@ fn strip_accepts_true_to_strip_symbols() {
 
 #[cargo_test]
 fn strip_accepts_false_to_disable_strip() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -582,7 +582,7 @@ fn strip_accepts_false_to_disable_strip() {
 
 #[cargo_test]
 fn rustflags_works() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -613,7 +613,7 @@ fn rustflags_works() {
 
 #[cargo_test]
 fn rustflags_works_with_env() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -642,7 +642,7 @@ fn rustflags_works_with_env() {
 
 #[cargo_test]
 fn rustflags_requires_cargo_feature() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

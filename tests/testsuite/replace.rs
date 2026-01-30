@@ -3,7 +3,7 @@
 use cargo_test_support::git;
 use cargo_test_support::paths;
 use cargo_test_support::registry::Package;
-use cargo_test_support::{basic_manifest, project};
+use cargo_test_support::{basic_manifest, trezoa};
 
 #[cargo_test]
 fn override_simple() {
@@ -14,7 +14,7 @@ fn override_simple() {
         .file("src/lib.rs", "pub fn bar() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -61,7 +61,7 @@ fn override_with_features() {
         .file("src/lib.rs", "pub fn bar() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -110,7 +110,7 @@ fn override_with_setting_default_features() {
         .file("src/lib.rs", "pub fn bar() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -152,7 +152,7 @@ will not take effect because the replacement dependency does not support this me
 
 #[cargo_test]
 fn missing_version() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -186,7 +186,7 @@ Caused by:
 
 #[cargo_test]
 fn invalid_semver_version() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -223,7 +223,7 @@ fn different_version() {
     Package::new("bar", "0.2.0").publish();
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -268,7 +268,7 @@ fn transitive() {
         .file("src/lib.rs", "pub fn bar() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -317,7 +317,7 @@ fn persists_across_rebuilds() {
         .file("src/lib.rs", "pub fn bar() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -361,13 +361,13 @@ fn persists_across_rebuilds() {
 fn replace_registry_with_path() {
     Package::new("bar", "0.1.0").publish();
 
-    let _ = project()
+    let _ = trezoa()
         .at("bar")
         .file("Cargo.toml", &basic_manifest("bar", "0.1.0"))
         .file("src/lib.rs", "pub fn bar() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -420,7 +420,7 @@ fn use_a_spec_to_select() {
         .file("src/lib.rs", "pub fn baz3() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -493,7 +493,7 @@ fn override_adds_some_deps() {
         .file("src/lib.rs", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -576,7 +576,7 @@ fn locked_means_locked_yes_no_seriously_i_mean_locked() {
         .file("src/lib.rs", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -614,7 +614,7 @@ fn override_wrong_name() {
         .file("src/lib.rs", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -661,7 +661,7 @@ fn override_with_nothing() {
         .file("src/lib.rs", "")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -706,7 +706,7 @@ Caused by:
 
 #[cargo_test]
 fn override_wrong_version() {
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -744,7 +744,7 @@ fn multiple_specs() {
         .file("src/lib.rs", "pub fn bar() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -798,7 +798,7 @@ fn test_override_dep() {
         .file("src/lib.rs", "pub fn bar() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -824,7 +824,7 @@ fn test_override_dep() {
         .with_status(101)
         .with_stderr_contains(
             "\
-error: There are multiple `bar` packages in your project, and the [..]
+error: There are multiple `bar` packages in your trezoa, and the [..]
 Please re-run this command with [..]
   [..]#bar@0.1.0
   [..]#bar@0.1.0
@@ -842,7 +842,7 @@ fn update() {
         .file("src/lib.rs", "pub fn bar() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -897,7 +897,7 @@ fn no_override_self() {
         .file("near/src/lib.rs", "#![no_std] pub extern crate far;")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -934,7 +934,7 @@ fn override_an_override() {
         .file("src/lib.rs", "pub fn serde08() {}")
         .publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1055,7 +1055,7 @@ fn overriding_nonexistent_no_spurious() {
         .file("baz/src/lib.rs", "pub fn baz() {}")
         .build();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             &format!(
@@ -1095,7 +1095,7 @@ fn no_warnings_when_replace_is_used_in_another_workspace_member() {
     Package::new("bar", "0.1.0").publish();
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1155,7 +1155,7 @@ fn replace_to_path_dep() {
     Package::new("bar", "0.1.0").dep("baz", "0.1").publish();
     Package::new("baz", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1201,7 +1201,7 @@ fn override_with_default_feature() {
     Package::new("another", "0.1.1").dep("bar", "0.1").publish();
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"
@@ -1261,7 +1261,7 @@ fn override_with_default_feature() {
 fn override_plus_dep() {
     Package::new("bar", "0.1.0").publish();
 
-    let p = project()
+    let p = trezoa()
         .file(
             "Cargo.toml",
             r#"

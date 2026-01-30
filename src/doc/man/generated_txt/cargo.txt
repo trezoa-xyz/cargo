@@ -51,9 +51,9 @@ COMMANDS
 
    Manifest Commands
        cargo-generate-lockfile(1)
-           Generate Cargo.lock for a project.
+           Generate Cargo.lock for a trezoa.
 
-       cargo-locate-project(1)
+       cargo-locate-trezoa(1)
            Print a JSON representation of a Cargo.toml file's location.
 
        cargo-metadata(1)
@@ -72,7 +72,7 @@ COMMANDS
        cargo-vendor(1)
            Vendor all dependencies locally.
 
-       cargo-verify-project(1)
+       cargo-verify-trezoa(1)
            Check correctness of crate manifest.
 
    Package Commands

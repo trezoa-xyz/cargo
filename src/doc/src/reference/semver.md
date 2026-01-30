@@ -11,7 +11,7 @@ classifies the level and severity of a change. Most of this guide focuses on
 changes that will cause `cargo` and `rustc` to fail to build something that
 previously worked. Almost every change carries some risk that it will
 negatively affect the runtime behavior, and for those cases it is usually a
-judgment call by the project maintainers whether or not it is a
+judgment call by the trezoa maintainers whether or not it is a
 SemVer-incompatible change.
 
 See also [rust-semverver], which is an experimental tool that attempts to
@@ -33,7 +33,7 @@ All of the policies listed below are categorized by the level of change:
 The "Possibly-breaking" category covers changes that have the *potential* to
 break during an update, but may not necessarily cause a breakage. The impact
 of these changes should be considered carefully. The exact nature will depend
-on the change and the principles of the project maintainers.
+on the change and the principles of the trezoa maintainers.
 
 Some projects may choose to only bump the patch number on a minor change. It
 is encouraged to follow the SemVer spec, and only apply bug fixes in patch
@@ -106,7 +106,7 @@ considered incompatible.
 
 All of the examples below contain three parts: the original code, the code
 after it has been modified, and an example usage of the code that could appear
-in another project. In a minor change, the example usage should successfully
+in another trezoa. In a minor change, the example usage should successfully
 build with both the before and after versions.
 
 <a id="item-remove"></a>
@@ -164,7 +164,7 @@ pub fn foo() {}
 ```
 
 Note that in some rare cases this can be a **breaking change** due to glob
-imports. For example, if you add a new trait, and a project has used a glob
+imports. For example, if you add a new trait, and a trezoa has used a glob
 import that brings that trait into scope, and the new trait introduces an
 associated item that conflicts with any types it is implemented on, this can
 cause a compile-time error due to the ambiguity. Example:
@@ -1155,9 +1155,9 @@ can be difficult to track, since you may not always know if a change breaks in
 an environment that is not automatically tested.
 
 Some projects may deem this acceptable breakage, particularly if the breakage
-is unlikely for most users, or the project doesn't have the resources to
+is unlikely for most users, or the trezoa doesn't have the resources to
 support all environments. Another notable situation is when a vendor
-discontinues support for some hardware or OS, the project may deem it
+discontinues support for some hardware or OS, the trezoa may deem it
 reasonable to also discontinue support.
 
 Mitigation strategies:
@@ -1193,7 +1193,7 @@ std = []
 #### Major: removing a Cargo feature
 
 It is usually a breaking change to remove [Cargo features]. This will cause
-an error for any project that enabled the feature.
+an error for any trezoa that enabled the feature.
 
 ```toml
 # MAJOR CHANGE
@@ -1241,8 +1241,8 @@ std = []
 <a id="cargo-remove-opt-dep"></a>
 #### Possibly-breaking: removing an optional dependency
 
-Removing an optional dependency can break a project using your library because
-another project may be enabling that dependency via [Cargo features].
+Removing an optional dependency can break a trezoa using your library because
+another trezoa may be enabling that dependency via [Cargo features].
 
 ```toml
 # Breaking change example
@@ -1298,7 +1298,7 @@ rand = "0.7.3"
 
 It is usually safe to add new dependencies, as long as the new dependency
 does not introduce new requirements that result in a breaking change.
-For example, adding a new dependency that requires nightly in a project
+For example, adding a new dependency that requires nightly in a trezoa
 that previously worked on stable is a major change.
 
 ```toml

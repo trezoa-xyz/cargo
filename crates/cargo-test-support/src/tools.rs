@@ -1,6 +1,6 @@
 //! Common executables that can be reused by various tests.
 
-use crate::{basic_manifest, paths, project, Project};
+use crate::{basic_manifest, paths, trezoa, Trezoa};
 use lazy_static::lazy_static;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -18,7 +18,7 @@ pub fn echo_wrapper() -> PathBuf {
     if let Some(path) = &*lock {
         return path.clone();
     }
-    let p = project()
+    let p = trezoa()
         .at(paths::global_root().join("rustc-echo-wrapper"))
         .file("Cargo.toml", &basic_manifest("rustc-echo-wrapper", "1.0.0"))
         .file(
@@ -62,7 +62,7 @@ pub fn echo() -> PathBuf {
         return path;
     }
     // Often on Windows, `echo` is not available.
-    let p = project()
+    let p = trezoa()
         .at(paths::global_root().join("basic-echo"))
         .file("Cargo.toml", &basic_manifest("basic-echo", "1.0.0"))
         .file(
@@ -88,9 +88,9 @@ pub fn echo() -> PathBuf {
     path
 }
 
-/// Returns a project which builds a cargo-echo simple subcommand
-pub fn echo_subcommand() -> Project {
-    let p = project()
+/// Returns a trezoa which builds a cargo-echo simple subcommand
+pub fn echo_subcommand() -> Trezoa {
+    let p = trezoa()
         .at("cargo-echo")
         .file("Cargo.toml", &basic_manifest("cargo-echo", "0.0.1"))
         .file(

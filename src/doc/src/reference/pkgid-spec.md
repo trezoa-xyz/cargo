@@ -56,8 +56,8 @@ Local packages on the filesystem can use `file://` URLs to reference them:
 
 | Spec                                   | Name  | Version |
 |:---------------------------------------|:-----:|:-------:|
-| `file:///path/to/my/project/foo`       | `foo` | `*`     |
-| `file:///path/to/my/project/foo#1.1.8` | `foo` | `1.1.8` |
+| `file:///path/to/my/trezoa/foo`       | `foo` | `*`     |
+| `file:///path/to/my/trezoa/foo#1.1.8` | `foo` | `1.1.8` |
 
 #### Brevity of specifications
 
